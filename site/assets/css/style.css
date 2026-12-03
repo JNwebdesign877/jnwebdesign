@@ -279,6 +279,43 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .work__more { margin-top: 28px; color: var(--muted); }
 @media (max-width: 960px) { .case { grid-template-columns: 1fr; } .case__text { padding: 4px 6px 10px; } }
 
+/* Finnish local search pages (fi/kotisivut-*.html) */
+.lp-facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 26px; font-weight: 600; }
+.lp-facts li { position: relative; padding-left: 20px; }
+.lp-facts li::before { content: ""; position: absolute; left: 0; top: calc(0.8em - 1px); width: 10px; height: 2px; background: var(--cobalt); }
+.lp-head .hero__actions { margin-top: 32px; }
+.lp-needs { background: var(--frost-2); }
+.lp-needs__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+.lp-needs__grid li { padding: 26px 0 28px; border-top: 2px solid var(--slate); }
+.lp-needs__grid h3 { margin-bottom: 10px; }
+.lp-needs__grid p { color: var(--muted); max-width: 32em; }
+.lp-demo { padding-top: var(--section); }
+.lp-faq__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 48px; align-items: start; }
+.lp-faq__list { border-top: 2px solid var(--slate); }
+.lp-faq details { border-bottom: 1px solid var(--line); }
+.lp-faq summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 20px;
+  padding: 20px 0; font-size: 1.1875rem; font-weight: 600; cursor: pointer; list-style: none;
+}
+.lp-faq summary::-webkit-details-marker { display: none; }
+.lp-faq summary::after { content: "+"; flex: none; font-size: 1.5rem; font-weight: 400; line-height: 1; color: var(--cobalt); }
+.lp-faq details[open] summary::after { content: "\2212"; }
+.lp-faq summary:hover { color: var(--cobalt); }
+.lp-faq details p { padding-bottom: 22px; max-width: 40em; color: var(--muted); }
+.lp-more { padding-top: 0; }
+.lp-more h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 20px; }
+.lp-more__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.lp-more__list a {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 100%;
+  padding: 20px 22px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+  font-weight: 600; text-decoration: none;
+}
+.lp-more__list a::after { content: "\2192"; color: var(--cobalt); }
+.lp-more__list a:hover { border-color: var(--cobalt); color: var(--cobalt); }
+@media (max-width: 860px) {
+  .lp-needs__grid, .lp-faq__grid, .lp-more__list { grid-template-columns: 1fr; }
+}
+
 /* About */
 .about__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(40px, 7vw, 112px); align-items: start; }
 .about__text > p { margin-top: 20px; max-width: 36em; }
