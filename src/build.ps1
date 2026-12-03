@@ -82,6 +82,17 @@ foreach ($page in $pages) {
     [void]$sm.Append("    <xhtml:link rel=`"alternate`" hreflang=`"x-default`" href=`"$domain$(Get-LangPath $default)$file`"/>`n  </url>`n")
   }
 }
+# Single-language landing pages that are not built from the templates above.
+# Each one is listed only once its file exists in site/, so the sitemap never points to a missing page.
+$extra = @(
+  'fi/kotisivut-yritykselle-helsinki.html',
+  'fi/kotisivut-ravintolalle-helsinki.html',
+  'fi/kotisivut-remonttiyritykselle-helsinki.html',
+  'fi/kotisivut-kauneushoitolalle-helsinki.html'
+)
+foreach ($e in $extra) {
+  if (Test-Path (Join-Path $out $e)) { [void]$sm.Append("  <url>`n    <loc>$domain$e</loc>`n  </url>`n") }
+}
 [void]$sm.Append("</urlset>`n")
 [IO.File]::WriteAllText((Join-Path $out 'sitemap.xml'), $sm.ToString(), $utf8)
 [IO.File]::WriteAllText((Join-Path $out 'robots.txt'), "User-agent: *`nAllow: /`n`nSitemap: ${domain}sitemap.xml`n", $utf8)
