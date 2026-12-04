@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tase | Accountants for small businesses in Kallio, Helsinki</title>
+  <meta name="description" content="Tase does bookkeeping, payroll and tax returns for small businesses in Kallio, Helsinki, for a fixed monthly price. A fictional firm, made as a portfolio demo.">
+  <meta name="author" content="Julius Nordman, JN Design">
+  <meta name="theme-color" content="#f3f5f1">
+  <link rel="alternate" hreflang="fi" href="https://jnwebdesign.com/demos/tase/">
+  <link rel="alternate" hreflang="en" href="https://jnwebdesign.com/demos/tase/en/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23182a47'/%3E%3Cpath d='M5 7h14M5 12h14M12 12v6' fill='none' stroke='%23f3d74b' stroke-width='2.4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..600&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css?v=1">
+  <script>document.documentElement.classList.remove("no-js")</script>
+  <script defer src="../assets/js/main.js?v=1"></script>
+</head>
+<body data-lang="en">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="wordmark" href="../en/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18M3 12h18M12 12v8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Tase</a>
+      <nav id="site-nav" class="site-nav" aria-label="Menu">
+        <ul>
+          <li><a href="../en/palvelut.html">Services and prices</a></li>
+          <li><a href="../en/index.html#kuukausi">How a month works</a></li>
+          <li><a href="../en/yhteys.html">Contact</a></li>
+        </ul>
+      </nav>
+      <nav class="lang" aria-label="Language"><a href="../index.html" lang="fi" hreflang="fi">FI</a><a href="../en/index.html" lang="en" hreflang="en" aria-current="true">EN</a></nav>
+      <a class="btn btn--ink btn--small site-header__cta" href="../en/yhteys.html">Book a meeting</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-toggle__bars" aria-hidden="true"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <h1 id="hero-title">Bookkeeping for small businesses, at the same price every month.</h1>
+          <p class="hero__lead">Tase is a three-person accounting firm in Kallio. We do the books, payroll and tax returns for sole traders, limited companies and associations. You photograph the receipts, we do the rest.</p>
+          <p class="hero__actions">
+            <a class="btn btn--ink" href="../en/yhteys.html">Book a meeting</a>
+            <a class="btn btn--line" href="../en/palvelut.html">See all prices</a>
+          </p>
+        </div>
+        <form class="calc" id="calc" aria-labelledby="calc-h" data-names='{"tmi":"sole trader","oy":"limited company","ry":"association"}' data-base="Bookkeeping, {form}" data-incl="includes {n} documents">
+          <h2 id="calc-h" class="calc__title">Work out your monthly price</h2>
+          <fieldset class="seg">
+            <legend>Type of business</legend>
+            <label class="seg__opt"><input type="radio" name="form" value="tmi"><span>Sole trader</span></label>
+            <label class="seg__opt"><input type="radio" name="form" value="oy" checked><span>Limited company</span></label>
+            <label class="seg__opt"><input type="radio" name="form" value="ry"><span>Association</span></label>
+          </fieldset>
+          <div class="field-range">
+            <label for="docs">Receipts and invoices a month</label>
+            <output id="docs-out" for="docs">60</output>
+            <input type="range" id="docs" name="docs" min="0" max="300" step="5" value="60">
+          </div>
+          <div class="stepper">
+            <span class="stepper__label" id="staff-label">Employees on payroll</span>
+            <div class="stepper__ctrl" role="group" aria-labelledby="staff-label">
+              <button type="button" data-step="-1" aria-label="One fewer">&minus;</button>
+              <input type="number" id="staff" name="staff" min="0" max="50" value="1" inputmode="numeric" aria-labelledby="staff-label">
+              <button type="button" data-step="1" aria-label="One more">+</button>
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" name="vat" id="vat" checked><span>The business is VAT registered</span></label>
+
+          <div class="receipt" aria-live="polite">
+            <div class="receipt__head"><span>Tase</span><span>Price estimate</span></div>
+            <dl class="receipt__lines">
+              <div><dt><span data-line="base">Bookkeeping, limited company</span><small data-line="incl">includes 40 documents</small></dt><dd data-amt="base">€129</dd></div>
+              <div data-row="extra"><dt>Extra documents <small data-line="extra-n">20 &times; €0.90</small></dt><dd data-amt="extra">€18</dd></div>
+              <div data-row="staff"><dt>Payroll <small data-line="staff-n">1 &times; €19</small></dt><dd data-amt="staff">€19</dd></div>
+              <div data-row="vat"><dt>VAT returns</dt><dd data-amt="vat">included</dd></div>
+            </dl>
+            <p class="receipt__total"><span>Total a month</span><strong data-amt="total">€166</strong></p>
+            <p class="receipt__note">Prices exclude VAT. Year-end accounts once a year: sole trader €290, limited company €490, association €240.</p>
+          </div>
+          <a class="btn btn--ink calc__cta" href="../en/yhteys.html">Book a meeting at this price</a>
+        </form>
+      </div>
+    </section>
+
+    <figure class="band">
+      <img src="../assets/img/street-1800.jpg" srcset="../assets/img/street-900.jpg 900w, ../assets/img/street-1800.jpg 1800w" sizes="100vw" width="1800" height="818" alt="A summer street in Kallio with yellow planters and people on bikes" loading="lazy" decoding="async">
+      <figcaption class="wrap">The office is on Fleminginkatu in Kallio. The coffee is always on.</figcaption>
+    </figure>
+
+    <section class="section month" id="kuukausi" aria-labelledby="month-h">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 id="month-h">How a month works</h2>
+          <p>Bookkeeping runs on a calendar. When both of us know what happens when, nobody has to remember a deadline.</p>
+        </div>
+        <ol class="month__list">
+          <li class="month__step">
+            <p class="month__date">1st–5th</p>
+            <h3>You snap your receipts</h3>
+            <p>Photograph purchase receipts in the app and save your sales invoices. Bank transactions reach us directly.</p>
+          </li>
+          <li class="month__step">
+            <p class="month__date">10th</p>
+            <h3>We book and reconcile</h3>
+            <p>We book last month's transactions and ask if a receipt is missing.</p>
+          </li>
+          <li class="month__step">
+            <p class="month__date">12th</p>
+            <h3>We file the taxes</h3>
+            <p>VAT and employer contributions go to the Tax Administration. You get the payment details by message.</p>
+          </li>
+          <li class="month__step">
+            <p class="month__date">15th</p>
+            <h3>You get the report</h3>
+            <p>Profit, cash and a comparison with last year on one page, in plain language.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section serv" aria-labelledby="serv-h">
+      <div class="wrap serv__grid">
+        <h2 id="serv-h">What we take care of</h2>
+        <div>
+          <ul class="serv__list">
+            <li><h3>Bookkeeping</h3><p>Ongoing bookkeeping, reconciliations and a monthly report.</p></li>
+            <li><h3>Payroll</h3><p>Payslips, Incomes Register filings and annual returns.</p></li>
+            <li><h3>Tax</h3><p>VAT returns, prepayments and the annual tax return.</p></li>
+            <li><h3>Year-end</h3><p>Annual accounts and the minutes of the annual general meeting.</p></li>
+          </ul>
+          <a class="link" href="../en/palvelut.html">Services and prices in detail</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section team" aria-labelledby="team-h">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 id="team-h">Your accountant is always the same person</h2>
+          <p>You don't call a helpline. You get your own accountant, who knows your business and answers on the same day.</p>
+        </div>
+        <figure class="team__photo"><img src="../assets/img/team-1800.jpg" srcset="../assets/img/team-900.jpg 900w, ../assets/img/team-1800.jpg 1800w" sizes="(max-width: 1240px) 100vw, 1180px" width="1800" height="1200" alt="Four people going through papers at a table" loading="lazy" decoding="async"></figure>
+        <ul class="team__list">
+          <li class="person">
+            <span class="person__mono" aria-hidden="true">AL</span>
+            <h3>Aino Lehtonen</h3>
+            <p class="person__role">Managing director, KLT</p>
+            <p>Limited companies and year-end accounts. Keeping books for restaurants and builders since 2011.</p>
+          </li>
+          <li class="person">
+            <span class="person__mono" aria-hidden="true">MS</span>
+            <h3>Mikko Saarinen</h3>
+            <p class="person__role">Payroll</p>
+            <p>Payroll, employment and the Incomes Register. Speaks Finnish and Swedish.</p>
+          </li>
+          <li class="person">
+            <span class="person__mono" aria-hidden="true">JV</span>
+            <h3>Jenna Virta</h3>
+            <p class="person__role">Accountant</p>
+            <p>Sole traders and associations. Also helps when a business is still being set up.</p>
+          </li>
+        </ul>
+        <figure class="quote">
+          <blockquote><p>I moved to Tase when I couldn't reach anyone at my old accountants. Now Aino replies the same day, and on the 15th of every month I know where I stand.</p></blockquote>
+          <figcaption>Sanna, runs a café in Kallio</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section switch" aria-labelledby="switch-h">
+      <div class="wrap switch__grid">
+        <div>
+          <h2 id="switch-h">Switching accountants</h2>
+          <p>Switching usually takes one month. Your part is the first step.</p>
+        </div>
+        <ol class="switch__list">
+            <li><h3>You authorise us</h3><p>Give Tase authorisation in the Suomi.fi service. It takes five minutes.</p></li>
+            <li><h3>We collect the books</h3><p>We ask your previous accountant for the books and anything still open.</p></li>
+            <li><h3>We carry on</h3><p>We start from the beginning of the next month, and no deadline is missed.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="close close--photo" aria-labelledby="close-h">
+      <div class="wrap close__grid">
+        <div class="close__inner">
+          <h2 id="close-h">Half an hour, no commitment.</h2>
+          <p>Tell us about your business and we'll tell you what bookkeeping costs and what's included. We meet at the office in Kallio or by video.</p>
+          <a class="btn btn--marker" href="../en/yhteys.html">Book a meeting</a>
+        </div>
+        <img src="../assets/img/meeting-1800.jpg" srcset="../assets/img/meeting-900.jpg 900w, ../assets/img/meeting-1800.jpg 1800w" sizes="(max-width: 960px) 100vw, 560px" width="1800" height="1385" alt="Two people talking over coffee" loading="lazy" decoding="async">
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__grid">
+      <div>
+        <a class="wordmark" href="../en/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18M3 12h18M12 12v8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Tase</a>
+        <p>Fleminginkatu, Kallio, Helsinki<br>Weekdays 8.30–16.30</p>
+      </div>
+      <div>
+        <h2>Pages</h2>
+        <ul>
+          <li><a href="../en/palvelut.html">Services and prices</a></li>
+          <li><a href="../en/index.html#kuukausi">How a month works</a></li>
+          <li><a href="../en/yhteys.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Photos on Unsplash</h2>
+        <ul>
+          <li><a href="https://unsplash.com/photos/people-cycling-on-a-sunny-city-street-with-trees-x_eFvZOD2SU">A street in Kallio</a></li>
+          <li><a href="https://unsplash.com/photos/un-homme-et-une-femme-assis-a-une-table-en-train-de-parler-2Hpy2ccF5EA">Meeting over coffee</a></li>
+          <li><a href="https://unsplash.com/photos/people-reviewing-documents-in-workspace-wR56AUlEsE4">Going through papers</a></li>
+          <li><a href="https://unsplash.com/photos/a-person-sitting-at-a-desk-with-a-laptop-and-papers-YDe0nOZyLHI">Invoice and laptop</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__fiction">
+        <p>Tase is a fictional accounting firm, made as a portfolio demo. The people, prices and client quote are invented. The form sends nothing.</p>
+        <p><a href="https://jnwebdesign.com/">Designed and built by Julius Nordman, JN Design.</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

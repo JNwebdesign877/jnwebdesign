@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="fi" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tase | Tilitoimisto pienyrityksille Kalliossa, Helsingissä</title>
+  <meta name="description" content="Tase hoitaa pienyritysten kirjanpidon, palkat ja verot kiinteään kuukausihintaan Kalliossa. Kuvitteellinen tilitoimisto, tehty portfoliodemoksi.">
+  <meta name="author" content="Julius Nordman, JN Design">
+  <meta name="theme-color" content="#f3f5f1">
+  <link rel="alternate" hreflang="fi" href="https://jnwebdesign.com/demos/tase/">
+  <link rel="alternate" hreflang="en" href="https://jnwebdesign.com/demos/tase/en/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23182a47'/%3E%3Cpath d='M5 7h14M5 12h14M12 12v6' fill='none' stroke='%23f3d74b' stroke-width='2.4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..600&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css?v=1">
+  <script>document.documentElement.classList.remove("no-js")</script>
+  <script defer src="assets/js/main.js?v=1"></script>
+</head>
+<body data-lang="fi">
+  <a class="skip-link" href="#main">Siirry sisältöön</a>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="wordmark" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18M3 12h18M12 12v8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Tase</a>
+      <nav id="site-nav" class="site-nav" aria-label="Valikko">
+        <ul>
+          <li><a href="palvelut.html">Palvelut ja hinnat</a></li>
+          <li><a href="index.html#kuukausi">Näin kuukausi kulkee</a></li>
+          <li><a href="yhteys.html">Yhteystiedot</a></li>
+        </ul>
+      </nav>
+      <nav class="lang" aria-label="Kieli"><a href="index.html" lang="fi" hreflang="fi" aria-current="true">FI</a><a href="en/index.html" lang="en" hreflang="en">EN</a></nav>
+      <a class="btn btn--ink btn--small site-header__cta" href="yhteys.html">Varaa tapaaminen</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-toggle__bars" aria-hidden="true"></span>
+        <span class="visually-hidden">Valikko</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <h1 id="hero-title">Kirjanpito pienyritykselle samaan hintaan joka kuukausi.</h1>
+          <p class="hero__lead">Tase on kolmen hengen tilitoimisto Kalliossa. Hoidamme toiminimien, osakeyhtiöiden ja yhdistysten kirjanpidon, palkat ja veroilmoitukset. Sinä kuvaat kuitit puhelimella, me teemme loput.</p>
+          <p class="hero__actions">
+            <a class="btn btn--ink" href="yhteys.html">Varaa tapaaminen</a>
+            <a class="btn btn--line" href="palvelut.html">Katso kaikki hinnat</a>
+          </p>
+        </div>
+        <form class="calc" id="calc" aria-labelledby="calc-h" data-names='{"tmi":"toiminimi","oy":"osakeyhtiö","ry":"yhdistys"}' data-base="Kirjanpito, {form}" data-incl="sisältää {n} tositetta">
+          <h2 id="calc-h" class="calc__title">Laske kuukausihinta</h2>
+          <fieldset class="seg">
+            <legend>Yritysmuoto</legend>
+            <label class="seg__opt"><input type="radio" name="form" value="tmi"><span>Toiminimi</span></label>
+            <label class="seg__opt"><input type="radio" name="form" value="oy" checked><span>Osakeyhtiö</span></label>
+            <label class="seg__opt"><input type="radio" name="form" value="ry"><span>Yhdistys</span></label>
+          </fieldset>
+          <div class="field-range">
+            <label for="docs">Kuitteja ja laskuja kuukaudessa</label>
+            <output id="docs-out" for="docs">60</output>
+            <input type="range" id="docs" name="docs" min="0" max="300" step="5" value="60">
+          </div>
+          <div class="stepper">
+            <span class="stepper__label" id="staff-label">Palkansaajia</span>
+            <div class="stepper__ctrl" role="group" aria-labelledby="staff-label">
+              <button type="button" data-step="-1" aria-label="Yksi vähemmän">&minus;</button>
+              <input type="number" id="staff" name="staff" min="0" max="50" value="1" inputmode="numeric" aria-labelledby="staff-label">
+              <button type="button" data-step="1" aria-label="Yksi lisää">+</button>
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" name="vat" id="vat" checked><span>Yritys on arvonlisäverorekisterissä</span></label>
+
+          <div class="receipt" aria-live="polite">
+            <div class="receipt__head"><span>Tase</span><span>Hinta-arvio</span></div>
+            <dl class="receipt__lines">
+              <div><dt><span data-line="base">Kirjanpito, osakeyhtiö</span><small data-line="incl">sisältää 40 tositetta</small></dt><dd data-amt="base">129 €</dd></div>
+              <div data-row="extra"><dt>Lisätositteet <small data-line="extra-n">20 &times; 0,90 €</small></dt><dd data-amt="extra">18 €</dd></div>
+              <div data-row="staff"><dt>Palkanlaskenta <small data-line="staff-n">1 &times; 19 €</small></dt><dd data-amt="staff">19 €</dd></div>
+              <div data-row="vat"><dt>ALV-ilmoitukset</dt><dd data-amt="vat">sisältyy</dd></div>
+            </dl>
+            <p class="receipt__total"><span>Yhteensä kuukaudessa</span><strong data-amt="total">166 €</strong></p>
+            <p class="receipt__note">Hinnat + alv. Tilinpäätös kerran vuodessa erikseen: toiminimi 290 €, osakeyhtiö 490 €, yhdistys 240 €.</p>
+          </div>
+          <a class="btn btn--ink calc__cta" href="yhteys.html">Varaa tapaaminen tällä hinnalla</a>
+        </form>
+      </div>
+    </section>
+
+    <figure class="band">
+      <img src="assets/img/street-1800.jpg" srcset="assets/img/street-900.jpg 900w, assets/img/street-1800.jpg 1800w" sizes="100vw" width="1800" height="818" alt="Kesäinen katu Kalliossa, keltaiset istutuslaatikot ja pyöräilijöitä" loading="lazy" decoding="async">
+      <figcaption class="wrap">Toimisto on Fleminginkadulla, Kalliossa. Kahvi on aina valmiina.</figcaption>
+    </figure>
+
+    <section class="section month" id="kuukausi" aria-labelledby="month-h">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 id="month-h">Näin kuukausi kulkee</h2>
+          <p>Kirjanpito on aikataulu. Kun molemmat tietävät, mitä tapahtuu milloinkin, kenenkään ei tarvitse muistaa eräpäiviä.</p>
+        </div>
+        <ol class="month__list">
+          <li class="month__step">
+            <p class="month__date">1.–5.</p>
+            <h3>Kuvaat kuitit</h3>
+            <p>Kuvaat ostokuitit sovelluksella ja tallennat myyntilaskut. Pankkitapahtumat tulevat meille suoraan.</p>
+          </li>
+          <li class="month__step">
+            <p class="month__date">10.</p>
+            <h3>Kirjaamme ja täsmäytämme</h3>
+            <p>Kirjaamme edellisen kuukauden tapahtumat ja kysymme, jos jokin kuitti puuttuu.</p>
+          </li>
+          <li class="month__step">
+            <p class="month__date">12.</p>
+            <h3>Ilmoitamme verot</h3>
+            <p>Arvonlisävero ja työnantajasuoritukset ilmoitetaan OmaVeroon. Saat maksutiedot viestillä.</p>
+          </li>
+          <li class="month__step">
+            <p class="month__date">15.</p>
+            <h3>Saat raportin</h3>
+            <p>Tulos, kassa ja vertailu edelliseen vuoteen yhdellä sivulla, selkokielellä.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section serv" aria-labelledby="serv-h">
+      <div class="wrap serv__grid">
+        <h2 id="serv-h">Mitä hoidamme</h2>
+        <div>
+          <ul class="serv__list">
+            <li><h3>Kirjanpito</h3><p>Juokseva kirjanpito, täsmäytykset ja kuukausiraportti.</p></li>
+            <li><h3>Palkat</h3><p>Palkanlaskenta, tulorekisteri-ilmoitukset ja vuosi-ilmoitukset.</p></li>
+            <li><h3>Verot</h3><p>ALV-ilmoitukset, ennakkoverot ja veroilmoitus.</p></li>
+            <li><h3>Tilinpäätös</h3><p>Tilinpäätös ja yhtiökokouksen pöytäkirja kerran vuodessa.</p></li>
+          </ul>
+          <a class="link" href="palvelut.html">Palvelut ja hinnat tarkemmin</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section team" aria-labelledby="team-h">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 id="team-h">Kirjanpitäjäsi on aina sama ihminen</h2>
+          <p>Et soita palvelunumeroon. Saat oman kirjanpitäjän, joka tuntee yrityksesi ja vastaa viestiin samana päivänä.</p>
+        </div>
+        <figure class="team__photo"><img src="assets/img/team-1800.jpg" srcset="assets/img/team-900.jpg 900w, assets/img/team-1800.jpg 1800w" sizes="(max-width: 1240px) 100vw, 1180px" width="1800" height="1200" alt="Neljä ihmistä käy papereita läpi pöydän ääressä" loading="lazy" decoding="async"></figure>
+        <ul class="team__list">
+          <li class="person">
+            <span class="person__mono" aria-hidden="true">AL</span>
+            <h3>Aino Lehtonen</h3>
+            <p class="person__role">Toimitusjohtaja, KLT</p>
+            <p>Osakeyhtiöt ja tilinpäätökset. Pitänyt kirjaa ravintoloille ja rakennusalalle vuodesta 2011.</p>
+          </li>
+          <li class="person">
+            <span class="person__mono" aria-hidden="true">MS</span>
+            <h3>Mikko Saarinen</h3>
+            <p class="person__role">Palkanlaskija</p>
+            <p>Palkat, työsuhteet ja tulorekisteri. Puhuu suomea ja ruotsia.</p>
+          </li>
+          <li class="person">
+            <span class="person__mono" aria-hidden="true">JV</span>
+            <h3>Jenna Virta</h3>
+            <p class="person__role">Kirjanpitäjä</p>
+            <p>Toiminimet ja yhdistykset. Auttaa myös, kun yritys on vasta perusteilla.</p>
+          </li>
+        </ul>
+        <figure class="quote">
+          <blockquote><p>Vaihdoin Taseeseen, kun edellisestä tilitoimistosta ei saanut ketään kiinni. Nyt Aino vastaa samana päivänä, ja tiedän joka kuun viidestoista, missä mennään.</p></blockquote>
+          <figcaption>Sanna, kahvilayrittäjä Kalliossa</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section switch" aria-labelledby="switch-h">
+      <div class="wrap switch__grid">
+        <div>
+          <h2 id="switch-h">Tilitoimiston vaihto</h2>
+          <p>Vaihto vie yleensä yhden kuukauden. Sinun osuutesi on ensimmäinen kohta.</p>
+        </div>
+        <ol class="switch__list">
+            <li><h3>Annat valtuuden</h3><p>Annat Taseelle valtuuden Suomi.fi-palvelussa. Se vie viisi minuuttia.</p></li>
+            <li><h3>Haemme aineiston</h3><p>Pyydämme edelliseltä tilitoimistolta kirjanpidon ja avoimet asiat.</p></li>
+            <li><h3>Jatkamme siitä</h3><p>Aloitamme seuraavan kuukauden alusta, eikä yhtään eräpäivää jää väliin.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="close close--photo" aria-labelledby="close-h">
+      <div class="wrap close__grid">
+        <div class="close__inner">
+          <h2 id="close-h">Puoli tuntia, ei velvoitteita.</h2>
+          <p>Kerro yrityksestäsi, niin kerromme, mitä kirjanpito maksaa ja mitä siihen kuuluu. Tapaamme toimistolla Kalliossa tai etänä.</p>
+          <a class="btn btn--marker" href="yhteys.html">Varaa tapaaminen</a>
+        </div>
+        <img src="assets/img/meeting-1800.jpg" srcset="assets/img/meeting-900.jpg 900w, assets/img/meeting-1800.jpg 1800w" sizes="(max-width: 960px) 100vw, 560px" width="1800" height="1385" alt="Kaksi ihmistä keskustelee kahvikuppien ääressä" loading="lazy" decoding="async">
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__grid">
+      <div>
+        <a class="wordmark" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18M3 12h18M12 12v8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Tase</a>
+        <p>Fleminginkatu, Kallio, Helsinki<br>Arkisin 8.30–16.30</p>
+      </div>
+      <div>
+        <h2>Sivut</h2>
+        <ul>
+          <li><a href="palvelut.html">Palvelut ja hinnat</a></li>
+          <li><a href="index.html#kuukausi">Näin kuukausi kulkee</a></li>
+          <li><a href="yhteys.html">Yhteystiedot</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Kuvat Unsplashista</h2>
+        <ul>
+          <li><a href="https://unsplash.com/photos/people-cycling-on-a-sunny-city-street-with-trees-x_eFvZOD2SU">Katu Kalliossa</a></li>
+          <li><a href="https://unsplash.com/photos/un-homme-et-une-femme-assis-a-une-table-en-train-de-parler-2Hpy2ccF5EA">Tapaaminen kahvilla</a></li>
+          <li><a href="https://unsplash.com/photos/people-reviewing-documents-in-workspace-wR56AUlEsE4">Papereiden äärellä</a></li>
+          <li><a href="https://unsplash.com/photos/a-person-sitting-at-a-desk-with-a-laptop-and-papers-YDe0nOZyLHI">Lasku ja tietokone</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__fiction">
+        <p>Tase on kuvitteellinen tilitoimisto, tehty portfoliodemoksi. Henkilöt, hinnat ja asiakaslausunto ovat keksittyjä. Lomake ei lähetä mitään.</p>
+        <p><a href="https://jnwebdesign.com/">Suunnitellut ja toteuttanut Julius Nordman, JN Design.</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
