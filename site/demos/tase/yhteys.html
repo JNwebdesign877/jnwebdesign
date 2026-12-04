@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fi" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Varaa tapaaminen | Tase, Helsinki</title>
+  <meta name="description" content="Varaa maksuton 30 minuutin tapaaminen Taseen kanssa Kalliossa tai etänä. Kuvitteellinen tilitoimisto, portfoliodemo.">
+  <meta name="author" content="Julius Nordman, JN Design">
+  <meta name="theme-color" content="#f3f5f1">
+  <link rel="alternate" hreflang="fi" href="https://jnwebdesign.com/demos/tase/yhteys.html">
+  <link rel="alternate" hreflang="en" href="https://jnwebdesign.com/demos/tase/en/yhteys.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23182a47'/%3E%3Cpath d='M5 7h14M5 12h14M12 12v6' fill='none' stroke='%23f3d74b' stroke-width='2.4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..600&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
+  <script>document.documentElement.classList.remove("no-js")</script>
+  <script defer src="assets/js/main.js?v=2"></script>
+</head>
+<body data-lang="fi">
+  <a class="skip-link" href="#main">Siirry sisältöön</a>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="wordmark" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18M3 12h18M12 12v8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Tase</a>
+      <nav id="site-nav" class="site-nav" aria-label="Valikko">
+        <ul>
+          <li><a href="palvelut.html">Palvelut ja hinnat</a></li>
+          <li><a href="index.html#kuukausi">Näin kuukausi kulkee</a></li>
+          <li><a href="yhteys.html" aria-current="page">Yhteystiedot</a></li>
+          <li class="site-nav__book"><a class="btn btn--ink" href="yhteys.html">Varaa tapaaminen</a></li>
+        </ul>
+      </nav>
+      <nav class="lang" aria-label="Kieli"><a href="yhteys.html" lang="fi" hreflang="fi" aria-current="true">FI</a><a href="en/yhteys.html" lang="en" hreflang="en">EN</a></nav>
+      <a class="btn btn--ink btn--small site-header__cta" href="yhteys.html">Varaa tapaaminen</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-toggle__bars" aria-hidden="true"></span>
+        <span class="visually-hidden">Valikko</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <h1>Varaa maksuton tapaaminen</h1>
+        <p class="hero__lead">Puoli tuntia toimistolla Kalliossa tai videopuhelussa. Käymme läpi yrityksesi, ja saat kirjallisen hinnan sähköpostiisi seuraavana arkipäivänä.</p>
+      </div>
+    </section>
+
+    <section class="book">
+      <div class="wrap book__grid">
+        <div>
+          <div class="estimate" id="estimate" hidden data-line="{form}, {docs} tositetta, {staff} palkansaajaa" data-names='{"tmi":"toiminimi","oy":"osakeyhtiö","ry":"yhdistys"}'>
+            <p class="estimate__label">Hinta-arviosi</p>
+            <p class="estimate__total"><strong data-est="total"></strong> / kk</p>
+            <p class="estimate__line" data-est="line"></p>
+            <a class="link" href="index.html#calc">Muuta arviota</a>
+          </div>
+          <form id="book-form" class="form" novalidate data-err-name="Kirjoita nimesi." data-err-email="Kirjoita sähköpostiosoite muodossa nimi@yritys.fi.">
+            <input type="hidden" name="estimate" id="f-estimate">
+            <div class="field">
+              <label for="f-name">Nimi</label>
+              <input id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-err">
+              <p class="field__err" id="f-name-err" hidden></p>
+            </div>
+            <div class="field">
+              <label for="f-company">Yrityksen nimi</label>
+              <input id="f-company" name="company" autocomplete="organization" aria-describedby="f-company-hint">
+              <p class="field__hint" id="f-company-hint">Jos yritystä ei vielä ole, jätä tyhjäksi.</p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-email">Sähköposti</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-err">
+                <p class="field__err" id="f-email-err" hidden></p>
+              </div>
+              <div class="field">
+                <label for="f-phone">Puhelin <span class="field__opt">(vapaaehtoinen)</span></label>
+                <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+              </div>
+            </div>
+            <fieldset class="seg seg--four">
+              <legend>Yritysmuoto</legend>
+            <label class="seg__opt"><input type="radio" name="form" value="tmi" checked><span>Toiminimi</span></label>
+            <label class="seg__opt"><input type="radio" name="form" value="oy"><span>Osakeyhtiö</span></label>
+            <label class="seg__opt"><input type="radio" name="form" value="ry"><span>Yhdistys</span></label>
+            <label class="seg__opt"><input type="radio" name="form" value="none"><span>Ei vielä yritystä</span></label>
+            </fieldset>
+            <fieldset class="seg seg--wide">
+              <legend>Missä tavataan</legend>
+            <label class="seg__opt"><input type="radio" name="where" value="office" checked><span>Toimistolla Kalliossa</span></label>
+            <label class="seg__opt"><input type="radio" name="where" value="video"><span>Videopuhelussa</span></label>
+            </fieldset>
+            <div class="field">
+              <label for="f-msg">Mitä haluat kysyä <span class="field__opt">(vapaaehtoinen)</span></label>
+              <textarea id="f-msg" name="msg" rows="4" aria-describedby="f-msg-hint"></textarea>
+              <p class="field__hint" id="f-msg-hint">Esimerkiksi nykyinen tilitoimisto, liikevaihto tai palkansaajien määrä.</p>
+            </div>
+            <div class="form__actions">
+              <button class="btn btn--ink" type="submit">Lähetä pyyntö</button>
+              <p class="field__hint">Tämä on demo. Lomake ei lähetä mitään.</p>
+            </div>
+          </form>
+          <div id="book-done" class="form-done" tabindex="-1" hidden>
+            <h2>Kiitos, pyyntö on vastaanotettu.</h2>
+            <p>Tässä demossa mitään ei lähetetty. Oikealla sivustolla saisit nyt vahvistuksen sähköpostiisi, ja kirjanpitäjä ehdottaisi aikaa saman päivän aikana.</p>
+          </div>
+        </div>
+        <aside class="visit" aria-labelledby="visit-h">
+          <img src="assets/img/meeting-1800.jpg" srcset="assets/img/meeting-900.jpg 900w, assets/img/meeting-1800.jpg 1800w" sizes="(max-width: 960px) 100vw, 440px" width="1800" height="1385" alt="Kaksi ihmistä keskustelee kahvikuppien ääressä" loading="lazy" decoding="async">
+          <h2 id="visit-h">Toimisto</h2>
+          <p class="visit__addr">Fleminginkatu, Kallio<br>00530 Helsinki</p>
+          <p>Maanantaista perjantaihin 8.30–16.30</p>
+          <p>Raitiovaunut 1 ja 9, pysäkki Kaarlenkatu. Sörnäisten metroasemalta on kuusi minuutin kävely.</p>
+          <p>Puhelin: <a href="tel:+35890000000">09 000 0000</a><br>Sähköposti: <a href="mailto:hei@tase.example">hei@tase.example</a></p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__grid">
+      <div>
+        <a class="wordmark" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18M3 12h18M12 12v8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Tase</a>
+        <p>Fleminginkatu, Kallio, Helsinki<br>Arkisin 8.30–16.30<br><a href="tel:+35890000000">09 000 0000</a></p>
+      </div>
+      <div>
+        <h2>Sivut</h2>
+        <ul>
+          <li><a href="palvelut.html">Palvelut ja hinnat</a></li>
+          <li><a href="index.html#kuukausi">Näin kuukausi kulkee</a></li>
+          <li><a href="yhteys.html">Yhteystiedot</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__fiction">
+        <p>Tase on kuvitteellinen tilitoimisto, tehty portfoliodemoksi. Henkilöt, hinnat ja asiakaslausunto ovat keksittyjä. Lomake ei lähetä mitään.</p>
+        <p class="site-footer__credits">Kuvat: <a href="https://unsplash.com/photos/people-cycling-on-a-sunny-city-street-with-trees-x_eFvZOD2SU">Katu Kalliossa</a>, <a href="https://unsplash.com/photos/un-homme-et-une-femme-assis-a-une-table-en-train-de-parler-2Hpy2ccF5EA">Tapaaminen kahvilla</a>, <a href="https://unsplash.com/photos/people-reviewing-documents-in-workspace-wR56AUlEsE4">Papereiden äärellä</a>, <a href="https://unsplash.com/photos/a-person-sitting-at-a-desk-with-a-laptop-and-papers-YDe0nOZyLHI">Lasku ja tietokone</a> (Unsplash)</p>
+        <p><a href="https://jnwebdesign.com/">Suunnitellut ja toteuttanut Julius Nordman, JN Design.</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
