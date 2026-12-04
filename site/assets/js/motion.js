@@ -108,7 +108,7 @@ const placeStickers = () => {
   sts.forEach(s => {
     const d = s.el.dataset;
     if (d.w) s.el.style.width = phone ? (+d.mw * W) + 'px' : `min(${d.w}vw,${d.w * 14.4}px)`;
-    s.home.x = (phone ? +d.mx : +d.x) * W; s.home.y = phone ? +d.my : +d.y * H;
+    s.home.x = (phone ? +d.mx : +d.x) * W; s.home.y = phone ? Math.max(0, Math.min(+d.my, H - s.el.offsetHeight - 16)) : +d.y * H;
     if (!s.moved) { s.x = s.home.x; s.y = s.home.y; }
     s.el.style.transform = `translate(${s.x}px,${s.y}px) rotate(${s.r}deg)`;
   });
