@@ -1,58 +1,95 @@
-    <section class="hero">
-      <div class="wrap hero__grid">
-        <div class="hero__text">
-          <h1 class="hero__title">
-            <span class="line"><span>{{home_h1_a}}</span></span>
-            <span class="line"><span>{{home_h1_b}}</span></span>
-          </h1>
-          <p class="hero__lead">{{home_lead}}</p>
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="services.html">{{home_cta_packages}}</a>
-            <a class="btn btn--ghost" href="contact.html">{{cta_quote}}</a>
-          </div>
-        </div>
-        <a class="hero__panel" href="{{base}}demos/g-class/index.html">
-          <span class="shots">
-            <span class="frame">
-              <span class="frame__bar">jnwebdesign.com/demos/g-class</span>
-              <img src="{{base}}assets/img/shot-gclass-desktop.jpg" width="1440" height="900" alt="{{shot_alt_desktop}}">
-            </span>
-            <img class="phone" src="{{base}}assets/img/shot-gclass-phone.jpg" width="780" height="1688" alt="{{shot_alt_phone}}">
-          </span>
-          <span class="hero__panel-text">
-            <span class="hero__panel-label">{{home_panel_label}}</span>
-            <span class="hero__panel-title">{{home_panel_title}}</span>
-            <span class="hero__panel-link">{{home_panel_link}}</span>
-          </span>
-        </a>
-      </div>
-    </section>
+<div class="loader" id="loader" aria-hidden="true"><div class="ib"><img src="{{base}}assets/img/jn-logo-white.png" width="240" height="198" alt=""><div class="cnt"><b id="cnt">0</b><span>%</span></div><div class="ln"><i id="lnp"></i></div></div></div>
 
-    <section class="section process" aria-labelledby="process-h">
-      <div class="wrap">
-        <h2 id="process-h">{{process_h}}</h2>
-        <ol class="steps">
-          <li><span class="steps__n">1</span><h3>{{p1_h}}</h3><p>{{p1_t}}</p></li>
-          <li><span class="steps__n">2</span><h3>{{p2_h}}</h3><p>{{p2_t}}</p></li>
-          <li><span class="steps__n">3</span><h3>{{p3_h}}</h3><p>{{p3_t}}</p></li>
-          <li><span class="steps__n">4</span><h3>{{p4_h}}</h3><p>{{p4_t}}</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section packages packages--dark" aria-labelledby="pk-h">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="pk-h">{{pk_h}}</h2>
-          <p>{{pk_home_lead}}</p>
+<section class="scrolly" id="show">
+  <div class="pin" id="top">
+    <div class="hero band" id="hero">
+      <header class="hhead wrap">
+        <a class="logo" href="index.html" aria-label="{{home_label}}"><img src="{{base}}assets/img/jn-logo-white.png" width="240" height="198" alt="JN design"></a>
+        <nav class="links" aria-label="{{menu}}"><a href="work.html">{{nav_work}}</a><a href="services.html">{{nav_services}}</a><a href="about.html">{{nav_about}}</a><a href="contact.html">{{nav_contact}}</a></nav>
+        <div class="navr">
+          <a class="hmail top" href="mailto:julius.nordman@jnwebdesign.com" aria-label="{{email_label}} julius.nordman@jnwebdesign.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span class="tx">julius.nordman@jnwebdesign.com</span></a>
+          <span class="clock" id="clock">Helsinki</span>
+          <div class="lng" aria-label="{{lang_label}}"><a href="{{href_en}}" hreflang="en" lang="en"{{curlang_en}}>EN</a><a href="{{href_fi}}" hreflang="fi" lang="fi"{{curlang_fi}}>FI</a><a href="{{href_sv}}" hreflang="sv" lang="sv"{{curlang_sv}}>SV</a></div>
+          <a class="btn b-white" href="contact.html">{{cta_quote}} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </div>
-        <div class="pk-grid">
-          <article class="pk"><h3 class="pk__name">{{pk1_name}}</h3><p class="pk__price">{{pk1_price}}</p><p class="pk__text">{{pk1_text}}</p></article>
-          <article class="pk"><h3 class="pk__name">{{pk2_name}}</h3><p class="pk__price">{{pk2_price}}</p><p class="pk__text">{{pk2_text}}</p></article>
-          <article class="pk"><h3 class="pk__name">{{pk3_name}}</h3><p class="pk__price">{{pk3_price}}</p><p class="pk__text">{{pk3_text}}</p></article>
-        </div>
-        <a class="text-link text-link--light" href="services.html">{{pk_more}}</a>
+      </header>
+      <div class="stage" id="stage">
+        <div class="st" data-x=".39" data-y=".10" data-w="15" data-r="5" data-mw=".38" data-mx=".00" data-my="150"><div class="card"><img src="{{base}}assets/img/m/tase.jpg" width="960" height="600" alt="{{ts_alt_desktop}}"><span>Tase · {{ty_tase}}</span></div></div>
+        <div class="st" data-x=".57" data-y=".13" data-w="25" data-r="-7" data-mw=".62" data-mx=".14" data-my="30"><div class="card"><img src="{{base}}assets/img/m/vesala.jpg" width="960" height="600" alt="{{vs_alt_desktop}}"><span>Vesala · {{ty_vesala}}</span></div></div>
+        <div class="st" data-x=".79" data-y=".40" data-w="17" data-r="6" data-mw=".40" data-mx=".58" data-my="150"><div class="card"><img src="{{base}}assets/img/m/kiehkura.jpg" width="960" height="600" alt="{{kh_alt_desktop}}"><span>Kiehkura · {{ty_kiehkura}}</span></div></div>
+        <div class="st" data-x=".84" data-y=".11" data-r="-12" data-mx=".70" data-my="0"><div class="badge"><span>{{badge_top}}</span><b>{{pk1_price}}</b><span>{{badge_bot}}</span></div></div>
       </div>
-    </section>
+      <div class="hero-body wrap" id="heroBody">
+        <h1 aria-label="{{h_h1_label}}" style="--h1s:{{h1_scale}}"><span class="l" data-split aria-hidden="true">{{h_h1_a}}</span><span class="l" aria-hidden="true"><span data-split>{{h_h1_b}}&nbsp;</span><span class="win serif"><span class="reel"><span>{{h_reel1}}</span><span>{{h_reel2}}</span><span>{{h_reel3}}</span><span>{{h_reel1}}</span></span></span></span></h1>
+        <div class="hero-foot">
+          <div class="lead-col"><p class="lead">{{h_lead}} <b>{{h_lead_b}}</b></p><a class="lmail" href="mailto:julius.nordman@jnwebdesign.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>julius.nordman@jnwebdesign.com</a></div>
+          <div class="acts"><a class="btn b-blue" href="contact.html">{{h_start}} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn b-ghost" href="services.html">{{home_cta_packages}}</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="show-copy"><h2>{{show_h_a}} <span class="serif">{{show_h_b}}</span></h2></div>
+    <div class="rig" id="rig">
+      <div class="lid" id="lid"><div class="screen" id="screen">
+        <img src="{{base}}assets/img/shot-gclass-desktop.jpg" width="1440" height="900" alt="{{shot_alt_desktop}}" data-name="G-Class" data-type="{{ty_gclass}}" style="z-index:0">
+        <img src="{{base}}assets/img/shot-vesala-desktop.jpg" width="1440" height="900" alt="{{vs_alt_desktop}}" data-name="Vesala" data-type="{{ty_vesala}}" style="z-index:1" loading="lazy">
+        <img src="{{base}}assets/img/shot-kiehkura-desktop.jpg" width="1440" height="900" alt="{{kh_alt_desktop}}" data-name="Kiehkura" data-type="{{ty_kiehkura}}" style="z-index:2" loading="lazy">
+        <img src="{{base}}assets/img/shot-tase-desktop.jpg" width="1440" height="900" alt="{{ts_alt_desktop}}" data-name="Tase" data-type="{{ty_tase}}" style="z-index:3" loading="lazy">
+        <img src="{{base}}assets/img/shot-holvi-desktop.jpg" width="1440" height="900" alt="{{hv_alt_desktop}}" data-name="Holvi" data-type="{{ty_holvi}}" style="z-index:4" loading="lazy">
+        <div class="glare"></div>
+      </div></div>
+      <div class="base"></div>
+      <div class="ph l" id="phl"><img src="{{base}}assets/img/m/kiehkura-phone.jpg" width="520" height="1125" alt="{{kh_alt_phone}}" loading="lazy"></div>
+      <div class="ph r" id="phr"><img src="{{base}}assets/img/m/tase-phone.jpg" width="520" height="1125" alt="{{ts_alt_phone}}" loading="lazy"></div>
+    </div>
+    <div class="cap" id="cap" aria-hidden="true"><div class="n"><span id="capN">1</span><i> / 5</i></div><div class="nm" id="capName">G-Class</div><div class="ty" id="capType">{{ty_gclass}}</div></div>
+  </div>
+</section>
 
-{{cta_band}}
+<section class="strip" aria-label="{{strip_label}}">
+  <div class="track" id="track">
+    <img src="{{base}}assets/img/m/gclass.jpg" width="960" height="600" alt="" loading="lazy"><img src="{{base}}assets/img/m/vesala.jpg" width="960" height="600" alt="" loading="lazy"><img src="{{base}}assets/img/m/kiehkura.jpg" width="960" height="600" alt="" loading="lazy"><img src="{{base}}assets/img/m/tase.jpg" width="960" height="600" alt="" loading="lazy"><img src="{{base}}assets/img/m/holvi.jpg" width="960" height="600" alt="" loading="lazy">
+  </div>
+  <div class="tape" id="tape"><div class="row" id="tapeRow"><span>{{tape1}}</span><span>{{tape2}}</span><span>{{tape3}}</span><span>{{tape4}}</span></div></div>
+</section>
+
+<section class="scrolly say band" id="say">
+  <div class="pin"><div class="wrap say-in">
+    <p id="sayP">{{say_a}} <span class="w hl">{{say_hl}}</span> {{say_b}}</p>
+    <div class="watch" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(174,189,240,.18)" stroke-width="6"/><circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="#aebdf0" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><div class="t"><b id="sec">0.0</b><span>{{sec_label}}</span></div></div>
+  </div></div>
+</section>
+
+<section class="scrolly sheet band" id="packages">
+  <div class="pin wrap">
+    <div class="tease">
+      <h2>{{tease_h_a}}<br><span class="serif">{{tease_h_b}}</span></h2>
+      <div class="tease-row">
+        <p class="from" id="from"><span>{{from_word}}</span>{{pk1_price}}</p>
+        <div class="tease-r"><p>{{tease_t}}</p><a class="btn b-blue" href="services.html">{{tease_btn}} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hsteps-band band" id="process">
+  <div class="wrap">
+    <h2>{{steps_h_a}} <span class="serif">{{steps_h_b}}</span></h2>
+    <div class="hsteps" id="steps">
+      <svg class="path" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path id="pth" d="M30 60 C 140 -20, 200 140, 280 60 S 430 -20, 530 60 S 680 140, 780 60 S 930 -10, 1000 60" fill="none" stroke="#0a1024" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle id="dot" r="9" fill="#2f55e0" cx="30" cy="60"/></svg>
+      <div class="hstep"><div class="n">1</div><h3>{{p1_h}}</h3><p>{{p1_t}}</p></div>
+      <div class="hstep"><div class="n">2</div><h3>{{p2_h}}</h3><p>{{p2_t}}</p></div>
+      <div class="hstep"><div class="n">3</div><h3>{{p3_h}}</h3><p>{{p3_t}}</p></div>
+      <div class="hstep"><div class="n">4</div><h3>{{p4_h}}</h3><p>{{p4_t}}</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="end band" id="contact">
+  <div class="wrap">
+    <h2 aria-label="{{end_label}}"><span data-split aria-hidden="true">{{end_h_a}}</span><br><span data-split aria-hidden="true">{{end_h_b}} </span><span class="serif" data-split aria-hidden="true">{{end_h_c}}</span></h2>
+    <div class="end-row">
+      <div><p>{{cta_t}}</p><a class="lmail" href="mailto:julius.nordman@jnwebdesign.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>julius.nordman@jnwebdesign.com</a></div>
+      <a class="mag" id="mag" href="contact.html"><span>{{mag_a}}<br>{{mag_b}}</span></a>
+    </div>
+  </div>
+</section>
