@@ -152,22 +152,8 @@ if (mag && !reduce) mag.addEventListener('click', e => {
   setTimeout(() => go(mag.href), 700);
 });
 
-/* ---------- loader on the first visit to the home page ---------- */
-const loader = $('#loader');
-const start = () => body.classList.add('ready');
-if (!loader) start();
-else if (reduce || store('jn-seen') || root.classList.contains('wiping')) { loader.remove(); start(); }
-else {
-  store('jn-seen', '1'); body.classList.add('lock');
-  const t0 = performance.now(), dur = 1700;
-  const run = now => {
-    const p = clamp((now - t0) / dur);
-    $('#cnt').textContent = Math.round(inout(p) * 100); $('#lnp').style.setProperty('--p', inout(p));
-    if (p < 1) requestAnimationFrame(run);
-    else { loader.classList.add('out'); body.classList.remove('lock'); setTimeout(start, 250); setTimeout(() => loader.remove(), 1300); }
-  };
-  requestAnimationFrame(run);
-}
+/* ---------- page entrance: no loading screen, the hero animates straight in ---------- */
+requestAnimationFrame(() => body.classList.add('ready'));
 
 /* ---------- smooth wheel scrolling and anchor links ---------- */
 const prog = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
