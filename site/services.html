@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Services and pricing | JN design</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Packages and pricing | JN design</title>
   <meta name="description" content="Three website packages at fixed prices: one-page €350, small business site €550 and larger site from €800.">
   <meta name="author" content="Julius Nordman">
-  <meta name="theme-color" content="#e9ecee">
+  <meta name="theme-color" content="#0a1024">
   <link rel="canonical" href="https://jnwebdesign.com/services.html">
   <link rel="alternate" hreflang="fi" href="https://jnwebdesign.com/fi/services.html">
   <link rel="alternate" hreflang="sv" href="https://jnwebdesign.com/sv/services.html">
@@ -14,144 +14,138 @@
   <link rel="alternate" hreflang="x-default" href="https://jnwebdesign.com/services.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JN design">
-  <meta property="og:title" content="Services and pricing | JN design">
+  <meta property="og:title" content="Packages and pricing | JN design">
   <meta property="og:description" content="Three website packages at fixed prices: one-page €350, small business site €550 and larger site from €800.">
   <meta property="og:url" content="https://jnwebdesign.com/services.html">
   <meta property="og:locale" content="en_GB">
   <link rel="icon" type="image/png" href="assets/img/jn-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&family=Schibsted+Grotesk:wght@400..800&display=swap">
-  <link rel="stylesheet" href="assets/vendor/lenis.css">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Schibsted+Grotesk:wght@400;500;600&family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/motion.css">
   <script>
-    /* Respect reduced motion. Add ?motion=1 to the URL to force animation on for a demo (kept for this tab). */
+    /* Reduced motion shows every scene at rest. Add ?motion=1 to the URL to force animation on (kept for this tab).
+       A page reached through the blue page wipe starts covered, then the wipe lifts. */
     (function (root) {
       var force = /[?&]motion=1\b/.test(location.search);
       try {
         if (force) sessionStorage.setItem('jn-motion', '1');
         else force = sessionStorage.getItem('jn-motion') === '1';
+        if (sessionStorage.getItem('jn-wipe')) { root.classList.add('wiping'); sessionStorage.removeItem('jn-wipe'); }
       } catch (e) {}
-      var reduce = !force && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduce) { root.classList.add('reduce-motion'); return; }
-      root.classList.add('intro');
-      setTimeout(function () { root.classList.remove('intro'); }, 3000);
+      if (!force && window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('rm');
     })(document.documentElement);
   </script>
 </head>
-<body class="page-services">
+<body class="page-services v-pk">
   <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="bar" id="bar"></div>
+  <div class="cur" id="cur"></div><div class="ring" id="ring" data-drag="Drag" data-open="Open" data-hi="Hi!"><b id="ringT"></b></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
 
-  <header class="site-header">
-    <div class="site-header__inner">
-      <a class="logo" href="index.html" aria-label="JN design, home">
-        <img src="assets/img/jn-logo.png" width="728" height="600" alt="">
-      </a>
-      <nav id="site-nav" class="site-nav" aria-label="Menu">
-        <ul class="site-nav__links">
-          <li><a href="work.html">Work</a></li>
-          <li><a href="services.html" aria-current="page">Services</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-        <ul class="lang" aria-label="Language">
-          <li><a href="services.html" hreflang="en" lang="en" aria-current="true">EN</a></li>
-          <li><a href="fi/services.html" hreflang="fi" lang="fi">FI</a></li>
-          <li><a href="sv/services.html" hreflang="sv" lang="sv">SV</a></li>
-        </ul>
-      </nav>
-      <a class="btn btn--primary btn--small site-header__cta" href="contact.html">Get a quote</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        <span class="menu-toggle__bars" aria-hidden="true"></span>
-        <span class="visually-hidden">Menu</span>
-      </button>
+  <nav class="k-nav band" aria-label="Menu"><div class="sh-wrap">
+    <a class="logo" href="index.html" aria-label="JN design, home"><img src="assets/img/jn-logo-white.png" width="240" height="198" alt="JN design"></a>
+    <div class="k-links"><a href="index.html">Home</a><a href="work.html">Work</a><a href="services.html" aria-current="page">Packages</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+    <div class="k-navr">
+      <a class="hmail" href="mailto:julius.nordman@jnwebdesign.com" aria-label="Email julius.nordman@jnwebdesign.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span>julius.nordman@jnwebdesign.com</span></a>
+      <div class="lng" aria-label="Language"><a href="services.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="fi/services.html" hreflang="fi" lang="fi">FI</a><a href="sv/services.html" hreflang="sv" lang="sv">SV</a></div>
+      <a class="k-btn" href="contact.html">Get a quote</a>
     </div>
-  </header>
+  </div></nav>
 
   <main id="main">
-    <section class="section page-head">
-      <div class="wrap">
-        <h1 class="page-title">Services and pricing</h1>
-        <p class="page-lead">Three packages with fixed prices. Every site is designed and coded from scratch for your business.</p>
-      </div>
-    </section>
+<section class="scrolly band" id="kHero"><div class="pin"><div class="k-fit" id="kFit">
+  <div class="k-head" id="kHead"><h1>Which website is right for you?</h1><p class="k-sub">Three packages. One fixed price each, agreed before I start.</p></div>
+  <div class="k-line" id="kLine">
+   <article class="k-pk" data-sr="m"><div class="k-vis"><img src="assets/img/m/kiehkura.jpg" width="960" height="600" alt="Screenshot of the Kiehkura demo home page on desktop"></div><div class="k-tx"><h2>One-page</h2><p class="k-ln">Everything about you, on one beautiful page.</p><p class="k-price">€350</p><p class="k-tag">Ready in a day</p><div class="k-acts"><a class="k-btn" href="contact.html?package=1">Get a quote</a><a class="k-lnk" href="#kCmp">Compare<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div></div></article>
+   <article class="k-pk" data-sr="m"><div class="k-vis"><img src="assets/img/m/tase.jpg" width="960" height="600" alt="Screenshot of the Tase demo home page on desktop"></div><div class="k-tx"><h2>Small business site</h2><p class="k-ln">A few pages for services, prices and contact, in two languages.</p><p class="k-price">€550</p><p class="k-tag">Most chosen</p><div class="k-acts"><a class="k-btn" href="contact.html?package=2">Get a quote</a><a class="k-lnk" href="#kCmp">Compare<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div></div></article>
+   <article class="k-pk" data-sr="m"><div class="k-vis"><img src="assets/img/m/holvi.jpg" width="960" height="600" alt="Screenshot of the Holvi demo home page on desktop"></div><div class="k-tx"><h2>Larger site</h2><p class="k-ln">More pages, more languages, custom motion.</p><p class="k-price">from €800</p><p class="k-tag">Most custom</p><div class="k-acts"><a class="k-btn" href="contact.html?package=3">Get a quote</a><a class="k-lnk" href="#kCmp">Compare<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div></div></article>
+  </div>
+</div></div></section>
 
-    <section class="section packages packages--full">
-      <div class="wrap">
-        <div class="pk-grid">
-          <article class="pk">
-            <h2 class="pk__name">One-page</h2>
-            <p class="pk__price">€350</p>
-            <p class="pk__text">One clear page that says who you are and how to reach you.</p>
-            <ul class="pk__list"><li>Up to 6 sections on one page</li><li>Contact form</li><li>Works on mobile and desktop</li><li>Launch and domain setup</li></ul>
-            <a class="btn btn--ghost pk__btn" href="contact.html?package=1">Choose this</a>
-          </article>
-          <article class="pk pk--featured">
-            <h2 class="pk__name">Small business site</h2>
-            <p class="pk__price">€550</p>
-            <p class="pk__text">A few pages for your services, prices and contact details.</p>
-            <ul class="pk__list"><li>Up to 5 pages</li><li>Everything in the one-page</li><li>Basic SEO: page titles, descriptions and a sitemap</li></ul>
-            <a class="btn btn--primary pk__btn" href="contact.html?package=2">Choose this</a>
-          </article>
-          <article class="pk">
-            <h2 class="pk__name">Larger site</h2>
-            <p class="pk__price">from €800</p>
-            <p class="pk__text">A bigger site, more languages and custom animation.</p>
-            <ul class="pk__list"><li>Up to 10 pages</li><li>2 or 3 languages</li><li>Custom animations</li><li>Everything in the small business site</li></ul>
-            <a class="btn btn--ghost pk__btn" href="contact.html?package=3">Choose this</a>
-          </article>
-        </div>
+<section class="scrolly band" id="kHl"><div class="pin">
+  <div class="wrap k-hlw">
+    <h2 id="hlH">Get the highlights.</h2>
+    <div class="k-bento" id="kBento">
+      <div class="k-tile k-days" id="tDays" data-sr="m"><p class="k-kick">From first message to live site</p><div class="k-dayrow"><p class="k-big dnum">7</p><span class="k-dn">days, not months.</span></div></div>
+      <div class="k-tile k-fees" data-sr="m"><p class="k-kick">Hidden fees</p><div><p class="k-big" id="feeN">€0</p><p>You get a written price before work starts.</p></div></div>
+      <div class="k-tile k-phone" data-sr="m"><p>Made for the phone in your customer's hand.</p><div class="k-ph"><img id="kPhImg" src="assets/img/m/kiehkura-phone.jpg" width="520" height="1125" alt="The same page on a phone" loading="lazy"></div></div>
+      <div class="k-tile k-reply" data-sr="m"><div><p class="kd">Same-day replies.</p><p>Send a message or call. You talk straight to the person who builds your site.</p></div></div>
+      <div class="k-tile k-lang" id="tLang" data-sr="m"><p class="k-kick">Speaks your customers' language</p><p class="k-langw" id="kLangW" aria-label="Hei. Hej. Hello."><span lang="fi">Hei.</span><span lang="sv">Hej.</span><span lang="en">Hello.</span></p></div>
+    </div>
+  </div>
+  <div class="bigday" id="bigday" aria-hidden="true"><p class="k-kick">From first message to live site</p><div class="k-dayrow"><p class="k-big dnum" id="bdNum">90</p><span class="k-dn">days, not months.</span></div></div>
+</div></section>
 
-        <div class="included">
-          <h2>Always included</h2>
-          <ul>
-            <li>Visual design tailored to your brand</li><li>Responsive build for mobile and desktop</li><li>Fast load times and optimization</li><li>Contact form and analytics</li><li>Launch, domain setup and a walkthrough</li>
-          </ul>
-          <p class="included__terms">The price is always agreed up front. No hidden fees, no monthly lock-in.</p>
-        </div>
+<section class="k-cmp band" id="kCmp"><div class="wrap">
+  <h2 data-sr="a">Compare the packages.</h2>
+  <p class="k-sub" data-sr="a">Everything included, side by side.</p>
+  <div class="k-tbl" id="kTbl">
+   <div class="k-row hd"><div></div><div>One-page</div><div>Small business</div><div>Larger site</div></div>
+   <div class="k-row" data-sr="a"><div>Price</div><div>€350</div><div>€550</div><div>from €800</div></div>
+   <div class="k-row" data-sr="a"><div>Pages</div><div>1</div><div>Up to 5</div><div>Up to 10</div></div>
+   <div class="k-row" data-sr="a"><div>Languages</div><div>1</div><div>2</div><div>3 or more</div></div>
+   <div class="k-row" data-sr="a"><div>Contact form</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div></div>
+   <div class="k-row" data-sr="a"><div>Works on mobile and desktop</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div></div>
+   <div class="k-row" data-sr="a"><div>Launch and domain setup</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div></div>
+   <div class="k-row" data-sr="a"><div>Page titles, descriptions and sitemap</div><div><span class="no" role="img" aria-label="Not included">—</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div></div>
+   <div class="k-row" data-sr="a"><div>Custom animations</div><div><span class="no" role="img" aria-label="Not included">—</span></div><div><span class="no" role="img" aria-label="Not included">—</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div></div>
+   <div class="k-row" data-sr="a"><div>Written price before work starts</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div></div>
+  </div>
+</div></section>
 
-        <div class="other">
-          <div>
-            <h2>Need something else?</h2>
-            <p>A redesign, or something between the packages? Tell me what you need and I'll send a quote.</p>
-          </div>
-          <a class="btn btn--ghost" href="contact.html?package=4">Get a quote</a>
-        </div>
-      </div>
-    </section>
+<section class="k-cta band" id="kCta"><div class="wrap">
+  <h2 id="kCtaH">Ready when you are.</h2>
+  <p class="k-sub">Tell me briefly about your business. You get a written price, usually the same day.</p>
+  <a class="k-bigmail" href="mailto:julius.nordman@jnwebdesign.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>julius.nordman@jnwebdesign.com</a>
+  <div class="k-acts"><a class="k-btn" href="contact.html">Get a quote</a><a class="k-lnk" href="tel:+358452249789">Or call +358 45 224 9789<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
+</div></section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap site-footer__inner">
-      <div class="site-footer__brand">
-        <img class="site-footer__logo" src="assets/img/jn-logo.png" width="728" height="600" alt="JN design">
+  <footer class="sfoot band">
+    <div class="sh-wrap">
+      <div class="brand">
+        <img src="assets/img/jn-logo-white.png" width="240" height="198" alt="JN design">
         <p>Clear websites for small businesses, from Helsinki.</p>
+        <div class="lng" aria-label="Language"><a href="services.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="fi/services.html" hreflang="fi" lang="fi">FI</a><a href="sv/services.html" hreflang="sv" lang="sv">SV</a></div>
       </div>
       <div>
-        <h2>Pages</h2>
+        <b>Pages</b>
         <ul>
+          <li><a href="index.html">Home</a></li>
           <li><a href="work.html">Work</a></li>
-          <li><a href="services.html">Services</a></li>
+          <li><a href="services.html">Packages</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
       <div>
-        <h2>Contact</h2>
+        <b>Contact</b>
         <ul>
           <li><a href="mailto:julius.nordman@jnwebdesign.com">julius.nordman@jnwebdesign.com</a></li>
-          <li><a href="tel:+358452249789">045 224 9789</a></li>
+          <li><a href="tel:+358452249789">+358 45 224 9789</a></li>
           <li>Helsinki, Finland</li>
         </ul>
       </div>
-    </div>
-    <div class="wrap site-footer__bottom">
-      <p>© 2026 JN design, Julius Nordman</p>
+      <div class="sfoot-bot"><span>© 2026 JN design, Julius Nordman</span><span>Designed and coded in Helsinki.</span></div>
     </div>
   </footer>
 
-  <script src="assets/vendor/gsap.min.js"></script>
-  <script src="assets/vendor/lenis.min.js"></script>
-  <script src="assets/js/main.js"></script>
+  <button class="menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu" data-open="Open menu" data-close="Close menu"><span></span><span></span></button>
+  <div class="menu" id="menu" hidden>
+    <nav class="menu-in band" aria-label="Menu">
+      <a href="index.html">Home</a><a href="work.html">Work</a><a href="services.html">Packages</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+    </nav>
+    <div class="menu-foot band">
+      <div class="lng" aria-label="Language"><a href="services.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="fi/services.html" hreflang="fi" lang="fi">FI</a><a href="sv/services.html" hreflang="sv" lang="sv">SV</a></div>
+      <a class="lmail" href="mailto:julius.nordman@jnwebdesign.com">julius.nordman@jnwebdesign.com</a>
+      <a href="tel:+358452249789">+358 45 224 9789</a>
+    </div>
+  </div>
+  <a class="mailpill" id="pill" href="mailto:julius.nordman@jnwebdesign.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span class="lg">julius.nordman@jnwebdesign.com</span><span class="sh">Email me</span></a>
+  <div class="wipe" id="wipe" aria-hidden="true"><img src="assets/img/jn-logo-white.png" width="240" height="198" alt=""></div>
+
+  <script src="assets/js/motion.js"></script>
 </body>
 </html>

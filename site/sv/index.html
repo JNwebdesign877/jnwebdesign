@@ -2,11 +2,11 @@
 <html lang="sv">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>JN design | Webbplatser för små företag, Helsingfors</title>
   <meta name="description" content="Julius Nordman designar och kodar tydliga webbplatser för små företag i Helsingfors. Fasta priser från 350 €.">
   <meta name="author" content="Julius Nordman">
-  <meta name="theme-color" content="#e9ecee">
+  <meta name="theme-color" content="#0a1024">
   <link rel="canonical" href="https://jnwebdesign.com/sv/">
   <link rel="alternate" hreflang="fi" href="https://jnwebdesign.com/fi/">
   <link rel="alternate" hreflang="sv" href="https://jnwebdesign.com/sv/">
@@ -21,153 +21,180 @@
   <link rel="icon" type="image/png" href="../assets/img/jn-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&family=Schibsted+Grotesk:wght@400..800&display=swap">
-  <link rel="stylesheet" href="../assets/vendor/lenis.css">
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Schibsted+Grotesk:wght@400;500;600&family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../assets/css/motion.css">
   <script>
-    /* Respect reduced motion. Add ?motion=1 to the URL to force animation on for a demo (kept for this tab). */
+    /* Reduced motion shows every scene at rest. Add ?motion=1 to the URL to force animation on (kept for this tab).
+       A page reached through the blue page wipe starts covered, then the wipe lifts. */
     (function (root) {
       var force = /[?&]motion=1\b/.test(location.search);
       try {
         if (force) sessionStorage.setItem('jn-motion', '1');
         else force = sessionStorage.getItem('jn-motion') === '1';
+        if (sessionStorage.getItem('jn-wipe')) { root.classList.add('wiping'); sessionStorage.removeItem('jn-wipe'); }
       } catch (e) {}
-      var reduce = !force && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduce) { root.classList.add('reduce-motion'); return; }
-      root.classList.add('intro');
-      setTimeout(function () { root.classList.remove('intro'); }, 3000);
+      if (!force && window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('rm');
     })(document.documentElement);
   </script>
 </head>
-<body class="page-index">
+<body class="page-index v-home">
   <a class="skip-link" href="#main">Hoppa till innehållet</a>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="bar" id="bar"></div>
+  <div class="cur" id="cur"></div><div class="ring" id="ring" data-drag="Dra" data-open="Öppna" data-hi="Hej!"><b id="ringT"></b></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
 
-  <header class="site-header">
-    <div class="site-header__inner">
-      <a class="logo" href="index.html" aria-label="JN design, startsida">
-        <img src="../assets/img/jn-logo.png" width="728" height="600" alt="">
-      </a>
-      <nav id="site-nav" class="site-nav" aria-label="Meny">
-        <ul class="site-nav__links">
-          <li><a href="work.html">Arbeten</a></li>
-          <li><a href="services.html">Tjänster</a></li>
-          <li><a href="about.html">Om</a></li>
-          <li><a href="contact.html">Kontakt</a></li>
-        </ul>
-        <ul class="lang" aria-label="Språk">
-          <li><a href="../index.html" hreflang="en" lang="en">EN</a></li>
-          <li><a href="../fi/index.html" hreflang="fi" lang="fi">FI</a></li>
-          <li><a href="../sv/index.html" hreflang="sv" lang="sv" aria-current="true">SV</a></li>
-        </ul>
-      </nav>
-      <a class="btn btn--primary btn--small site-header__cta" href="contact.html">Be om offert</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        <span class="menu-toggle__bars" aria-hidden="true"></span>
-        <span class="visually-hidden">Meny</span>
-      </button>
+  <nav class="k-nav band" aria-label="Meny"><div class="sh-wrap">
+    <a class="logo" href="index.html" aria-label="JN design, startsida"><img src="../assets/img/jn-logo-white.png" width="240" height="198" alt="JN design"></a>
+    <div class="k-links"><a href="index.html">Hem</a><a href="work.html">Arbeten</a><a href="services.html">Paket</a><a href="about.html">Om</a><a href="contact.html">Kontakt</a></div>
+    <div class="k-navr">
+      <a class="hmail" href="mailto:julius.nordman@jnwebdesign.com" aria-label="E-post julius.nordman@jnwebdesign.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span>julius.nordman@jnwebdesign.com</span></a>
+      <div class="lng" aria-label="Språk"><a href="../index.html" hreflang="en" lang="en">EN</a><a href="../fi/index.html" hreflang="fi" lang="fi">FI</a><a href="../sv/index.html" hreflang="sv" lang="sv" aria-current="true">SV</a></div>
+      <a class="k-btn" href="contact.html">Be om offert</a>
     </div>
-  </header>
+  </div></nav>
 
   <main id="main">
-    <section class="hero">
-      <div class="wrap hero__grid">
-        <div class="hero__text">
-          <h1 class="hero__title">
-            <span class="line"><span>Moderna webbplatser</span></span>
-            <span class="line"><span>för små företag.</span></span>
-          </h1>
-          <p class="hero__lead">Jag heter Julius Nordman och är webbdesigner och utvecklare i Helsingfors. Jag designar och kodar din webbplats från början till slut, och vi kommer överens om priset innan jag börjar. Den blir klar på dagar, inte månader.</p>
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="services.html">Se paketen</a>
-            <a class="btn btn--ghost" href="contact.html">Be om offert</a>
-          </div>
-        </div>
-        <a class="hero__panel" href="../demos/g-class/index.html">
-          <span class="shots">
-            <span class="frame">
-              <span class="frame__bar">jnwebdesign.com/demos/g-class</span>
-              <img src="../assets/img/shot-gclass-desktop.jpg" width="1440" height="900" alt="Skärmbild av G-Class-demons startsida på dator">
-            </span>
-            <img class="phone" src="../assets/img/shot-gclass-phone.jpg" width="780" height="1688" alt="Samma sida på mobil">
-          </span>
-          <span class="hero__panel-text">
-            <span class="hero__panel-label">Senaste arbete</span>
-            <span class="hero__panel-title">G-Class-koncept</span>
-            <span class="hero__panel-link">Öppna demon</span>
-          </span>
-        </a>
-      </div>
-    </section>
+<div class="loader" id="loader" aria-hidden="true"><div class="ib"><img src="../assets/img/jn-logo-white.png" width="240" height="198" alt=""><div class="cnt"><b id="cnt">0</b><span>%</span></div><div class="ln"><i id="lnp"></i></div></div></div>
 
-    <section class="section process" aria-labelledby="process-h">
-      <div class="wrap">
-        <h2 id="process-h">Så går projektet till</h2>
-        <ol class="steps">
-          <li><span class="steps__n">1</span><h3>Berätta om ditt projekt</h3><p>Skicka ett meddelande eller ring. Jag svarar oftast samma dag.</p></li>
-          <li><span class="steps__n">2</span><h3>Vi kommer överens om innehåll och pris</h3><p>Du får ett skriftligt pris innan arbetet börjar. Inga dolda kostnader.</p></li>
-          <li><span class="steps__n">3</span><h3>Jag designar och kodar</h3><p>Du ser webbplatsen redan under arbetet och kan kommentera den.</p></li>
-          <li><span class="steps__n">4</span><h3>Publicering och genomgång</h3><p>Jag sköter publiceringen och domänkopplingen och går igenom den färdiga webbplatsen med dig.</p></li>
-        </ol>
+<section class="scrolly" id="show">
+  <div class="pin" id="top">
+    <div class="hero band" id="hero">
+      <header class="hhead wrap">
+        <a class="logo" href="index.html" aria-label="JN design, startsida"><img src="../assets/img/jn-logo-white.png" width="240" height="198" alt="JN design"></a>
+        <nav class="links" aria-label="Meny"><a href="work.html">Arbeten</a><a href="services.html">Paket</a><a href="about.html">Om</a><a href="contact.html">Kontakt</a></nav>
+        <div class="navr">
+          <a class="hmail top" href="mailto:julius.nordman@jnwebdesign.com" aria-label="E-post julius.nordman@jnwebdesign.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span class="tx">julius.nordman@jnwebdesign.com</span></a>
+          <span class="clock" id="clock">Helsinki</span>
+          <div class="lng" aria-label="Språk"><a href="../index.html" hreflang="en" lang="en">EN</a><a href="../fi/index.html" hreflang="fi" lang="fi">FI</a><a href="../sv/index.html" hreflang="sv" lang="sv" aria-current="true">SV</a></div>
+          <a class="btn b-white" href="contact.html">Be om offert <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+      </header>
+      <div class="stage" id="stage">
+        <div class="st" data-x=".39" data-y=".10" data-w="15" data-r="5" data-mw=".38" data-mx=".00" data-my="150"><div class="card"><img src="../assets/img/m/tase.jpg" width="960" height="600" alt="Skärmbild av Tase-demons startsida på dator"><span>Tase · Redovisningsbyrå</span></div></div>
+        <div class="st" data-x=".57" data-y=".13" data-w="25" data-r="-7" data-mw=".62" data-mx=".14" data-my="30"><div class="card"><img src="../assets/img/m/vesala.jpg" width="960" height="600" alt="Skärmbild av Vesala-demons startsida på en dator"><span>Vesala · Badrumsrenovering</span></div></div>
+        <div class="st" data-x=".79" data-y=".40" data-w="17" data-r="6" data-mw=".40" data-mx=".58" data-my="150"><div class="card"><img src="../assets/img/m/kiehkura.jpg" width="960" height="600" alt="Skärmbild av Kiehkura-demons startsida på dator"><span>Kiehkura · Frisörsalong</span></div></div>
+        <div class="st" data-x=".84" data-y=".11" data-r="-12" data-mx=".70" data-my="0"><div class="badge"><span>Fast pris</span><b>350 €</b><span>och uppåt</span></div></div>
       </div>
-    </section>
+      <div class="hero-body wrap" id="heroBody">
+        <h1 aria-label="Hemsidor som rör sig, säljer och syns" style="--h1s:.86"><span class="l" data-split aria-hidden="true">Hemsidor</span><span class="l" aria-hidden="true"><span data-split>som&nbsp;</span><span class="win serif"><span class="reel"><span>rör sig.</span><span>säljer.</span><span>syns.</span><span>rör sig.</span></span></span></span></h1>
+        <div class="hero-foot">
+          <div class="lead-col"><p class="lead">Jag heter Julius och är webbdesigner och utvecklare i Helsingfors. Jag designar och kodar din webbplats från grunden, till ett fast pris som vi kommer överens om innan jag börjar. <b>Klar på dagar, inte månader.</b></p><a class="lmail" href="mailto:julius.nordman@jnwebdesign.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>julius.nordman@jnwebdesign.com</a></div>
+          <div class="acts"><a class="btn b-blue" href="contact.html">Starta ett projekt <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn b-ghost" href="services.html">Se paketen</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="show-copy"><h2>Se sidan <span class="serif">vakna till liv.</span></h2></div>
+    <div class="rig" id="rig">
+      <div class="lid" id="lid"><div class="screen" id="screen">
+        <img src="../assets/img/shot-gclass-desktop.jpg" width="1440" height="900" alt="Skärmbild av G-Class-demons startsida på dator" data-name="G-Class" data-type="Bilkoncept" style="z-index:0">
+        <img src="../assets/img/shot-vesala-desktop.jpg" width="1440" height="900" alt="Skärmbild av Vesala-demons startsida på en dator" data-name="Vesala" data-type="Badrumsrenovering" style="z-index:1" loading="lazy">
+        <img src="../assets/img/shot-kiehkura-desktop.jpg" width="1440" height="900" alt="Skärmbild av Kiehkura-demons startsida på dator" data-name="Kiehkura" data-type="Frisörsalong" style="z-index:2" loading="lazy">
+        <img src="../assets/img/shot-tase-desktop.jpg" width="1440" height="900" alt="Skärmbild av Tase-demons startsida på dator" data-name="Tase" data-type="Redovisningsbyrå" style="z-index:3" loading="lazy">
+        <img src="../assets/img/shot-holvi-desktop.jpg" width="1440" height="900" alt="Skärmbild av Holvi-demons startsida på dator" data-name="Holvi" data-type="Restaurang" style="z-index:4" loading="lazy">
+        <div class="glare"></div>
+      </div></div>
+      <div class="base"></div>
+      <div class="ph l" id="phl"><img src="../assets/img/m/kiehkura-phone.jpg" width="520" height="1125" alt="Samma sida på mobil" loading="lazy"></div>
+      <div class="ph r" id="phr"><img src="../assets/img/m/tase-phone.jpg" width="520" height="1125" alt="Samma sida på mobil" loading="lazy"></div>
+    </div>
+    <div class="cap" id="cap" aria-hidden="true"><div class="n"><span id="capN">1</span><i> / 5</i></div><div class="nm" id="capName">G-Class</div><div class="ty" id="capType">Bilkoncept</div></div>
+  </div>
+</section>
 
-    <section class="section packages packages--dark" aria-labelledby="pk-h">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="pk-h">Paket</h2>
-          <p>Fasta priser som vi kommer överens om innan jag börjar.</p>
-        </div>
-        <div class="pk-grid">
-          <article class="pk"><h3 class="pk__name">Ensidig</h3><p class="pk__price">350 €</p><p class="pk__text">En tydlig sida som berättar vem du är och hur man når dig.</p></article>
-          <article class="pk"><h3 class="pk__name">Webbplats för småföretag</h3><p class="pk__price">550 €</p><p class="pk__text">Några sidor för tjänster, priser och kontaktuppgifter.</p></article>
-          <article class="pk"><h3 class="pk__name">Större webbplats</h3><p class="pk__price">från 800 €</p><p class="pk__text">En större webbplats, flera språk och egna animationer.</p></article>
-        </div>
-        <a class="text-link text-link--light" href="services.html">Se vad paketen innehåller</a>
-      </div>
-    </section>
+<section class="strip" aria-label="Senaste demos">
+  <div class="track" id="track">
+    <img src="../assets/img/m/gclass.jpg" width="960" height="600" alt="" loading="lazy"><img src="../assets/img/m/vesala.jpg" width="960" height="600" alt="" loading="lazy"><img src="../assets/img/m/kiehkura.jpg" width="960" height="600" alt="" loading="lazy"><img src="../assets/img/m/tase.jpg" width="960" height="600" alt="" loading="lazy"><img src="../assets/img/m/holvi.jpg" width="960" height="600" alt="" loading="lazy">
+  </div>
+  <div class="tape" id="tape"><div class="row" id="tapeRow"><span>Fasta priser</span><span>Designat från grunden</span><span>Klart på dagar</span><span>Gjort i Helsingfors</span></div></div>
+</section>
 
-    <section class="cta-band" aria-labelledby="cta-h">
-      <div class="wrap cta-band__inner">
-        <div>
-          <h2 id="cta-h">Ska vi sätta igång?</h2>
-          <p>Berätta kort om ditt projekt. Jag svarar oftast samma dag.</p>
-        </div>
-        <a class="btn btn--light" href="contact.html">Kontakta mig</a>
+<section class="scrolly say band" id="say">
+  <div class="pin"><div class="wrap say-in">
+    <p id="sayP">Ditt företag är bra på något. Din webbplats ska säga det på <span class="w hl">fem sekunder,</span> på vilken mobil som helst.</p>
+    <div class="watch" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(174,189,240,.18)" stroke-width="6"/><circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="#aebdf0" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><div class="t"><b id="sec">0.0</b><span>sekunder</span></div></div>
+  </div></div>
+</section>
+
+<section class="scrolly sheet band" id="packages">
+  <div class="pin wrap">
+    <div class="tease">
+      <h2>Välj storlek.<br><span class="serif">Priset står fast.</span></h2>
+      <div class="tease-row">
+        <p class="from" id="from"><span>från</span>350 €</p>
+        <div class="tease-r"><p>Tre paket, vart och ett till ett fast pris som du får skriftligt innan jag börjar. Inga dolda avgifter.</p><a class="btn b-blue" href="services.html">Se paketen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
+
+<section class="hsteps-band band" id="process">
+  <div class="wrap">
+    <h2>Från hej till lansering <span class="serif">i fyra steg</span></h2>
+    <div class="hsteps" id="steps">
+      <svg class="path" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path id="pth" d="M30 60 C 140 -20, 200 140, 280 60 S 430 -20, 530 60 S 680 140, 780 60 S 930 -10, 1000 60" fill="none" stroke="#0a1024" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle id="dot" r="9" fill="#2f55e0" cx="30" cy="60"/></svg>
+      <div class="hstep"><div class="n">1</div><h3>Berätta om ditt projekt</h3><p>Skicka ett meddelande eller ring. Jag svarar oftast samma dag.</p></div>
+      <div class="hstep"><div class="n">2</div><h3>Vi kommer överens om innehåll och pris</h3><p>Du får ett skriftligt pris innan arbetet börjar. Inga dolda kostnader.</p></div>
+      <div class="hstep"><div class="n">3</div><h3>Jag designar och kodar</h3><p>Du ser webbplatsen redan under arbetet och kan kommentera den.</p></div>
+      <div class="hstep"><div class="n">4</div><h3>Publicering och genomgång</h3><p>Jag sköter publiceringen och domänkopplingen och går igenom den färdiga webbplatsen med dig.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="end band" id="contact">
+  <div class="wrap">
+    <h2 aria-label="Låt oss göra något bra."><span data-split aria-hidden="true">Låt oss göra</span><br><span data-split aria-hidden="true">något </span><span class="serif" data-split aria-hidden="true">bra.</span></h2>
+    <div class="end-row">
+      <div><p>Berätta kort om ditt projekt. Jag svarar oftast samma dag.</p><a class="lmail" href="mailto:julius.nordman@jnwebdesign.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>julius.nordman@jnwebdesign.com</a></div>
+      <a class="mag" id="mag" href="contact.html"><span>Hör<br>av dig</span></a>
+    </div>
+  </div>
+</section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap site-footer__inner">
-      <div class="site-footer__brand">
-        <img class="site-footer__logo" src="../assets/img/jn-logo.png" width="728" height="600" alt="JN design">
+  <footer class="sfoot band">
+    <div class="sh-wrap">
+      <div class="brand">
+        <img src="../assets/img/jn-logo-white.png" width="240" height="198" alt="JN design">
         <p>Tydliga webbplatser för små företag från Helsingfors.</p>
+        <div class="lng" aria-label="Språk"><a href="../index.html" hreflang="en" lang="en">EN</a><a href="../fi/index.html" hreflang="fi" lang="fi">FI</a><a href="../sv/index.html" hreflang="sv" lang="sv" aria-current="true">SV</a></div>
       </div>
       <div>
-        <h2>Sidor</h2>
+        <b>Sidor</b>
         <ul>
+          <li><a href="index.html">Hem</a></li>
           <li><a href="work.html">Arbeten</a></li>
-          <li><a href="services.html">Tjänster</a></li>
+          <li><a href="services.html">Paket</a></li>
           <li><a href="about.html">Om</a></li>
           <li><a href="contact.html">Kontakt</a></li>
         </ul>
       </div>
       <div>
-        <h2>Kontaktuppgifter</h2>
+        <b>Kontaktuppgifter</b>
         <ul>
           <li><a href="mailto:julius.nordman@jnwebdesign.com">julius.nordman@jnwebdesign.com</a></li>
-          <li><a href="tel:+358452249789">045 224 9789</a></li>
+          <li><a href="tel:+358452249789">+358 45 224 9789</a></li>
           <li>Helsingfors, Finland</li>
         </ul>
       </div>
-    </div>
-    <div class="wrap site-footer__bottom">
-      <p>© 2026 JN design, Julius Nordman</p>
+      <div class="sfoot-bot"><span>© 2026 JN design, Julius Nordman</span><span>Designad och kodad i Helsingfors.</span></div>
     </div>
   </footer>
 
-  <script src="../assets/vendor/gsap.min.js"></script>
-  <script src="../assets/vendor/lenis.min.js"></script>
-  <script src="../assets/js/main.js"></script>
+  <button class="menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Öppna menyn" data-open="Öppna menyn" data-close="Stäng menyn"><span></span><span></span></button>
+  <div class="menu" id="menu" hidden>
+    <nav class="menu-in band" aria-label="Meny">
+      <a href="index.html">Hem</a><a href="work.html">Arbeten</a><a href="services.html">Paket</a><a href="about.html">Om</a><a href="contact.html">Kontakt</a>
+    </nav>
+    <div class="menu-foot band">
+      <div class="lng" aria-label="Språk"><a href="../index.html" hreflang="en" lang="en">EN</a><a href="../fi/index.html" hreflang="fi" lang="fi">FI</a><a href="../sv/index.html" hreflang="sv" lang="sv" aria-current="true">SV</a></div>
+      <a class="lmail" href="mailto:julius.nordman@jnwebdesign.com">julius.nordman@jnwebdesign.com</a>
+      <a href="tel:+358452249789">+358 45 224 9789</a>
+    </div>
+  </div>
+  <a class="mailpill" id="pill" href="mailto:julius.nordman@jnwebdesign.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span class="lg">julius.nordman@jnwebdesign.com</span><span class="sh">Mejla mig</span></a>
+  <div class="wipe" id="wipe" aria-hidden="true"><img src="../assets/img/jn-logo-white.png" width="240" height="198" alt=""></div>
+
+  <script src="../assets/js/motion.js"></script>
 </body>
 </html>

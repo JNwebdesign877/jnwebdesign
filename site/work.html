@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Work | JN design</title>
   <meta name="description" content="Finished websites and demos designed and coded by Julius Nordman.">
   <meta name="author" content="Julius Nordman">
-  <meta name="theme-color" content="#e9ecee">
+  <meta name="theme-color" content="#0a1024">
   <link rel="canonical" href="https://jnwebdesign.com/work.html">
   <link rel="alternate" hreflang="fi" href="https://jnwebdesign.com/fi/work.html">
   <link rel="alternate" hreflang="sv" href="https://jnwebdesign.com/sv/work.html">
@@ -21,209 +21,106 @@
   <link rel="icon" type="image/png" href="assets/img/jn-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&family=Schibsted+Grotesk:wght@400..800&display=swap">
-  <link rel="stylesheet" href="assets/vendor/lenis.css">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Schibsted+Grotesk:wght@400;500;600&family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/motion.css">
   <script>
-    /* Respect reduced motion. Add ?motion=1 to the URL to force animation on for a demo (kept for this tab). */
+    /* Reduced motion shows every scene at rest. Add ?motion=1 to the URL to force animation on (kept for this tab).
+       A page reached through the blue page wipe starts covered, then the wipe lifts. */
     (function (root) {
       var force = /[?&]motion=1\b/.test(location.search);
       try {
         if (force) sessionStorage.setItem('jn-motion', '1');
         else force = sessionStorage.getItem('jn-motion') === '1';
+        if (sessionStorage.getItem('jn-wipe')) { root.classList.add('wiping'); sessionStorage.removeItem('jn-wipe'); }
       } catch (e) {}
-      var reduce = !force && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduce) { root.classList.add('reduce-motion'); return; }
-      root.classList.add('intro');
-      setTimeout(function () { root.classList.remove('intro'); }, 3000);
+      if (!force && window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('rm');
     })(document.documentElement);
   </script>
 </head>
-<body class="page-work">
+<body class="page-work v-work">
   <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="bar" id="bar"></div>
+  <div class="cur" id="cur"></div><div class="ring" id="ring" data-drag="Drag" data-open="Open" data-hi="Hi!"><b id="ringT"></b></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
 
-  <header class="site-header">
-    <div class="site-header__inner">
-      <a class="logo" href="index.html" aria-label="JN design, home">
-        <img src="assets/img/jn-logo.png" width="728" height="600" alt="">
-      </a>
-      <nav id="site-nav" class="site-nav" aria-label="Menu">
-        <ul class="site-nav__links">
-          <li><a href="work.html" aria-current="page">Work</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-        <ul class="lang" aria-label="Language">
-          <li><a href="work.html" hreflang="en" lang="en" aria-current="true">EN</a></li>
-          <li><a href="fi/work.html" hreflang="fi" lang="fi">FI</a></li>
-          <li><a href="sv/work.html" hreflang="sv" lang="sv">SV</a></li>
-        </ul>
-      </nav>
-      <a class="btn btn--primary btn--small site-header__cta" href="contact.html">Get a quote</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        <span class="menu-toggle__bars" aria-hidden="true"></span>
-        <span class="visually-hidden">Menu</span>
-      </button>
+  <nav class="k-nav band" aria-label="Menu"><div class="sh-wrap">
+    <a class="logo" href="index.html" aria-label="JN design, home"><img src="assets/img/jn-logo-white.png" width="240" height="198" alt="JN design"></a>
+    <div class="k-links"><a href="index.html">Home</a><a href="work.html" aria-current="page">Work</a><a href="services.html">Packages</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+    <div class="k-navr">
+      <a class="hmail" href="mailto:julius.nordman@jnwebdesign.com" aria-label="Email julius.nordman@jnwebdesign.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span>julius.nordman@jnwebdesign.com</span></a>
+      <div class="lng" aria-label="Language"><a href="work.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="fi/work.html" hreflang="fi" lang="fi">FI</a><a href="sv/work.html" hreflang="sv" lang="sv">SV</a></div>
+      <a class="k-btn" href="contact.html">Get a quote</a>
     </div>
-  </header>
+  </div></nav>
 
   <main id="main">
-    <section class="section page-head">
-      <div class="wrap">
-        <h1 class="page-title">Work and demos</h1>
-        <p class="page-lead">Finished sites and demos I've made. Each one is live, so you can open it and click around.</p>
-      </div>
-    </section>
+<section class="scrolly" id="work">
+  <div class="pin">
+    <div class="hz" id="hz">
+      <div class="hz-head"><h1 class="hz-h">Fresh off<br>the desk</h1><p>Live demos I've designed and coded. Each one opens and clicks through like a real site.</p></div>
+      <a class="tile" href="demos/vesala/index.html"><div class="fr"><img src="assets/img/shot-vesala-desktop.jpg" width="1440" height="900" alt="Screenshot of the Vesala demo home page on a computer"></div><div class="meta"><b>Vesala</b><span>Bathroom renovation · price estimate</span></div></a>
+      <a class="tile tall" href="demos/kiehkura/index.html"><div class="fr"><img src="assets/img/shot-kiehkura-phone.jpg" width="780" height="1688" alt="The same page on a phone"></div><div class="meta"><b>Kiehkura</b><span>Hair salon · booking</span></div></a>
+      <a class="tile" href="demos/holvi/index.html"><div class="fr"><img src="assets/img/shot-holvi-desktop.jpg" width="1440" height="900" alt="Screenshot of the Holvi demo home page on desktop" loading="lazy"></div><div class="meta"><b>Holvi</b><span>Restaurant · menu and booking</span></div></a>
+      <a class="tile tall" href="demos/tase/en/index.html"><div class="fr"><img src="assets/img/shot-tase-phone.jpg" width="780" height="1688" alt="The same page on a phone" loading="lazy"></div><div class="meta"><b>Tase</b><span>Accounting · price calculator</span></div></a>
+      <a class="tile" href="demos/g-class/index.html"><div class="fr"><img src="assets/img/shot-gclass-desktop.jpg" width="1440" height="900" alt="Screenshot of the G-Class demo home page on desktop" loading="lazy"></div><div class="meta"><b>G-Class</b><span>Car concept · scroll animation</span></div></a>
+      <div class="hz-end"><b>Yours could be next.</b><a class="btn b-blue" href="contact.html">Start a project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </div>
+</section>
 
-    <section class="section work">
-      <div class="wrap">
-        <article class="case">
-          <a class="case__media shots" href="demos/tase/en/index.html" tabindex="-1">
-            <span class="frame">
-              <span class="frame__bar">jnwebdesign.com/demos/tase</span>
-              <img src="assets/img/shot-tase-desktop.jpg" width="1440" height="900" alt="Screenshot of the Tase demo home page on desktop">
-            </span>
-            <img class="phone" src="assets/img/shot-tase-phone.jpg" width="780" height="1688" alt="The same page on a phone">
-          </a>
-          <div class="case__text">
-            <h2 class="case__title">Tase, an accounting firm concept</h2>
-            <p>A concept site for a fictional accounting firm in Kallio, Helsinki: three separate pages, a price calculator that prints a monthly estimate as you change it, and a meeting request form. Made for my portfolio.</p>
-            <ul class="case__points">
-              <li>Three pages in Finnish and English</li>
-              <li>Live monthly price calculator</li>
-              <li>Meeting request form with checks</li>
-            </ul>
-            <a class="btn btn--primary" href="demos/tase/en/index.html">Open demo</a>
-            <p class="case__note">Tase is fictional. The people and prices are invented.</p>
-          </div>
-        </article>
-        <article class="case">
-          <a class="case__media shots" href="demos/holvi/index.html" tabindex="-1">
-            <span class="frame">
-              <span class="frame__bar">jnwebdesign.com/demos/holvi</span>
-              <img src="assets/img/shot-holvi-desktop.jpg" width="1440" height="900" alt="Screenshot of the Holvi demo home page on desktop">
-            </span>
-            <img class="phone" src="assets/img/shot-holvi-phone.jpg" width="780" height="1688" alt="The same page on a phone">
-          </a>
-          <div class="case__text">
-            <h2 class="case__title">Holvi, a restaurant concept</h2>
-            <p>A concept site for a fictional restaurant that cooks over an open fire in a Helsinki cellar: four separate pages, a menu you can filter by how each dish is cooked, and a table booking form. Made for my portfolio.</p>
-            <ul class="case__points">
-              <li>Four pages in English, Finnish and Swedish</li>
-              <li>Menu filter and live opening hours</li>
-              <li>Table booking form</li>
-            </ul>
-            <a class="btn btn--primary" href="demos/holvi/index.html">Open demo</a>
-            <p class="case__note">Holvi is fictional. The menu and its history are invented.</p>
-          </div>
-        </article>
-        <article class="case">
-          <a class="case__media shots" href="demos/kiehkura/index.html" tabindex="-1">
-            <span class="frame">
-              <span class="frame__bar">jnwebdesign.com/demos/kiehkura</span>
-              <img src="assets/img/shot-kiehkura-desktop.jpg" width="1440" height="900" alt="Screenshot of the Kiehkura demo home page on desktop">
-            </span>
-            <img class="phone" src="assets/img/shot-kiehkura-phone.jpg" width="780" height="1688" alt="The same page on a phone">
-          </a>
-          <div class="case__text">
-            <h2 class="case__title">Kiehkura, a hair salon concept</h2>
-            <p>A one-page concept site for a fictional hair colour salon in Punavuori, Helsinki: a price list that changes with hair length, the colourists, recent colour work and a booking widget that shows free times. Made for my portfolio, in Finnish.</p>
-            <ul class="case__points">
-              <li>One page in Finnish, built for phones first</li>
-              <li>Prices that update by hair length</li>
-              <li>Booking with stylist, day and free times</li>
-            </ul>
-            <a class="btn btn--primary" href="demos/kiehkura/index.html">Open demo</a>
-            <p class="case__note">Kiehkura is fictional. The prices, stylists and free times are invented.</p>
-            </div>
-          </article>
-          <article class="case">
-          <a class="case__media shots" href="demos/vesala/index.html" tabindex="-1">
-            <span class="frame">
-              <span class="frame__bar">jnwebdesign.com/demos/vesala</span>
-              <img src="assets/img/shot-vesala-desktop.jpg" width="1440" height="900" alt="Screenshot of the Vesala demo home page on a computer">
-            </span>
-            <img class="phone" src="assets/img/shot-vesala-phone.jpg" width="780" height="1688" alt="The same page on a phone">
-          </a>
-          <div class="case__text">
-            <h2 class="case__title">Vesala, renovation company concept</h2>
-            <p>A one-page concept site for a fictional bathroom renovation company in Helsinki: a price estimator, a day-by-day renovation schedule, past jobs and a quote request form. In Finnish, made for my portfolio.</p>
-            <ul class="case__points">
-              <li>Price estimate that updates as you choose</li>
-              <li>Service area, past jobs and business ID up front</li>
-              <li>Quote request form and a call button on phones</li>
-            </ul>
-            <a class="btn btn--primary" href="demos/vesala/index.html">Open the demo</a>
-            <p class="case__note">Vesala is fictional. Prices, jobs and reviews are invented.</p>
-          </div>
-        </article>
-        <article class="case">
-          <a class="case__media shots" href="demos/g-class/index.html" tabindex="-1">
-            <span class="frame">
-              <span class="frame__bar">jnwebdesign.com/demos/g-class</span>
-              <img src="assets/img/shot-gclass-desktop.jpg" width="1440" height="900" alt="Screenshot of the G-Class demo home page on desktop">
-            </span>
-            <img class="phone" src="assets/img/shot-gclass-phone.jpg" width="780" height="1688" alt="The same page on a phone">
-          </a>
-          <div class="case__text">
-            <h2 class="case__title">G-Class concept</h2>
-            <p>An unofficial concept site for the Mercedes-Benz G-Class: seven separate pages, a model comparison and a G-TURN animation that spins as you scroll. Made for my portfolio.</p>
-            <ul class="case__points">
-              <li>Seven pages</li>
-              <li>Model comparison with real specs</li>
-              <li>Test-drive booking form</li>
-            </ul>
-            <a class="btn btn--primary" href="demos/g-class/index.html">Open demo</a>
-            <p class="case__note">Not commissioned or endorsed by Mercedes-Benz.</p>
-          </div>
-        </article>
-        <p class="work__more">New demos will appear here as I finish them.</p>
-      </div>
-    </section>
-
-    <section class="cta-band" aria-labelledby="cta-h">
-      <div class="wrap cta-band__inner">
-        <div>
-          <h2 id="cta-h">Ready to start?</h2>
-          <p>Tell me briefly about your project. I usually reply the same day.</p>
-        </div>
-        <a class="btn btn--light" href="contact.html">Get in touch</a>
-      </div>
-    </section>
+<section class="wk-end band" id="wkEnd"><div class="wrap">
+  <h2>Want one <span class="serif">like these?</span></h2>
+  <p>Tell me briefly about your business. You get a written price, usually the same day.</p>
+  <a class="lmail big" href="mailto:julius.nordman@jnwebdesign.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>julius.nordman@jnwebdesign.com</a>
+  <div class="acts"><a class="btn b-blue" href="contact.html">Start a project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn b-ghost" href="services.html">See the packages</a></div>
+  <p class="tile-note">Holvi, Tase, Kiehkura and Vesala are fictional businesses made for my portfolio. Not commissioned or endorsed by Mercedes-Benz.</p>
+</div></section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap site-footer__inner">
-      <div class="site-footer__brand">
-        <img class="site-footer__logo" src="assets/img/jn-logo.png" width="728" height="600" alt="JN design">
+  <footer class="sfoot band">
+    <div class="sh-wrap">
+      <div class="brand">
+        <img src="assets/img/jn-logo-white.png" width="240" height="198" alt="JN design">
         <p>Clear websites for small businesses, from Helsinki.</p>
+        <div class="lng" aria-label="Language"><a href="work.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="fi/work.html" hreflang="fi" lang="fi">FI</a><a href="sv/work.html" hreflang="sv" lang="sv">SV</a></div>
       </div>
       <div>
-        <h2>Pages</h2>
+        <b>Pages</b>
         <ul>
+          <li><a href="index.html">Home</a></li>
           <li><a href="work.html">Work</a></li>
-          <li><a href="services.html">Services</a></li>
+          <li><a href="services.html">Packages</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
       <div>
-        <h2>Contact</h2>
+        <b>Contact</b>
         <ul>
           <li><a href="mailto:julius.nordman@jnwebdesign.com">julius.nordman@jnwebdesign.com</a></li>
-          <li><a href="tel:+358452249789">045 224 9789</a></li>
+          <li><a href="tel:+358452249789">+358 45 224 9789</a></li>
           <li>Helsinki, Finland</li>
         </ul>
       </div>
-    </div>
-    <div class="wrap site-footer__bottom">
-      <p>© 2026 JN design, Julius Nordman</p>
+      <div class="sfoot-bot"><span>© 2026 JN design, Julius Nordman</span><span>Designed and coded in Helsinki.</span></div>
     </div>
   </footer>
 
-  <script src="assets/vendor/gsap.min.js"></script>
-  <script src="assets/vendor/lenis.min.js"></script>
-  <script src="assets/js/main.js"></script>
+  <button class="menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu" data-open="Open menu" data-close="Close menu"><span></span><span></span></button>
+  <div class="menu" id="menu" hidden>
+    <nav class="menu-in band" aria-label="Menu">
+      <a href="index.html">Home</a><a href="work.html">Work</a><a href="services.html">Packages</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+    </nav>
+    <div class="menu-foot band">
+      <div class="lng" aria-label="Language"><a href="work.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="fi/work.html" hreflang="fi" lang="fi">FI</a><a href="sv/work.html" hreflang="sv" lang="sv">SV</a></div>
+      <a class="lmail" href="mailto:julius.nordman@jnwebdesign.com">julius.nordman@jnwebdesign.com</a>
+      <a href="tel:+358452249789">+358 45 224 9789</a>
+    </div>
+  </div>
+  <a class="mailpill" id="pill" href="mailto:julius.nordman@jnwebdesign.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span class="lg">julius.nordman@jnwebdesign.com</span><span class="sh">Email me</span></a>
+  <div class="wipe" id="wipe" aria-hidden="true"><img src="assets/img/jn-logo-white.png" width="240" height="198" alt=""></div>
+
+  <script src="assets/js/motion.js"></script>
 </body>
 </html>

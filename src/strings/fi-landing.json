@@ -38,7 +38,7 @@
       "lp_q3": "Onko kuukausimaksuja?",
       "lp_a3": "Minulle ei makseta kuukausimaksuja. Maksat sivustosta kerran sovitun hinnan.",
       "lp_q4": "Millä kielillä palvelet?",
-      "lp_a4": "Suomeksi, ruotsiksi ja englanniksi. Myös sivuston voi tehdä kahdelle tai kolmelle kielelle laajemmassa paketissa."
+      "lp_a4": "Suomeksi, ruotsiksi ja englanniksi. Pienyrityksen sivusto tehdään kahdelle kielelle ja laajempi sivusto kolmelle tai useammalle."
     },
     {
       "slug": "kotisivut-ravintolalle-helsinki",
@@ -61,13 +61,13 @@
       "lp_n4_t": "Omat kuvasi ruoasta ja tilasta isosti ja nopeasti latautuen.",
       "lp_demo_h": "Katso Holvi, ravintolademoni",
       "lp_demo_t": "Holvi on kuvitteellinen ravintola, joka kokkaa avotulella kellarissa Kruununhaassa. Sivustolla on ruokalista, jonka voi suodattaa kypsennystavan mukaan, aukioloajat ja pöytävarauslomake, ja se toimii suomeksi, ruotsiksi ja englanniksi.",
-      "lp_pk_tip": "Ravintolalle sopii yleensä pienyrityksen sivusto: etusivu, ruokalista, tarina ja yhteystiedot. Jos haluat sivut myös englanniksi turisteille tai ruotsiksi, valitse laajempi sivusto.",
+      "lp_pk_tip": "Ravintolalle sopii yleensä pienyrityksen sivusto: etusivu, ruokalista, tarina ja yhteystiedot kahdella kielellä, esimerkiksi suomeksi ja englanniksi turisteille. Jos haluat myös ruotsinkielisen version, valitse laajempi sivusto.",
       "lp_q1": "Voiko ruokalistaa päivittää?",
       "lp_a1": "Voi. Lähetä uusi lista, niin päivitän sen sivuille. Sovitaan päivitysten hinnasta etukäteen.",
       "lp_q2": "Voiko sivulle lisätä pöytävarauksen?",
       "lp_a2": "Voi. Teen sivulle varauslomakkeen, joka lähettää varauspyynnön sähköpostiisi, tai linkitän sivun varausjärjestelmään, jota jo käytät.",
       "lp_q3": "Saako sivut myös englanniksi?",
-      "lp_a3": "Saa. Laajempi sivusto tehdään kahdelle tai kolmelle kielelle, kuten Holvi-demo.",
+      "lp_a3": "Saa. Pienyrityksen sivusto tehdään kahdelle kielelle ja laajempi sivusto kolmelle tai useammalle, kuten Holvi-demo.",
       "lp_q4": "Paljonko ravintolan kotisivut maksavat?",
       "lp_a4": "Yksisivuinen maksaa 350 €, pienyrityksen sivusto 550 € ja laajempi sivusto alkaen 800 €. Hinta sovitaan kirjallisesti ennen kuin aloitan, eikä kuukausimaksuja ole."
     },

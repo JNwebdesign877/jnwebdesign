@@ -1,7 +1,7 @@
-# Builds the static site in ..\site from templates\ and strings\.
+# Builds the static site in ..\site from templates/ and strings/.
 # Run from anywhere:  powershell -ExecutionPolicy Bypass -File src\build.ps1
 # English (the default) goes in site\, Finnish in site\fi\, Swedish in site\sv\.
-# Finnish-only local search pages (strings\fi-landing.json) go in site\fi\ too.
+# Finnish-only local search pages (strings/fi-landing.json) go in site\fi\ too.
 
 $ErrorActionPreference = 'Stop'
 $src   = $PSScriptRoot
@@ -25,13 +25,19 @@ if ($config.cf_analytics_token) {
   $analytics = "  <script defer src=`"https://static.cloudflareinsights.com/beacon.min.js`" data-cf-beacon='{`"token`": `"$($config.cf_analytics_token)`"}'></script>`n"
 }
 
-$layout = Read-Text (Join-Path $src 'templates\_layout.html')
-$cta    = Read-Text (Join-Path $src 'templates\_cta.html')
+$layout = Read-Text (Join-Path $src 'templates/_layout.html')
+$cta    = Read-Text (Join-Path $src 'templates/_cta.html')
 
 function Get-LangPath($lang) { if ($lang -eq $default) { '' } else { "$lang/" } }
 
+# Which look each page gets. Home, work and packages (services) have their own scroll scenes;
+# the other pages use the light paper look and also load the older content styles.
+$views = @{ index = 'home'; work = 'work'; services = 'pk' }
+function Get-View($page) { if ($views.ContainsKey($page)) { $views[$page] } else { 'plain' } }
+function Get-PageCss($page, $base) { if ((Get-View $page) -eq 'plain') { "  <link rel=""stylesheet"" href=""$($base)assets/css/style.css"">`n" } else { '' } }
+
 # Finnish local search pages: one template, one entry per business type.
-$landing = Read-Text (Join-Path $src 'strings\fi-landing.json') | ConvertFrom-Json
+$landing = Read-Text (Join-Path $src 'strings/fi-landing.json') | ConvertFrom-Json
 $footerLp = "`n          <li><a href=""$($landing.pages[0].slug).html"">$($landing.shared.footer_industries)</a></li>"
 
 # Fill {{key}} from $v, recording keys with no value.
@@ -45,7 +51,7 @@ function Fill($html, $v, $where) {
 
 $missing = @{}
 foreach ($lang in $langs) {
-  $json = Read-Text (Join-Path $src "strings\$lang.json") | ConvertFrom-Json
+  $json = Read-Text (Join-Path $src "strings/$lang.json") | ConvertFrom-Json
   $s = @{}
   $json.PSObject.Properties | ForEach-Object { $s[$_.Name] = $_.Value }
   $config.PSObject.Properties | ForEach-Object { $s[$_.Name] = $_.Value }
@@ -56,11 +62,13 @@ foreach ($lang in $langs) {
 
   foreach ($page in $pages) {
     $file = "$page.html"
-    $body = (Read-Text (Join-Path $src "templates\$file")).Replace('{{cta_band}}', $cta.TrimEnd())
+    $body = (Read-Text (Join-Path $src "templates/$file")).Replace('{{cta_band}}', $cta.TrimEnd())
     $html = $layout.Replace('{{content}}', $body.TrimEnd())
 
     $v = @{} + $s
     $v['page']  = $page
+    $v['view']  = Get-View $page
+    $v['page_css'] = Get-PageCss $page $base
     $v['analytics'] = $analytics
     $v['base']  = $base
     $v['title'] = $s["t_$page"]
@@ -85,14 +93,14 @@ foreach ($lang in $langs) {
 
 # Finnish local search pages, in site\fi\. They have no English or Swedish
 # version, so the language links go to the services page in that language.
-$lpTemplate = Read-Text (Join-Path $src 'templates\landing.html')
+$lpTemplate = Read-Text (Join-Path $src 'templates/landing.html')
 $dir = Join-Path $out 'fi'
 foreach ($p in $landing.pages) {
   $file = "$($p.slug).html"
   $links = ($landing.pages | Where-Object { $_.slug -ne $p.slug } | ForEach-Object {
     "          <li><a href=""$($_.slug).html"">$($_.link)</a></li>"
   }) -join "`n"
-  $demo = Read-Text (Join-Path $src "templates\_lp_demo_$($p.demo).html")
+  $demo = Read-Text (Join-Path $src "templates/_lp_demo_$($p.demo).html")
   $body = $lpTemplate.Replace('{{cta_band}}', $cta.TrimEnd()).Replace('{{lp_demo}}', $demo.TrimEnd()).Replace('{{lp_links}}', $links)
   $html = $layout.Replace('{{content}}', $body.TrimEnd())
 
@@ -100,6 +108,8 @@ foreach ($p in $landing.pages) {
   $landing.shared.PSObject.Properties | ForEach-Object { $v[$_.Name] = $_.Value }
   $p.PSObject.Properties | ForEach-Object { $v[$_.Name] = $_.Value }
   $v['page']  = 'landing'
+  $v['view']  = 'plain'
+  $v['page_css'] = Get-PageCss 'landing' '../'
   $v['base']  = '../'
   $v['title'] = $p.t
   $v['desc']  = $p.d
