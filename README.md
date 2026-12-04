@@ -20,11 +20,18 @@ Styles are in `site/assets/css/style.css` and need no rebuild.
 ## View it
 Double-click `site/index.html`. To see the animations when Windows has "Animation effects" turned off, add `?motion=1` to the end of the address.
 
-## Netlify
-The site is the Netlify project **jnwebdesign** (https://jnwebdesign.netlify.app), with form detection on. To publish changes, ask Claude to deploy `site/` to the jnwebdesign project. Or drag the `site` folder (not `jn-design`) onto the project's Deploys page at app.netlify.com/projects/jnwebdesign/deploys.
+## Publishing
+The live site at https://jnwebdesign.com is served by **GitHub Pages**. Every merge to `main` publishes `site/` automatically (`.github/workflows/pages.yml`).
 
-`site/.netlify/state.json` only holds the project id, which links the folder to the project.
+The Netlify project **jnwebdesign** (https://jnwebdesign.netlify.app) is an older copy and is not what jnwebdesign.com shows. `site/.netlify/state.json` only holds that project's id.
 
-Domain: `jnwebdesign.com` is registered at Name.com. Email runs on Google (MX record), so only change the website records:
-- `A` record for `@` pointing to `75.2.60.5`
-- `CNAME` record for `www` pointing to `jnwebdesign.netlify.app`
+Domain: `jnwebdesign.com` is registered at Name.com. Email runs on Google (MX record), so only change the website records.
+
+## Sitemap and robots.txt
+The build writes `site/sitemap.xml` (all pages in English, Finnish and Swedish, with language links) and `site/robots.txt`. Add a page to `$pages` in `src/build.ps1` and it is included on the next build. After the first publish, submit `https://jnwebdesign.com/sitemap.xml` in Google Search Console.
+
+## Visitor analytics
+The site uses Cloudflare Web Analytics: free, no cookies and no personal data, so no cookie banner is needed. To turn it on:
+1. Sign in at dash.cloudflare.com (a free account is enough), open **Web Analytics**, add the site `jnwebdesign.com` and choose the JavaScript snippet option. The domain does not need to move to Cloudflare.
+2. Copy the token from the snippet (the value after `"token":`) into `src/config.json` as `cf_analytics_token`.
+3. Rebuild the pages. While the token is empty, no analytics script is added.

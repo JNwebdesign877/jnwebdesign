@@ -17,6 +17,14 @@ function Read-Text($path) { [IO.File]::ReadAllText($path, $utf8) }
 
 $config = Read-Text (Join-Path $src 'config.json') | ConvertFrom-Json
 
+# Visitor analytics: Cloudflare Web Analytics (no cookies, no personal data).
+# Paste the site token from dash.cloudflare.com > Web Analytics into config.json
+# as cf_analytics_token. While it is empty, no analytics script is added.
+$analytics = ''
+if ($config.cf_analytics_token) {
+  $analytics = "  <script defer src=`"https://static.cloudflareinsights.com/beacon.min.js`" data-cf-beacon='{`"token`": `"$($config.cf_analytics_token)`"}'></script>`n"
+}
+
 $layout = Read-Text (Join-Path $src 'templates\_layout.html')
 $cta    = Read-Text (Join-Path $src 'templates\_cta.html')
 
@@ -53,6 +61,7 @@ foreach ($lang in $langs) {
 
     $v = @{} + $s
     $v['page']  = $page
+    $v['analytics'] = $analytics
     $v['base']  = $base
     $v['title'] = $s["t_$page"]
     $v['desc']  = $s["d_$page"]
@@ -102,9 +111,36 @@ foreach ($p in $landing.pages) {
   $v['abs_self'] = $domain + 'fi/' + $file
   $v['alternates'] = "<link rel=""alternate"" hreflang=""fi"" href=""$($v['abs_self'])"">"
   $v['footer_lp'] = $footerLp
+  $v['analytics'] = $analytics
 
   $html = Fill $html $v "fi/$file"
   [IO.File]::WriteAllText((Join-Path $dir $file), $html.Replace("`r`n", "`n"), $utf8)
 }
 "built $($landing.pages.Count) Finnish local pages"
+
+# sitemap.xml and robots.txt: every page in every language, with language alternates.
+$sm = New-Object System.Text.StringBuilder
+[void]$sm.Append("<?xml version=`"1.0`" encoding=`"UTF-8`"?>`n")
+[void]$sm.Append("<urlset xmlns=`"http://www.sitemaps.org/schemas/sitemap/0.9`" xmlns:xhtml=`"http://www.w3.org/1999/xhtml`">`n")
+foreach ($page in $pages) {
+  $file = if ($page -eq 'index') { '' } else { "$page.html" }
+  foreach ($lang in $langs) {
+    [void]$sm.Append("  <url>`n    <loc>$domain$(Get-LangPath $lang)$file</loc>`n")
+    foreach ($l in $langs) {
+      [void]$sm.Append("    <xhtml:link rel=`"alternate`" hreflang=`"$l`" href=`"$domain$(Get-LangPath $l)$file`"/>`n")
+    }
+    [void]$sm.Append("    <xhtml:link rel=`"alternate`" hreflang=`"x-default`" href=`"$domain$(Get-LangPath $default)$file`"/>`n  </url>`n")
+  }
+}
+# Single-language landing pages that are not built from the templates above.
+# Each one is listed only once its file exists in site/, so the sitemap never points to a missing page.
+$extra = $landing.pages | ForEach-Object { "fi/$($_.slug).html" }
+foreach ($e in $extra) {
+  if (Test-Path (Join-Path $out $e)) { [void]$sm.Append("  <url>`n    <loc>$domain$e</loc>`n  </url>`n") }
+}
+[void]$sm.Append("</urlset>`n")
+[IO.File]::WriteAllText((Join-Path $out 'sitemap.xml'), $sm.ToString(), $utf8)
+[IO.File]::WriteAllText((Join-Path $out 'robots.txt'), "User-agent: *`nAllow: /`n`nSitemap: ${domain}sitemap.xml`n", $utf8)
+"built sitemap.xml and robots.txt"
+
 if ($missing.Count) { "MISSING KEYS:"; $missing.Keys | Sort-Object; exit 1 }
