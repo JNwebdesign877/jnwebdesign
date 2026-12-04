@@ -14,6 +14,9 @@ Plain HTML, CSS and JS in three languages. No Lovable, no Node.
 
 Styles are in `site/assets/css/style.css` and need no rebuild.
 
+## Finnish local search pages
+`site/fi/kotisivut-*.html` are Finnish-only pages for searches like "kotisivut yritykselle Helsinki", one per business type. Their text is in `src/strings/fi-landing.json` and their layout in `src/templates/landing.html`. To add a business type, copy one entry in `pages`, change its `slug` and text, and rebuild. `demo` picks the demo shown (`holvi` or `gclass`), and `lp_pkg` the package the quote button preselects.
+
 ## View it
 Double-click `site/index.html`. To see the animations when Windows has "Animation effects" turned off, add `?motion=1` to the end of the address.
 

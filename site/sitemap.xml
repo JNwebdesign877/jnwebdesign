@@ -105,4 +105,16 @@
     <xhtml:link rel="alternate" hreflang="sv" href="https://jnwebdesign.com/sv/contact.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jnwebdesign.com/contact.html"/>
   </url>
+  <url>
+    <loc>https://jnwebdesign.com/fi/kotisivut-yritykselle-helsinki.html</loc>
+  </url>
+  <url>
+    <loc>https://jnwebdesign.com/fi/kotisivut-ravintolalle-helsinki.html</loc>
+  </url>
+  <url>
+    <loc>https://jnwebdesign.com/fi/kotisivut-remonttiyritykselle-helsinki.html</loc>
+  </url>
+  <url>
+    <loc>https://jnwebdesign.com/fi/kotisivut-kauneushoitolalle-helsinki.html</loc>
+  </url>
 </urlset>
