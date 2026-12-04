@@ -13,9 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..600&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=1">
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
   <script>document.documentElement.classList.remove("no-js")</script>
-  <script defer src="assets/js/main.js?v=1"></script>
+  <script defer src="assets/js/main.js?v=2"></script>
 </head>
 <body data-lang="fi">
   <a class="skip-link" href="#main">Siirry sisältöön</a>
@@ -27,6 +27,7 @@
           <li><a href="palvelut.html" aria-current="page">Palvelut ja hinnat</a></li>
           <li><a href="index.html#kuukausi">Näin kuukausi kulkee</a></li>
           <li><a href="yhteys.html">Yhteystiedot</a></li>
+          <li class="site-nav__book"><a class="btn btn--ink" href="yhteys.html">Varaa tapaaminen</a></li>
         </ul>
       </nav>
       <nav class="lang" aria-label="Kieli"><a href="palvelut.html" lang="fi" hreflang="fi" aria-current="true">FI</a><a href="en/palvelut.html" lang="en" hreflang="en">EN</a></nav>
@@ -63,6 +64,38 @@
               <tr><th scope="row">Palkanlaskenta, per palkansaaja</th><td data-col="Toiminimi">19 €</td><td data-col="Osakeyhtiö">19 €</td><td data-col="Yhdistys">19 €</td></tr>
             </tbody>
           </table>
+        </div>
+        <div class="pcards">
+          <section class="pcard" aria-label="Toiminimi">
+            <h3>Toiminimi</h3>
+            <dl class="plist">
+              <div><dt>Kirjanpito ja kuukausiraportti</dt><dd>59 €</dd></div>
+              <div><dt>Tositteita sisältyy</dt><dd>20</dd></div>
+              <div><dt>Lisätosite</dt><dd>0,90 €</dd></div>
+              <div><dt>ALV-ilmoitukset</dt><dd>12 €</dd></div>
+              <div><dt>Palkanlaskenta, per palkansaaja</dt><dd>19 €</dd></div>
+            </dl>
+          </section>
+          <section class="pcard" aria-label="Osakeyhtiö">
+            <h3>Osakeyhtiö</h3>
+            <dl class="plist">
+              <div><dt>Kirjanpito ja kuukausiraportti</dt><dd>129 €</dd></div>
+              <div><dt>Tositteita sisältyy</dt><dd>40</dd></div>
+              <div><dt>Lisätosite</dt><dd>0,90 €</dd></div>
+              <div><dt>ALV-ilmoitukset</dt><dd>sisältyy</dd></div>
+              <div><dt>Palkanlaskenta, per palkansaaja</dt><dd>19 €</dd></div>
+            </dl>
+          </section>
+          <section class="pcard" aria-label="Yhdistys">
+            <h3>Yhdistys</h3>
+            <dl class="plist">
+              <div><dt>Kirjanpito ja kuukausiraportti</dt><dd>49 €</dd></div>
+              <div><dt>Tositteita sisältyy</dt><dd>20</dd></div>
+              <div><dt>Lisätosite</dt><dd>0,90 €</dd></div>
+              <div><dt>ALV-ilmoitukset</dt><dd>12 €</dd></div>
+              <div><dt>Palkanlaskenta, per palkansaaja</dt><dd>19 €</dd></div>
+            </dl>
+          </section>
         </div>
         <div class="prices__grid">
           <div>
@@ -126,7 +159,7 @@
     <div class="wrap site-footer__grid">
       <div>
         <a class="wordmark" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18M3 12h18M12 12v8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Tase</a>
-        <p>Fleminginkatu, Kallio, Helsinki<br>Arkisin 8.30–16.30</p>
+        <p>Fleminginkatu, Kallio, Helsinki<br>Arkisin 8.30–16.30<br><a href="tel:+35890000000">09 000 0000</a></p>
       </div>
       <div>
         <h2>Sivut</h2>
@@ -136,17 +169,9 @@
           <li><a href="yhteys.html">Yhteystiedot</a></li>
         </ul>
       </div>
-      <div>
-        <h2>Kuvat Unsplashista</h2>
-        <ul>
-          <li><a href="https://unsplash.com/photos/people-cycling-on-a-sunny-city-street-with-trees-x_eFvZOD2SU">Katu Kalliossa</a></li>
-          <li><a href="https://unsplash.com/photos/un-homme-et-une-femme-assis-a-une-table-en-train-de-parler-2Hpy2ccF5EA">Tapaaminen kahvilla</a></li>
-          <li><a href="https://unsplash.com/photos/people-reviewing-documents-in-workspace-wR56AUlEsE4">Papereiden äärellä</a></li>
-          <li><a href="https://unsplash.com/photos/a-person-sitting-at-a-desk-with-a-laptop-and-papers-YDe0nOZyLHI">Lasku ja tietokone</a></li>
-        </ul>
-      </div>
       <div class="site-footer__fiction">
         <p>Tase on kuvitteellinen tilitoimisto, tehty portfoliodemoksi. Henkilöt, hinnat ja asiakaslausunto ovat keksittyjä. Lomake ei lähetä mitään.</p>
+        <p class="site-footer__credits">Kuvat: <a href="https://unsplash.com/photos/people-cycling-on-a-sunny-city-street-with-trees-x_eFvZOD2SU">Katu Kalliossa</a>, <a href="https://unsplash.com/photos/un-homme-et-une-femme-assis-a-une-table-en-train-de-parler-2Hpy2ccF5EA">Tapaaminen kahvilla</a>, <a href="https://unsplash.com/photos/people-reviewing-documents-in-workspace-wR56AUlEsE4">Papereiden äärellä</a>, <a href="https://unsplash.com/photos/a-person-sitting-at-a-desk-with-a-laptop-and-papers-YDe0nOZyLHI">Lasku ja tietokone</a> (Unsplash)</p>
         <p><a href="https://jnwebdesign.com/">Suunnitellut ja toteuttanut Julius Nordman, JN Design.</a></p>
       </div>
     </div>

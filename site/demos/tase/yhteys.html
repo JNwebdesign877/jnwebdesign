@@ -13,9 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..600&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=1">
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
   <script>document.documentElement.classList.remove("no-js")</script>
-  <script defer src="assets/js/main.js?v=1"></script>
+  <script defer src="assets/js/main.js?v=2"></script>
 </head>
 <body data-lang="fi">
   <a class="skip-link" href="#main">Siirry sisältöön</a>
@@ -27,6 +27,7 @@
           <li><a href="palvelut.html">Palvelut ja hinnat</a></li>
           <li><a href="index.html#kuukausi">Näin kuukausi kulkee</a></li>
           <li><a href="yhteys.html" aria-current="page">Yhteystiedot</a></li>
+          <li class="site-nav__book"><a class="btn btn--ink" href="yhteys.html">Varaa tapaaminen</a></li>
         </ul>
       </nav>
       <nav class="lang" aria-label="Kieli"><a href="yhteys.html" lang="fi" hreflang="fi" aria-current="true">FI</a><a href="en/yhteys.html" lang="en" hreflang="en">EN</a></nav>
@@ -46,10 +47,17 @@
       </div>
     </section>
 
-    <section class="section book">
+    <section class="book">
       <div class="wrap book__grid">
         <div>
+          <div class="estimate" id="estimate" hidden data-line="{form}, {docs} tositetta, {staff} palkansaajaa" data-names='{"tmi":"toiminimi","oy":"osakeyhtiö","ry":"yhdistys"}'>
+            <p class="estimate__label">Hinta-arviosi</p>
+            <p class="estimate__total"><strong data-est="total"></strong> / kk</p>
+            <p class="estimate__line" data-est="line"></p>
+            <a class="link" href="index.html#calc">Muuta arviota</a>
+          </div>
           <form id="book-form" class="form" novalidate data-err-name="Kirjoita nimesi." data-err-email="Kirjoita sähköpostiosoite muodossa nimi@yritys.fi.">
+            <input type="hidden" name="estimate" id="f-estimate">
             <div class="field">
               <label for="f-name">Nimi</label>
               <input id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-err">
@@ -71,15 +79,13 @@
                 <input id="f-phone" name="phone" type="tel" autocomplete="tel">
               </div>
             </div>
-            <div class="field">
-              <label for="f-form">Yritysmuoto</label>
-              <select id="f-form" name="form">
-              <option>Toiminimi</option>
-              <option>Osakeyhtiö</option>
-              <option>Yhdistys</option>
-              <option>Ei vielä yritystä</option>
-              </select>
-            </div>
+            <fieldset class="seg seg--four">
+              <legend>Yritysmuoto</legend>
+            <label class="seg__opt"><input type="radio" name="form" value="tmi" checked><span>Toiminimi</span></label>
+            <label class="seg__opt"><input type="radio" name="form" value="oy"><span>Osakeyhtiö</span></label>
+            <label class="seg__opt"><input type="radio" name="form" value="ry"><span>Yhdistys</span></label>
+            <label class="seg__opt"><input type="radio" name="form" value="none"><span>Ei vielä yritystä</span></label>
+            </fieldset>
             <fieldset class="seg seg--wide">
               <legend>Missä tavataan</legend>
             <label class="seg__opt"><input type="radio" name="where" value="office" checked><span>Toimistolla Kalliossa</span></label>
@@ -101,12 +107,12 @@
           </div>
         </div>
         <aside class="visit" aria-labelledby="visit-h">
-          <img src="assets/img/street-1800.jpg" srcset="assets/img/street-900.jpg 900w, assets/img/street-1800.jpg 1800w" sizes="(max-width: 960px) 100vw, 440px" width="1800" height="818" alt="Kesäinen katu Kalliossa, keltaiset istutuslaatikot ja pyöräilijöitä" loading="lazy" decoding="async">
+          <img src="assets/img/meeting-1800.jpg" srcset="assets/img/meeting-900.jpg 900w, assets/img/meeting-1800.jpg 1800w" sizes="(max-width: 960px) 100vw, 440px" width="1800" height="1385" alt="Kaksi ihmistä keskustelee kahvikuppien ääressä" loading="lazy" decoding="async">
           <h2 id="visit-h">Toimisto</h2>
           <p class="visit__addr">Fleminginkatu, Kallio<br>00530 Helsinki</p>
           <p>Maanantaista perjantaihin 8.30–16.30</p>
           <p>Raitiovaunut 1 ja 9, pysäkki Kaarlenkatu. Sörnäisten metroasemalta on kuusi minuutin kävely.</p>
-          <p>Sähköposti: <a href="mailto:hei@tase.example">hei@tase.example</a></p>
+          <p>Puhelin: <a href="tel:+35890000000">09 000 0000</a><br>Sähköposti: <a href="mailto:hei@tase.example">hei@tase.example</a></p>
         </aside>
       </div>
     </section>
@@ -116,7 +122,7 @@
     <div class="wrap site-footer__grid">
       <div>
         <a class="wordmark" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18M3 12h18M12 12v8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Tase</a>
-        <p>Fleminginkatu, Kallio, Helsinki<br>Arkisin 8.30–16.30</p>
+        <p>Fleminginkatu, Kallio, Helsinki<br>Arkisin 8.30–16.30<br><a href="tel:+35890000000">09 000 0000</a></p>
       </div>
       <div>
         <h2>Sivut</h2>
@@ -126,17 +132,9 @@
           <li><a href="yhteys.html">Yhteystiedot</a></li>
         </ul>
       </div>
-      <div>
-        <h2>Kuvat Unsplashista</h2>
-        <ul>
-          <li><a href="https://unsplash.com/photos/people-cycling-on-a-sunny-city-street-with-trees-x_eFvZOD2SU">Katu Kalliossa</a></li>
-          <li><a href="https://unsplash.com/photos/un-homme-et-une-femme-assis-a-une-table-en-train-de-parler-2Hpy2ccF5EA">Tapaaminen kahvilla</a></li>
-          <li><a href="https://unsplash.com/photos/people-reviewing-documents-in-workspace-wR56AUlEsE4">Papereiden äärellä</a></li>
-          <li><a href="https://unsplash.com/photos/a-person-sitting-at-a-desk-with-a-laptop-and-papers-YDe0nOZyLHI">Lasku ja tietokone</a></li>
-        </ul>
-      </div>
       <div class="site-footer__fiction">
         <p>Tase on kuvitteellinen tilitoimisto, tehty portfoliodemoksi. Henkilöt, hinnat ja asiakaslausunto ovat keksittyjä. Lomake ei lähetä mitään.</p>
+        <p class="site-footer__credits">Kuvat: <a href="https://unsplash.com/photos/people-cycling-on-a-sunny-city-street-with-trees-x_eFvZOD2SU">Katu Kalliossa</a>, <a href="https://unsplash.com/photos/un-homme-et-une-femme-assis-a-une-table-en-train-de-parler-2Hpy2ccF5EA">Tapaaminen kahvilla</a>, <a href="https://unsplash.com/photos/people-reviewing-documents-in-workspace-wR56AUlEsE4">Papereiden äärellä</a>, <a href="https://unsplash.com/photos/a-person-sitting-at-a-desk-with-a-laptop-and-papers-YDe0nOZyLHI">Lasku ja tietokone</a> (Unsplash)</p>
         <p><a href="https://jnwebdesign.com/">Suunnitellut ja toteuttanut Julius Nordman, JN Design.</a></p>
       </div>
     </div>

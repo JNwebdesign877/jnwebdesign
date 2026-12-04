@@ -5,7 +5,7 @@
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2] / "site" / "demos" / "tase"
-VER = "1"  # bump when CSS or JS changes, so browsers fetch the new files
+VER = "2"  # bump when CSS or JS changes, so browsers fetch the new files
 LANGS = ["fi", "en"]
 PAGES = ["index", "palvelut", "yhteys"]
 DOMAIN = "https://jnwebdesign.com/demos/tase/"
@@ -24,7 +24,7 @@ T = {
   d_palvelut="Taseen kirjanpito-, palkanlaskenta- ja tilinpäätöshinnat toiminimelle, osakeyhtiölle ja yhdistykselle. Kuvitteellinen tilitoimisto, portfoliodemo.",
   t_yhteys="Varaa tapaaminen | Tase, Helsinki",
   d_yhteys="Varaa maksuton 30 minuutin tapaaminen Taseen kanssa Kalliossa tai etänä. Kuvitteellinen tilitoimisto, portfoliodemo.",
-  h1="Kirjanpito pienyritykselle samaan hintaan joka kuukausi.",
+  h1="Pienyrityksen kirjanpito, hinta tiedossa etukäteen.",
   lead="Tase on kolmen hengen tilitoimisto Kalliossa. Hoidamme toiminimien, osakeyhtiöiden ja yhdistysten kirjanpidon, palkat ja veroilmoitukset. Sinä kuvaat kuitit puhelimella, me teemme loput.",
   cta_prices="Katso kaikki hinnat",
   # calculator
@@ -45,7 +45,7 @@ T = {
   month_lead="Kirjanpito on aikataulu. Kun molemmat tietävät, mitä tapahtuu milloinkin, kenenkään ei tarvitse muistaa eräpäiviä.",
   month=[("1.–5.", "Kuvaat kuitit", "Kuvaat ostokuitit sovelluksella ja tallennat myyntilaskut. Pankkitapahtumat tulevat meille suoraan."),
          ("10.", "Kirjaamme ja täsmäytämme", "Kirjaamme edellisen kuukauden tapahtumat ja kysymme, jos jokin kuitti puuttuu."),
-         ("12.", "Ilmoitamme verot", "Arvonlisävero ja työnantajasuoritukset ilmoitetaan OmaVeroon. Saat maksutiedot viestillä."),
+         ("12.", "Ilmoitamme verot", "12. päivä on OmaVeron eräpäivä. Ilmoitamme arvonlisäveron ja työnantajasuoritukset ajoissa, ja saat maksutiedot viestillä."),
          ("15.", "Saat raportin", "Tulos, kassa ja vertailu edelliseen vuoteen yhdellä sivulla, selkokielellä.")],
   # services teaser
   serv_h="Mitä hoidamme",
@@ -114,7 +114,9 @@ T = {
   visit_addr="Fleminginkatu, Kallio<br>00530 Helsinki",
   visit_hours="Maanantaista perjantaihin 8.30–16.30",
   visit_transit="Raitiovaunut 1 ja 9, pysäkki Kaarlenkatu. Sörnäisten metroasemalta on kuusi minuutin kävely.",
-  visit_mail="Sähköposti",
+  visit_mail="Sähköposti", visit_phone="Puhelin", phone="09 000 0000", phone_tel="+35890000000",
+  est_label="Hinta-arviosi", est_change="Muuta arviota", est_line="{form}, {docs} tositetta, {staff} palkansaajaa",
+  credits_lead="Kuvat:",
   # photos
   alt_street="Kesäinen katu Kalliossa, keltaiset istutuslaatikot ja pyöräilijöitä",
   cap_street="Toimisto on Fleminginkadulla, Kalliossa. Kahvi on aina valmiina.",
@@ -141,12 +143,12 @@ T = {
   d_palvelut="Bookkeeping, payroll and year-end prices at Tase for sole traders, limited companies and associations. Fictional firm, portfolio demo.",
   t_yhteys="Book a meeting | Tase, Helsinki",
   d_yhteys="Book a free 30-minute meeting with Tase in Kallio or by video. Fictional firm, portfolio demo.",
-  h1="Bookkeeping for small businesses, at the same price every month.",
+  h1="Bookkeeping for small businesses, priced before we start.",
   lead="Tase is a three-person accounting firm in Kallio. We do the books, payroll and tax returns for sole traders, limited companies and associations. You photograph the receipts, we do the rest.",
   cta_prices="See all prices",
   calc_h="Work out your monthly price",
   calc_form="Type of business",
-  forms=[("tmi", "Sole trader"), ("oy", "Limited company"), ("ry", "Association")],
+  forms=[("tmi", "Sole trader"), ("oy", "Ltd company"), ("ry", "Association")],
   calc_receipts="Receipts and invoices a month",
   calc_staff="Employees on payroll",
   calc_less="One fewer", calc_more="One more",
@@ -160,7 +162,7 @@ T = {
   month_lead="Bookkeeping runs on a calendar. When both of us know what happens when, nobody has to remember a deadline.",
   month=[("1st–5th", "You snap your receipts", "Photograph purchase receipts in the app and save your sales invoices. Bank transactions reach us directly."),
          ("10th", "We book and reconcile", "We book last month's transactions and ask if a receipt is missing."),
-         ("12th", "We file the taxes", "VAT and employer contributions go to the Tax Administration. You get the payment details by message."),
+         ("12th", "We file the taxes", "The 12th is the tax deadline. We file VAT and employer contributions on time, and you get the payment details by message."),
          ("15th", "You get the report", "Profit, cash and a comparison with last year on one page, in plain language.")],
   serv_h="What we take care of",
   serv=[("Bookkeeping", "Ongoing bookkeeping, reconciliations and a monthly report."),
@@ -224,7 +226,9 @@ T = {
   visit_addr="Fleminginkatu, Kallio<br>00530 Helsinki",
   visit_hours="Monday to Friday 8.30–16.30",
   visit_transit="Trams 1 and 9, stop Kaarlenkatu. Six minutes' walk from Sörnäinen metro station.",
-  visit_mail="Email",
+  visit_mail="Email", visit_phone="Phone", phone="09 000 0000", phone_tel="+35890000000",
+  est_label="Your estimate", est_change="Change estimate", est_line="{form}, {docs} documents, {staff} employees",
+  credits_lead="Photos:",
   alt_street="A summer street in Kallio with yellow planters and people on bikes",
   cap_street="The office is on Fleminginkatu in Kallio. The coffee is always on.",
   alt_team="Four people going through papers at a table",
@@ -322,6 +326,7 @@ def header(t, lang, page):
       <nav id="site-nav" class="site-nav" aria-label="{t['menu']}">
         <ul>
           {chr(10).join('          ' + i for i in items).strip()}
+          <li class="site-nav__book"><a class="btn btn--ink" href="{href(lang, 'yhteys', lang)}">{t['book']}</a></li>
         </ul>
       </nav>
       <nav class="lang" aria-label="{t['lang_label']}">{langs}</nav>
@@ -341,7 +346,7 @@ def footer(t, lang):
     <div class="wrap site-footer__grid">
       <div>
         <a class="wordmark" href="{href(lang, 'index', lang)}">{MARK}Tase</a>
-        <p>{t['foot_addr']}</p>
+        <p>{t['foot_addr']}<br><a href="tel:{t['phone_tel']}">{t['phone']}</a></p>
       </div>
       <div>
         <h2>{t['f_pages']}</h2>
@@ -349,14 +354,9 @@ def footer(t, lang):
 {links}
         </ul>
       </div>
-      <div>
-        <h2>{t['f_photos']}</h2>
-        <ul>
-{chr(10).join(f'          <li><a href="{u}">{n}</a></li>' for u, n in zip(PHOTO_URLS, t['photos']))}
-        </ul>
-      </div>
       <div class="site-footer__fiction">
         <p>{t['fiction']}</p>
+        <p class="site-footer__credits">{t['credits_lead']} {', '.join(f'<a href="{u}">{n}</a>' for u, n in zip(PHOTO_URLS, t['photos']))} (Unsplash)</p>
         <p><a href="https://jnwebdesign.com/">{t['credit']}</a></p>
       </div>
     </div>
@@ -412,7 +412,7 @@ def calculator(t, lang):
             <p class="receipt__total"><span>{t['line_total']}</span><strong data-amt="total">{money(total, lang)}</strong></p>
             <p class="receipt__note">{t['line_vatnote'].format(close=close)}</p>
           </div>
-          <a class="btn btn--ink calc__cta" href="{href(lang, 'yhteys', lang)}">{t['calc_cta']}</a>
+          <a class="btn btn--ink calc__cta" id="calc-cta" href="{href(lang, 'yhteys', lang)}?form=oy&amp;docs=60&amp;staff=1&amp;vat=1">{t['calc_cta']}</a>
         </form>"""
 
 
@@ -465,10 +465,10 @@ def page_index(t, lang):
     </section>
 
     <section class="section serv" aria-labelledby="serv-h">
-      <div class="wrap serv__grid">
+      <div class="wrap">
         <h2 id="serv-h">{t['serv_h']}</h2>
         <div>
-          <ul class="serv__list">
+          <ul class="serv__list serv__list--row">
 {serv}
           </ul>
           <a class="link" href="{href(lang, 'palvelut', lang)}">{t['serv_link']}</a>
@@ -525,6 +525,14 @@ def page_palvelut(t, lang):
         f'              <tr><th scope="row">{r[0]}</th><td data-col="{c[1]}">{r[1]}</td><td data-col="{c[2]}">{r[2]}</td><td data-col="{c[3]}">{r[3]}</td></tr>'
         for r in t["p_rows"])
 
+    cards = "\n".join(
+        f"""          <section class="pcard" aria-label="{c[i]}">
+            <h3>{c[i]}</h3>
+            <dl class="plist">
+{chr(10).join(f'              <div><dt>{r[0]}</dt><dd>{r[i]}</dd></div>' for r in t["p_rows"])}
+            </dl>
+          </section>""" for i in (1, 2, 3))
+
     def plist(items):
         return "\n".join(f"            <div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in items)
 
@@ -551,6 +559,9 @@ def page_palvelut(t, lang):
 {rows}
             </tbody>
           </table>
+        </div>
+        <div class="pcards">
+{cards}
         </div>
         <div class="prices__grid">
           <div>
@@ -600,7 +611,11 @@ def page_palvelut(t, lang):
 
 
 def page_yhteys(t, lang):
-    opts = "\n".join(f'              <option>{o}</option>' for o in t["f_form_opts"])
+    keys = ["tmi", "oy", "ry", "none"]
+    opts = "\n".join(
+        f'            <label class="seg__opt"><input type="radio" name="form" value="{k}"{" checked" if k == "tmi" else ""}><span>{o}</span></label>'
+        for k, o in zip(keys, t["f_form_opts"]))
+    names = t["form_names"]
     where = "\n".join(
         f'            <label class="seg__opt"><input type="radio" name="where" value="{v}"{" checked" if i == 0 else ""}><span>{lb}</span></label>'
         for i, (v, lb) in enumerate(t["f_where_opts"]))
@@ -612,10 +627,17 @@ def page_yhteys(t, lang):
       </div>
     </section>
 
-    <section class="section book">
+    <section class="book">
       <div class="wrap book__grid">
         <div>
+          <div class="estimate" id="estimate" hidden data-line="{t['est_line']}" data-names='{{"tmi":"{names["tmi"]}","oy":"{names["oy"]}","ry":"{names["ry"]}"}}'>
+            <p class="estimate__label">{t['est_label']}</p>
+            <p class="estimate__total"><strong data-est="total"></strong> {t['per_month']}</p>
+            <p class="estimate__line" data-est="line"></p>
+            <a class="link" href="{href(lang, 'index', lang)}#calc">{t['est_change']}</a>
+          </div>
           <form id="book-form" class="form" novalidate data-err-name="{t['f_err_name']}" data-err-email="{t['f_err_email']}">
+            <input type="hidden" name="estimate" id="f-estimate">
             <div class="field">
               <label for="f-name">{t['f_name']}</label>
               <input id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-err">
@@ -637,12 +659,10 @@ def page_yhteys(t, lang):
                 <input id="f-phone" name="phone" type="tel" autocomplete="tel">
               </div>
             </div>
-            <div class="field">
-              <label for="f-form">{t['f_form']}</label>
-              <select id="f-form" name="form">
+            <fieldset class="seg seg--four">
+              <legend>{t['f_form']}</legend>
 {opts}
-              </select>
-            </div>
+            </fieldset>
             <fieldset class="seg seg--wide">
               <legend>{t['f_where']}</legend>
 {where}
@@ -663,12 +683,12 @@ def page_yhteys(t, lang):
           </div>
         </div>
         <aside class="visit" aria-labelledby="visit-h">
-          {img(lang, 'street', t['alt_street'], '(max-width: 960px) 100vw, 440px')}
+          {img(lang, 'meeting', t['alt_meeting'], '(max-width: 960px) 100vw, 440px')}
           <h2 id="visit-h">{t['visit_h']}</h2>
           <p class="visit__addr">{t['visit_addr']}</p>
           <p>{t['visit_hours']}</p>
           <p>{t['visit_transit']}</p>
-          <p>{t['visit_mail']}: <a href="mailto:hei@tase.example">hei@tase.example</a></p>
+          <p>{t['visit_phone']}: <a href="tel:{t['phone_tel']}">{t['phone']}</a><br>{t['visit_mail']}: <a href="mailto:hei@tase.example">hei@tase.example</a></p>
         </aside>
       </div>
     </section>

@@ -13,9 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..600&display=swap">
-  <link rel="stylesheet" href="../assets/css/style.css?v=1">
+  <link rel="stylesheet" href="../assets/css/style.css?v=2">
   <script>document.documentElement.classList.remove("no-js")</script>
-  <script defer src="../assets/js/main.js?v=1"></script>
+  <script defer src="../assets/js/main.js?v=2"></script>
 </head>
 <body data-lang="en">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -27,6 +27,7 @@
           <li><a href="../en/palvelut.html">Services and prices</a></li>
           <li><a href="../en/index.html#kuukausi">How a month works</a></li>
           <li><a href="../en/yhteys.html">Contact</a></li>
+          <li class="site-nav__book"><a class="btn btn--ink" href="../en/yhteys.html">Book a meeting</a></li>
         </ul>
       </nav>
       <nav class="lang" aria-label="Language"><a href="../index.html" lang="fi" hreflang="fi">FI</a><a href="../en/index.html" lang="en" hreflang="en" aria-current="true">EN</a></nav>
@@ -42,7 +43,7 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero__grid">
         <div class="hero__text">
-          <h1 id="hero-title">Bookkeeping for small businesses, at the same price every month.</h1>
+          <h1 id="hero-title">Bookkeeping for small businesses, priced before we start.</h1>
           <p class="hero__lead">Tase is a three-person accounting firm in Kallio. We do the books, payroll and tax returns for sole traders, limited companies and associations. You photograph the receipts, we do the rest.</p>
           <p class="hero__actions">
             <a class="btn btn--ink" href="../en/yhteys.html">Book a meeting</a>
@@ -54,7 +55,7 @@
           <fieldset class="seg">
             <legend>Type of business</legend>
             <label class="seg__opt"><input type="radio" name="form" value="tmi"><span>Sole trader</span></label>
-            <label class="seg__opt"><input type="radio" name="form" value="oy" checked><span>Limited company</span></label>
+            <label class="seg__opt"><input type="radio" name="form" value="oy" checked><span>Ltd company</span></label>
             <label class="seg__opt"><input type="radio" name="form" value="ry"><span>Association</span></label>
           </fieldset>
           <div class="field-range">
@@ -83,7 +84,7 @@
             <p class="receipt__total"><span>Total a month</span><strong data-amt="total">€166</strong></p>
             <p class="receipt__note">Prices exclude VAT. Year-end accounts once a year: sole trader €290, limited company €490, association €240.</p>
           </div>
-          <a class="btn btn--ink calc__cta" href="../en/yhteys.html">Book a meeting at this price</a>
+          <a class="btn btn--ink calc__cta" id="calc-cta" href="../en/yhteys.html?form=oy&amp;docs=60&amp;staff=1&amp;vat=1">Book a meeting at this price</a>
         </form>
       </div>
     </section>
@@ -113,7 +114,7 @@
           <li class="month__step">
             <p class="month__date">12th</p>
             <h3>We file the taxes</h3>
-            <p>VAT and employer contributions go to the Tax Administration. You get the payment details by message.</p>
+            <p>The 12th is the tax deadline. We file VAT and employer contributions on time, and you get the payment details by message.</p>
           </li>
           <li class="month__step">
             <p class="month__date">15th</p>
@@ -125,10 +126,10 @@
     </section>
 
     <section class="section serv" aria-labelledby="serv-h">
-      <div class="wrap serv__grid">
+      <div class="wrap">
         <h2 id="serv-h">What we take care of</h2>
         <div>
-          <ul class="serv__list">
+          <ul class="serv__list serv__list--row">
             <li><h3>Bookkeeping</h3><p>Ongoing bookkeeping, reconciliations and a monthly report.</p></li>
             <li><h3>Payroll</h3><p>Payslips, Incomes Register filings and annual returns.</p></li>
             <li><h3>Tax</h3><p>VAT returns, prepayments and the annual tax return.</p></li>
@@ -203,7 +204,7 @@
     <div class="wrap site-footer__grid">
       <div>
         <a class="wordmark" href="../en/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18M3 12h18M12 12v8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Tase</a>
-        <p>Fleminginkatu, Kallio, Helsinki<br>Weekdays 8.30–16.30</p>
+        <p>Fleminginkatu, Kallio, Helsinki<br>Weekdays 8.30–16.30<br><a href="tel:+35890000000">09 000 0000</a></p>
       </div>
       <div>
         <h2>Pages</h2>
@@ -213,17 +214,9 @@
           <li><a href="../en/yhteys.html">Contact</a></li>
         </ul>
       </div>
-      <div>
-        <h2>Photos on Unsplash</h2>
-        <ul>
-          <li><a href="https://unsplash.com/photos/people-cycling-on-a-sunny-city-street-with-trees-x_eFvZOD2SU">A street in Kallio</a></li>
-          <li><a href="https://unsplash.com/photos/un-homme-et-une-femme-assis-a-une-table-en-train-de-parler-2Hpy2ccF5EA">Meeting over coffee</a></li>
-          <li><a href="https://unsplash.com/photos/people-reviewing-documents-in-workspace-wR56AUlEsE4">Going through papers</a></li>
-          <li><a href="https://unsplash.com/photos/a-person-sitting-at-a-desk-with-a-laptop-and-papers-YDe0nOZyLHI">Invoice and laptop</a></li>
-        </ul>
-      </div>
       <div class="site-footer__fiction">
         <p>Tase is a fictional accounting firm, made as a portfolio demo. The people, prices and client quote are invented. The form sends nothing.</p>
+        <p class="site-footer__credits">Photos: <a href="https://unsplash.com/photos/people-cycling-on-a-sunny-city-street-with-trees-x_eFvZOD2SU">A street in Kallio</a>, <a href="https://unsplash.com/photos/un-homme-et-une-femme-assis-a-une-table-en-train-de-parler-2Hpy2ccF5EA">Meeting over coffee</a>, <a href="https://unsplash.com/photos/people-reviewing-documents-in-workspace-wR56AUlEsE4">Going through papers</a>, <a href="https://unsplash.com/photos/a-person-sitting-at-a-desk-with-a-laptop-and-papers-YDe0nOZyLHI">Invoice and laptop</a> (Unsplash)</p>
         <p><a href="https://jnwebdesign.com/">Designed and built by Julius Nordman, JN Design.</a></p>
       </div>
     </div>
