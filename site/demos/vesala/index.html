@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=1">
+  <link rel="stylesheet" href="assets/style.css?v=2">
   <script defer src="assets/main.js?v=1"></script>
 </head>
 <body>
@@ -37,42 +37,44 @@
     <section class="hero">
       <div class="wrap hero__in">
         <div class="hero__text">
-          <p class="tape">Helsinki, Espoo, Vantaa</p>
           <h1>Kylpyhuone&shy;remontit purusta viimeiseen saumaan.</h1>
-          <p class="lead">Teemme kylpyhuoneet ja saunat omalla porukalla: purku, vedeneristys, laatoitus, sähköt ja LVI. Yksi yhteyshenkilö, kirjallinen aikataulu ja kiinteä hinta.</p>
+          <p class="lead">Teemme kylpyhuoneet ja saunat Helsingissä, Espoossa ja Vantaalla omalla porukalla: purku, vedeneristys, laatoitus, sähköt ja LVI. Yksi yhteyshenkilö, kirjallinen aikataulu ja kiinteä hinta.</p>
           <div class="hero__cta">
             <a class="btn btn--blue" href="#arvio">Laske hinta-arvio</a>
             <a class="btn btn--line" href="tel:+358401234567">Soita 040 123 4567</a>
           </div>
         </div>
-        <figure class="plan" aria-label="Pohjapiirros kylpyhuoneesta, jossa näkyvät mitat, kaato kaivoon ja laatoitus">
-          <svg viewBox="0 0 420 360" role="img" aria-hidden="true">
-            <defs>
-              <pattern id="tile" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#c4c8c2" stroke-width="1"/></pattern>
-            </defs>
-            <rect x="60" y="40" width="300" height="260" fill="url(#tile)"/>
-            <rect class="plan__wet" x="60" y="40" width="130" height="140" />
-            <rect x="60" y="40" width="300" height="260" fill="none" stroke="#1c2630" stroke-width="8"/>
-            <path d="M240 300h70" stroke="#f1f2ee" stroke-width="10"/>
-            <path d="M240 300a70 70 0 0 1 70-70" fill="none" stroke="#1c2630" stroke-width="1.5" stroke-dasharray="4 4"/>
-            <path d="M240 300v-70" stroke="#1c2630" stroke-width="2"/>
-            <circle cx="125" cy="110" r="9" fill="#f1f2ee" stroke="#1c2630" stroke-width="2"/>
-            <path d="M119 104l12 12M131 104l-12 12" stroke="#1c2630" stroke-width="1.5"/>
-            <path class="plan__fall" d="M72 52l45 50M178 52l-45 50M72 168l45-50M178 168l-45-50" stroke="#2d5bd3" stroke-width="1.5"/>
-            <rect x="270" y="52" width="78" height="44" rx="4" fill="#f1f2ee" stroke="#1c2630" stroke-width="2"/>
-            <ellipse cx="309" cy="74" rx="24" ry="14" fill="none" stroke="#1c2630" stroke-width="1.5"/>
-            <rect x="290" y="200" width="56" height="70" rx="22" fill="#f1f2ee" stroke="#1c2630" stroke-width="2"/>
-            <g class="dim" font-size="12" font-family="Archivo, sans-serif" fill="#1c2630">
-              <path d="M60 20h300M60 14v12M360 14v12" stroke="#1c2630"/>
-              <text x="210" y="15" text-anchor="middle">2 400</text>
-              <path d="M385 40v260M379 40h12M379 300h12" stroke="#1c2630"/>
-              <text x="396" y="174" text-anchor="middle" transform="rotate(90 396 174)">2 100</text>
-              <text x="125" y="200" text-anchor="middle" fill="#2d5bd3">kaato 1:50</text>
-              <text x="60" y="330">Kallio, as. 14, 5,0 m²</text>
-            </g>
-          </svg>
-          <figcaption>Jokainen työ alkaa mittauksesta ja piirroksesta. Näet kaadot, kaivon paikan ja laatoituksen ennen kuin mitään puretaan.</figcaption>
-        </figure>
+        <div class="hero__media">
+          <img class="hero__photo" src="assets/img/hero-1600.jpg" srcset="assets/img/hero-900.jpg 900w, assets/img/hero-1600.jpg 1600w" sizes="(max-width: 860px) 100vw, 46vw" width="1600" height="1280" alt="Valmis kylpyhuone: harmaat laatat, lasiseinäinen suihku ja valkoinen allaskaappi" fetchpriority="high">
+          <p class="tape hero__tape">Valmis: Herttoniemi, 5,0 m²</p>
+          <figure class="plan" aria-label="Saman kylpyhuoneen pohjapiirros kylpyhuoneesta, jossa näkyvät mitat, kaato kaivoon ja laatoitus">
+            <svg viewBox="0 0 420 360" role="img" aria-hidden="true">
+              <defs>
+                <pattern id="tile" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#c4c8c2" stroke-width="1"/></pattern>
+              </defs>
+              <rect x="60" y="40" width="300" height="260" fill="url(#tile)"/>
+              <rect class="plan__wet" x="60" y="40" width="130" height="140" />
+              <rect x="60" y="40" width="300" height="260" fill="none" stroke="#1c2630" stroke-width="8"/>
+              <path d="M240 300h70" stroke="#f1f2ee" stroke-width="10"/>
+              <path d="M240 300a70 70 0 0 1 70-70" fill="none" stroke="#1c2630" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <path d="M240 300v-70" stroke="#1c2630" stroke-width="2"/>
+              <circle cx="125" cy="110" r="9" fill="#f1f2ee" stroke="#1c2630" stroke-width="2"/>
+              <path d="M119 104l12 12M131 104l-12 12" stroke="#1c2630" stroke-width="1.5"/>
+              <path class="plan__fall" d="M72 52l45 50M178 52l-45 50M72 168l45-50M178 168l-45-50" stroke="#2d5bd3" stroke-width="1.5"/>
+              <rect x="270" y="52" width="78" height="44" rx="4" fill="#f1f2ee" stroke="#1c2630" stroke-width="2"/>
+              <ellipse cx="309" cy="74" rx="24" ry="14" fill="none" stroke="#1c2630" stroke-width="1.5"/>
+              <rect x="290" y="200" width="56" height="70" rx="22" fill="#f1f2ee" stroke="#1c2630" stroke-width="2"/>
+              <g class="dim" font-size="12" font-family="Archivo, sans-serif" fill="#1c2630">
+                <path d="M60 20h300M60 14v12M360 14v12" stroke="#1c2630"/>
+                <text x="210" y="15" text-anchor="middle">2 400</text>
+                <path d="M385 40v260M379 40h12M379 300h12" stroke="#1c2630"/>
+                <text x="396" y="174" text-anchor="middle" transform="rotate(90 396 174)">2 100</text>
+                <text x="125" y="200" text-anchor="middle" fill="#2d5bd3">kaato 1:50</text>
+              </g>
+            </svg>
+          </figure>
+          <p class="hero__note">Jokainen työ alkaa mittauksesta ja piirroksesta. Näet kaadot, kaivon paikan ja laatoituksen ennen kuin mitään puretaan.</p>
+        </div>
       </div>
     </section>
 
@@ -176,19 +178,19 @@
         <h2 class="h2" id="tyot-h">Viimeksi valmistuneet</h2>
         <div class="jobs">
           <article class="job">
-            <svg viewBox="0 0 200 140" aria-hidden="true"><rect x="10" y="10" width="180" height="120" fill="url(#tile)" stroke="#1c2630" stroke-width="5"/><rect x="18" y="18" width="70" height="70" fill="#dbe4f8"/><circle cx="53" cy="53" r="5" fill="none" stroke="#1c2630" stroke-width="1.5"/><rect x="140" y="18" width="42" height="26" rx="3" fill="none" stroke="#1c2630" stroke-width="1.5"/></svg>
+            <img src="assets/img/kallio-900.jpg" srcset="assets/img/kallio-600.jpg 600w, assets/img/kallio-900.jpg 900w" sizes="(max-width: 900px) 100vw, 30vw" width="900" height="675" alt="Valmis kylpyhuone, jossa tumma allaskaappi, lasinen suihkuseinä ja mosaiikkilattia" loading="lazy">
             <h3>Kallio, kerrostalo 1932</h3>
             <dl><div><dt>Koko</dt><dd>5,0 m²</dd></div><div><dt>Kesto</dt><dd>16 työpäivää</dd></div><div><dt>Työt</dt><dd>Täysremontti, lattialämmitys</dd></div></dl>
             <blockquote>”Aikataulu piti päivälleen, ja taloyhtiö sai kaikki paperit suoraan Vesalalta.”</blockquote>
           </article>
           <article class="job">
-            <svg viewBox="0 0 200 140" aria-hidden="true"><rect x="10" y="10" width="180" height="120" fill="url(#tile)" stroke="#1c2630" stroke-width="5"/><rect x="18" y="18" width="62" height="104" fill="#dbe4f8"/><rect x="110" y="10" width="80" height="120" fill="#e7d9bd" stroke="#1c2630" stroke-width="5"/><path d="M118 40h64M118 70h64" stroke="#1c2630" stroke-width="2"/></svg>
+            <img src="assets/img/tapiola-900.jpg" srcset="assets/img/tapiola-600.jpg 600w, assets/img/tapiola-900.jpg 900w" sizes="(max-width: 900px) 100vw, 30vw" width="900" height="675" alt="Lasiseinäinen sauna, jossa valaistut lauteet, suihkun vieressä" loading="lazy">
             <h3>Tapiola, rivitalo 1968</h3>
             <dl><div><dt>Koko</dt><dd>6,5 m² + sauna</dd></div><div><dt>Kesto</dt><dd>22 työpäivää</dd></div><div><dt>Työt</dt><dd>Täysremontti, uusi sauna</dd></div></dl>
             <blockquote>”Sauna siirtyi nurkasta ikkunan viereen. Piirroksesta näki heti, miten tila toimii.”</blockquote>
           </article>
           <article class="job">
-            <svg viewBox="0 0 200 140" aria-hidden="true"><rect x="10" y="10" width="180" height="120" fill="url(#tile)" stroke="#1c2630" stroke-width="5"/><rect x="18" y="62" width="60" height="60" fill="#dbe4f8"/><rect x="120" y="90" width="62" height="32" rx="3" fill="none" stroke="#1c2630" stroke-width="1.5"/><rect x="120" y="18" width="30" height="30" fill="none" stroke="#1c2630" stroke-width="1.5"/></svg>
+            <img src="assets/img/tikkurila-900.jpg" srcset="assets/img/tikkurila-600.jpg 600w, assets/img/tikkurila-900.jpg 900w" sizes="(max-width: 900px) 100vw, 30vw" width="900" height="675" alt="Valkoiseksi laatoitettu suihkutila, jossa kaksi suihkua ja lattiakaivo" loading="lazy">
             <h3>Tikkurila, kerrostalo 1985</h3>
             <dl><div><dt>Koko</dt><dd>3,8 m²</dd></div><div><dt>Kesto</dt><dd>6 työpäivää</dd></div><div><dt>Työt</dt><dd>Pintaremontti, tilalevyt</dd></div></dl>
             <blockquote>”Kosteusmittaus näytti, ettei täysremonttia tarvittu. Säästimme yli puolet.”</blockquote>
@@ -225,6 +227,7 @@
   <footer class="foot">
     <div class="wrap foot__in">
       <p>Vesala on kuvitteellinen yritys, tehty portfoliodemoksi. Hinnat, työt ja asiakaspalautteet ovat keksittyjä, eikä lomake lähetä mitään.</p>
+      <p>Kuvat Unsplashista: <a href="https://unsplash.com/photos/IPv04Cfu3Lo">etusivu</a>, <a href="https://unsplash.com/photos/8kKsqlNV4tM">Kallio</a>, <a href="https://unsplash.com/photos/2vxsVjrgHXI">Tapiola</a>, <a href="https://unsplash.com/photos/f3weqeTfxWQ">Tikkurila</a>. Kuvissa eivät ole Vesalan töitä.</p>
       <p>Suunnitellut ja koodannut <a href="../../fi/index.html">Julius Nordman, JN design</a>.</p>
     </div>
   </footer>
