@@ -214,7 +214,7 @@ let kfs = 1, tileFont = 150, tilePad = 40;
 const isBig = () => innerWidth > 900 && !reduce;
 /* highlights: if a tile's text doesn't fit its box (short or narrow window, longer Finnish/Swedish words), shrink the big type until every tile fits */
 const kTiles = $$('#kBento .k-tile');
-const tileNeed = t => { const cs = getComputedStyle(t), kids = [...t.children]; let h = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.rowGap || 0) * (kids.length - 1); kids.forEach(k => { h += k.classList.contains('k-ph') ? Math.min(k.offsetHeight, 110) : k.offsetHeight; }); return h; };
+const tileNeed = t => { const cs = getComputedStyle(t), kids = [...t.children]; if (cs.flexDirection === 'row') return parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + Math.max(...kids.filter(k => !k.classList.contains('k-ph')).map(k => k.offsetHeight)); let h = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.rowGap || 0) * (kids.length - 1); kids.forEach(k => { h += k.classList.contains('k-ph') ? Math.min(k.offsetHeight, 110) : k.offsetHeight; }); return h; };
 const fitHl = () => {
   if (!kHl) return; let s = 1; kHl.style.setProperty('--hs', s);
   if (innerWidth <= 900) return;
