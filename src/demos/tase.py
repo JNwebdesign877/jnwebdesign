@@ -293,6 +293,13 @@ def head(t, lang, page):
     return f"""<!doctype html>
 <html lang="{t['html_lang']}" class="no-js">
 <head>
+  <!-- Google tag -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-56Q3VSSV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){{dataLayer.push(arguments);}}
+    gtag('js', new Date());
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{t['t_' + page]}</title>
