@@ -66,23 +66,23 @@ addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; mx = px /
 /* ---------- WebGL liquid background (home and work) ---------- */
 let glDraw = () => {};
 const cv = $('#gl');
-const gl = (view === 'home' || view === 'work') && cv ? cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' }) : null;
+const gl = (view === 'home' || view === 'work') && cv && getComputedStyle(cv).display !== 'none' ? cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' }) : null;
 if (gl) {
   const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   const fs = `precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;uniform float s;
   float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
   float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
   float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.02;a*=.5;}return v;}
-  void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=uv*vec2(r.x/r.y,1.)*2.2;float T=t*.07;
+  void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=uv*vec2(r.x/r.y,1.)*1.3;float T=t*.035;
    vec2 q=vec2(fb(p+T),fb(p+vec2(5.2,1.3)-T));
-   vec2 mm=m*vec2(r.x/r.y,1.)*2.2;float d=length(p-mm);
+   vec2 mm=m*vec2(r.x/r.y,1.)*1.3;float d=length(p-mm);
    vec2 w=vec2(fb(p+4.*q+vec2(1.7,9.2)+T*1.5),fb(p+4.*q+vec2(8.3,2.8)));
    float f=fb(p+4.*w+.6*exp(-d*1.6)*vec2(sin(t),cos(t)));
    vec3 night=vec3(.039,.063,.141),navy=vec3(.078,.137,.31),cob=vec3(.184,.333,.878),soft=vec3(.68,.74,.94);
-   vec3 c=mix(night,navy,smoothstep(.25,.7,f));
-   c=mix(c,cob,smoothstep(.55,.95,f*length(w))*.9);
-   c+=soft*.22*smoothstep(.75,1.05,f+length(q)*.3);
-   c+=cob*.35*exp(-d*2.2);
+   vec3 c=mix(night,navy,smoothstep(.3,.8,f)*.8);
+   c=mix(c,cob,smoothstep(.6,1.,f*length(w))*.28);
+   c+=soft*.04*smoothstep(.8,1.1,f+length(q)*.3);
+   c+=cob*.10*exp(-d*1.6);
    c=mix(night,c,s);
    c*=1.-.35*length(uv-.5);
    gl_FragColor=vec4(c,1.);}`;
@@ -289,7 +289,7 @@ const homeFrame = t => {
         s.el.style.transform = `translate(${X}px,${Y}px) rotate(${R}deg) scale(${1 + ex * 2})`; s.el.style.opacity = 1 - ex * 1.2;
       });
       heroBody.style.transform = `translateY(${-ex * 8}vh) scale(${1 + ex * 2.4})`; heroBody.style.opacity = 1 - ex * 1.4;
-      if (fine && ex < .02) charField(heroCh, 240, 38, 'lift');
+      /* calm hero type: no letter lean */
     }
     const rise = ease(seg(p, .005, .25)), open = ease(seg(p, .2, .34)), z = inout(seg(p, .86, 1)), phones = ease(seg(p, .62, .76));
     const cin = seg(p, .07, .15), cout = ph ? 0 : seg(p, .29, .35); showCopy.style.opacity = cin * (1 - cout) * (1 - z); showCopy.style.transform = `translateY(${(1 - cin) * 40 - cout * 60}px)`;
@@ -307,7 +307,7 @@ const homeFrame = t => {
   }
   /* photo strip and tape speed up with scrolling */
   if (track) { tx -= (.6 + Math.abs(vel) * .35); const half = track.scrollWidth / 3; if (-tx > half) tx += half; track.style.transform = `translateX(${tx}px) skewX(${clamp(-vel * .3, -12, 12)}deg)`; }
-  if (tapeRow) { tapeX += (.9 + Math.abs(vel) * .3); const th = tapeRow.scrollWidth / 2; if (tapeX > th) tapeX -= th; tapeRow.style.transform = `translateX(${tapeX - th}px)`; const r = tape.getBoundingClientRect(); tape.style.transform = `rotate(${-7 + clamp(1 - r.top / innerHeight) * 9}deg)`; }
+  if (tapeRow) { tapeX += (.9 + Math.abs(vel) * .3); const th = tapeRow.scrollWidth / 2; if (tapeX > th) tapeX -= th; tapeRow.style.transform = `translateX(${tapeX - th}px)`; const r = tape.getBoundingClientRect(); tape.style.transform = ''; }
   /* statement with a five-second watch */
   if (say && vis(say)) { sm.say = lerp(sm.say, prog(say), .15); const p = seg(sm.say, .05, .85), k = Math.floor(p * sayW.length + .001); sayW.forEach((w, i) => w.classList.toggle('on', i < k)); const s = seg(sm.say, .05, .9) * 5; arc.style.strokeDashoffset = 100 - s * 20; sec.textContent = s.toFixed(1); }
   /* packages teaser */
@@ -321,7 +321,6 @@ const homeFrame = t => {
   }
   /* end: letters dodge the pointer, the round button follows it */
   if (fine && mag && vis($('#contact'))) {
-    charField(endCh, 200, 60, 'push');
     const r = mag.getBoundingClientRect(), dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height / 2), d = Math.hypot(dx, dy);
     if (d < 280) { mag.style.transform = `translate(${dx * .4}px,${dy * .4}px) rotate(${dx * .05}deg)`; magS.style.transform = `translate(${dx * .18}px,${dy * .18}px)`; } else { mag.style.transform = ''; magS.style.transform = ''; }
   }
@@ -388,3 +387,9 @@ if (form) {
   });
 }
 })();
+
+/* photo background: dim it once the hero has scrolled away so later sections stay calm */
+{
+  const setDim = () => document.body.style.setProperty('--dim', Math.min(1, scrollY / innerHeight).toFixed(3));
+  setDim(); addEventListener('scroll', setDim, { passive: true }); addEventListener('resize', setDim);
+}

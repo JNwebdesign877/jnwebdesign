@@ -424,3 +424,40 @@ body.v-plain{--frost:#f5f6f7;--frost-2:#e8ebf2;--paper:#fff;--slate:#0a1024;--sl
 @media(max-width:380px){.logo img,.k-nav .logo img{height:14px}}
 @media(max-width:560px){.hhead .navr>*{flex:none}.hhead .navr .btn svg{display:none}.hhead .logo{flex:0 1 auto;min-width:0}}
 @media(max-width:380px){.hhead .navr{gap:8px;padding-right:54px}.hhead .navr .btn{padding-inline:14px}.hhead .hmail.top{width:40px;height:40px}}
+/* PROFESSIONAL PASS (Dec 2026): same world, quieter voice.
+   Calmer type, straighter work cards, facts instead of a sticker badge, a level tape, a plain closing button. */
+.hero h1{font:700 clamp(52px,8.6vw,132px)/.94 var(--d);letter-spacing:-.035em}
+.hero h1 .l+.l{margin-top:0}
+.card{background:#121a36;border:1px solid rgba(174,189,240,.16);border-radius:14px;padding:6px 6px 10px;box-shadow:0 2px 4px rgba(0,0,0,.2),0 28px 56px -16px rgba(0,0,0,.6)}
+.card img{border-radius:9px}
+.card span{color:#c9d2ec;font-weight:500;padding:9px 6px 0}
+.st:hover>div{transform:translateY(-4px)}
+.proof{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14.5px;font-weight:500;color:#c9d2ec}
+.proof li{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.proof svg{width:15px;height:15px;color:var(--soft);flex:none}
+.lead{font-size:18px;color:#cfd7ee}
+.tape{background:var(--night);border-block:1px solid var(--line);padding:20px 0;left:0;right:0}
+.tape span{font:500 22px/1.2 var(--t);letter-spacing:-.01em;color:#c9d2ec;gap:28px;padding-right:28px}
+.tape svg{width:14px;height:14px;color:var(--soft);opacity:.7}
+.b-xl{padding:22px 34px;font-size:18px;gap:12px}
+.b-xl svg{width:20px;height:20px}
+.end-row{align-items:flex-end}
+@media(max-width:760px){.proof{gap:8px 16px;font-size:13.5px;margin-bottom:18px}.tape span{font-size:17px}.b-xl{padding:18px 28px;font-size:17px}}
+.end h2{font:700 clamp(52px,8.6vw,132px)/.94 var(--d);letter-spacing:-.035em}
+.show-copy h2,.cap .n{font-weight:700;letter-spacing:-.035em}
+.serif{font-weight:700;letter-spacing:-.035em}
+.hstep.on .n{transform:scale(1.08)}
+.hsteps-band h2,.sheet h2{font-weight:700;letter-spacing:-.035em}
+#dot{display:none}
+.end{background:linear-gradient(var(--night) 0,var(--night) 120px,rgba(10,16,36,.35) 70%,rgba(10,16,36,.15))}
+@media(max-width:760px){.card{padding:5px;border-radius:12px}.card span{display:none}}
+/* native cursor: the custom dot and ring are off */
+.cur,.ring{display:none!important}
+@media(hover:hover) and (pointer:fine){body{cursor:auto}a,button,.mag{cursor:pointer}.st{cursor:grab}.st:active{cursor:grabbing}}
+/* photo background (Helsinki from above at dusk, Unsplash / Julius Jansson) replaces the liquid shader */
+body.v-home #gl,body.v-work #gl{display:none}
+body.v-home::before,body.v-work::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(10,16,36,.55) 0%,rgba(10,16,36,.35) 35%,rgba(10,16,36,.8) 75%,rgba(10,16,36,.92) 100%),#0a1024 url(../img/bg-helsinki-2400.jpg) center/cover no-repeat}
+@media(max-width:1200px){body.v-home::before,body.v-work::before{background-image:linear-gradient(180deg,rgba(10,16,36,.55) 0%,rgba(10,16,36,.35) 35%,rgba(10,16,36,.8) 75%,rgba(10,16,36,.92) 100%),url(../img/bg-helsinki-1200.jpg)}}
+body.v-home::after,body.v-work::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:#0a1024;opacity:calc(var(--dim,0)*.62)}
+.say .pin{background:rgba(10,16,36,.35)}
+.end{background:linear-gradient(var(--night) 0,var(--night) 120px,rgba(10,16,36,.7) 60%,rgba(10,16,36,.6))}
