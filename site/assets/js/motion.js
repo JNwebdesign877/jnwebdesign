@@ -66,7 +66,7 @@ addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; mx = px /
 /* ---------- WebGL liquid background (home and work) ---------- */
 let glDraw = () => {};
 const cv = $('#gl');
-const gl = (view === 'home' || view === 'work') && cv ? cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' }) : null;
+const gl = (view === 'home' || view === 'work') && cv && getComputedStyle(cv).display !== 'none' ? cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' }) : null;
 if (gl) {
   const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   const fs = `precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;uniform float s;
@@ -387,3 +387,9 @@ if (form) {
   });
 }
 })();
+
+/* photo background: dim it once the hero has scrolled away so later sections stay calm */
+{
+  const setDim = () => document.body.style.setProperty('--dim', Math.min(1, scrollY / innerHeight).toFixed(3));
+  setDim(); addEventListener('scroll', setDim, { passive: true }); addEventListener('resize', setDim);
+}

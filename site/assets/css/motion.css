@@ -454,3 +454,10 @@ body.v-plain{--frost:#f5f6f7;--frost-2:#e8ebf2;--paper:#fff;--slate:#0a1024;--sl
 /* native cursor: the custom dot and ring are off */
 .cur,.ring{display:none!important}
 @media(hover:hover) and (pointer:fine){body{cursor:auto}a,button,.mag{cursor:pointer}.st{cursor:grab}.st:active{cursor:grabbing}}
+/* photo background (Helsinki from above at dusk, Unsplash / Julius Jansson) replaces the liquid shader */
+body.v-home #gl,body.v-work #gl{display:none}
+body.v-home::before,body.v-work::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(10,16,36,.55) 0%,rgba(10,16,36,.35) 35%,rgba(10,16,36,.8) 75%,rgba(10,16,36,.92) 100%),#0a1024 url(../img/bg-helsinki-2400.jpg) center/cover no-repeat}
+@media(max-width:1200px){body.v-home::before,body.v-work::before{background-image:linear-gradient(180deg,rgba(10,16,36,.55) 0%,rgba(10,16,36,.35) 35%,rgba(10,16,36,.8) 75%,rgba(10,16,36,.92) 100%),url(../img/bg-helsinki-1200.jpg)}}
+body.v-home::after,body.v-work::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:#0a1024;opacity:calc(var(--dim,0)*.62)}
+.say .pin{background:rgba(10,16,36,.35)}
+.end{background:linear-gradient(var(--night) 0,var(--night) 120px,rgba(10,16,36,.7) 60%,rgba(10,16,36,.6))}
