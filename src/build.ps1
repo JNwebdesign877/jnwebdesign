@@ -25,6 +25,13 @@ if ($config.cf_analytics_token) {
   $analytics = "  <script defer src=`"https://static.cloudflareinsights.com/beacon.min.js`" data-cf-beacon='{`"token`": `"$($config.cf_analytics_token)`"}'></script>`n"
 }
 
+# Google tag (Google Analytics through Google Tag Manager). Google asks for it right after <head>
+# on every page. Set google_tag_id in config.json; while it is empty, no Google tag is added.
+$googleTag = ''
+if ($config.google_tag_id) {
+  $googleTag = "  <!-- Google tag -->`n  <script async src=`"https://www.googletagmanager.com/gtm.js?id=$($config.google_tag_id)`"></script>`n  <script>`n    window.dataLayer = window.dataLayer || [];`n    function gtag(){dataLayer.push(arguments);}`n    gtag('js', new Date());`n  </script>`n"
+}
+
 $layout = Read-Text (Join-Path $src 'templates/_layout.html')
 $cta    = Read-Text (Join-Path $src 'templates/_cta.html')
 
@@ -70,6 +77,7 @@ foreach ($lang in $langs) {
     $v['view']  = Get-View $page
     $v['page_css'] = Get-PageCss $page $base
     $v['analytics'] = $analytics
+    $v['google_tag'] = $googleTag
     $v['base']  = $base
     $v['title'] = $s["t_$page"]
     $v['desc']  = $s["d_$page"]
@@ -122,6 +130,7 @@ foreach ($p in $landing.pages) {
   $v['alternates'] = "<link rel=""alternate"" hreflang=""fi"" href=""$($v['abs_self'])"">"
   $v['footer_lp'] = $footerLp
   $v['analytics'] = $analytics
+  $v['google_tag'] = $googleTag
 
   $html = Fill $html $v "fi/$file"
   [IO.File]::WriteAllText((Join-Path $dir $file), $html.Replace("`r`n", "`n"), $utf8)
