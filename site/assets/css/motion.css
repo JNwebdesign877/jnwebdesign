@@ -451,3 +451,6 @@ body.v-plain{--frost:#f5f6f7;--frost-2:#e8ebf2;--paper:#fff;--slate:#0a1024;--sl
 #dot{display:none}
 .end{background:linear-gradient(var(--night) 0,var(--night) 120px,rgba(10,16,36,.35) 70%,rgba(10,16,36,.15))}
 @media(max-width:760px){.card{padding:5px;border-radius:12px}.card span{display:none}}
+/* native cursor: the custom dot and ring are off */
+.cur,.ring{display:none!important}
+@media(hover:hover) and (pointer:fine){body{cursor:auto}a,button,.mag{cursor:pointer}.st{cursor:grab}.st:active{cursor:grabbing}}
