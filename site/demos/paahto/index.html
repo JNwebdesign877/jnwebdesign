@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paahto · Kahvila ja pienpaahtimo Kalliossa</title>
+<meta name="claude:search" content="A multi-page Finnish website concept for a fictional specialty café and micro-roastery: home with a full-bleed café photo hero, spinning stamp and menu ticker; a menu page where you order ahead for pickup on a printed-receipt panel; a roastery page with a scroll story; and a find-us page with hours. Coffee shop website demo.">
+<meta name="description" content="Paahto on kahvila ja pienpaahtimo Kalliossa. Tilaa kahvi ja pulla noudettavaksi, katso päivän suodatin ja aukioloajat.">
+<meta name="theme-color" content="#f5efe6">
+<link rel="preload" href="assets/fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/img/hero-2400.jpg" imagesrcset="assets/img/hero-1200.jpg 1200w, assets/img/hero-2400.jpg 2400w" imagesizes="100vw">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="p-home">
+<a class="skip" href="#sisalto">Siirry sisältöön</a>
+
+<header class="top" id="top">
+  <a class="brand" href="index.html" aria-label="Paahto, etusivu">paahto</a>
+  <nav class="nav" id="nav" aria-label="Päävalikko">
+      <a href="lista.html">Lista</a>
+      <a href="paahtimo.html">Paahtimo</a>
+      <a href="loyda.html">Löydä meidät</a>
+      <a class="nav-order" href="lista.html#tilaa">Tilaa noudettavaksi</a>
+  </nav>
+  <span class="open-chip" id="openChip"><i aria-hidden="true"></i><span>Auki tänään 7–18</span></span>
+  <a class="btn btn-ink btn-sm top-order" href="lista.html#tilaa">Tilaa noudettavaksi</a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav"><span class="sr">Valikko</span><i></i><i></i></button>
+</header>
+
+<main id="sisalto">
+<section class="hero" id="hero" aria-labelledby="heroTitle">
+  <picture><source media="(max-width: 640px)" srcset="assets/img/latte-900.jpg 900w, assets/img/latte-2000.jpg 2000w" sizes="100vw"><img class="ph" src="assets/img/hero-2400.jpg" srcset="assets/img/hero-1200.jpg 1200w, assets/img/hero-2400.jpg 2400w" sizes="100vw" width="2400" height="1600" alt="Paahdon sali: kasveja, puupöytiä ja tiski lasikaton alla"></picture>
+  <svg class="stamp" viewBox="0 0 200 200" aria-hidden="true">
+    <defs><path id="stampPath" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+    <circle cx="100" cy="100" r="98" class="s-bg"/>
+    <g class="s-spin"><text textLength="462" lengthAdjust="spacing"><textPath href="#stampPath" startOffset="0" textLength="462" lengthAdjust="spacing">PAAHDETTU TIISTAINA · KALLIO · HELSINKI ·</textPath></text></g>
+    <g class="s-bean" transform="translate(100 100) rotate(-28)"><ellipse rx="22" ry="31"/><path d="M0,-29 C-9,-12 9,10 0,29"/></g>
+  </svg>
+  <div class="hero-copy">
+    <h1 class="mark" id="heroTitle"><span class="m-w">Paahto</span><span class="sr"> – kahvila ja pienpaahtimo Kalliossa</span></h1>
+  </div>
+
+  <aside class="ticket" aria-label="Tänään Paahdossa">
+    <div class="t-roll">
+      <p class="t-h">PAAHTO<br><span>kahvila &amp; paahtimo</span></p>
+      <p class="t-row t-muted"><span id="tDate">ma 14.12.</span><span id="tTime">07:02</span></p>
+      <hr>
+      <p class="t-cap">Tänään suodattimessa</p>
+      <p class="t-row"><b>Etiopia, Guji</b><span class="dots"></span><span>4,50</span></p>
+      <p class="t-notes">persikka · jasmiini · hunaja</p>
+      <p class="t-row"><b>Korvapuusteja</b><span class="dots"></span><span><b id="buns">14</b> jäljellä</span></p>
+      <hr>
+      <p class="t-row t-open"><span><i aria-hidden="true"></i> <span id="tOpen">Auki nyt</span></span><span id="tHours">7–18</span></p>
+      <p class="t-thanks">kiitos &amp; hyvää huomenta</p>
+    </div>
+  </aside>
+  <div class="ticker" aria-hidden="true"><div class="tk-run"><span>Päivän suodatin · Etiopia, Guji · 4,50</span><span>Korvapuustit uunista klo 7 ja 12</span><span>Kaurajuoma ilman lisähintaa</span><span>Jääkahvi kylmäuutettu 18 h</span><span>Paahdamme tiistaisin, tule haistamaan</span><span>Päivän suodatin · Etiopia, Guji · 4,50</span><span>Korvapuustit uunista klo 7 ja 12</span><span>Kaurajuoma ilman lisähintaa</span><span>Jääkahvi kylmäuutettu 18 h</span><span>Paahdamme tiistaisin, tule haistamaan</span></div></div>
+  <a class="cue" href="lista.html" aria-label="Vieritä listaan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+</section>
+<div class="today-slot" id="todaySlot"></div>
+
+<section class="doors" aria-label="Paahdossa">
+  <a class="door d-lista" href="lista.html">
+    <img src="assets/img/pour-900.jpg" srcset="assets/img/pour-900.jpg 900w, assets/img/pour-2000.jpg 2000w" sizes="(max-width:860px) 100vw, 60vw" alt="" width="900" height="504" loading="lazy">
+    <span class="d-t"><b>Lista</b><span>Tilaa kahvi ja pulla valmiiksi, maksa tiskillä.</span></span>
+    <span class="d-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+  <a class="door d-paahtimo" href="paahtimo.html">
+    <img src="assets/img/roaster-900.jpg" srcset="assets/img/roaster-900.jpg 900w, assets/img/roaster-2000.jpg 2000w" sizes="(max-width:860px) 100vw, 40vw" alt="" width="900" height="600" loading="lazy">
+    <span class="d-t"><b>Paahtimo</b><span>Paahdamme tiistaisin takahuoneessa.</span></span>
+    <span class="d-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+  <a class="door d-loyda" href="loyda.html">
+    <img src="assets/img/window-900.jpg" srcset="assets/img/window-900.jpg 900w, assets/img/window-2000.jpg 2000w" sizes="(max-width:860px) 100vw, 40vw" alt="" width="900" height="600" loading="lazy">
+    <span class="d-t"><b>Löydä meidät</b><span>Fleminginkatu 21, Kallio. Auki joka päivä.</span></span>
+    <span class="d-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p class="f-mark" aria-hidden="true">paahto</p>
+  <div class="f-row">
+    <p>Kahvila ja pienpaahtimo · Fleminginkatu 21, Helsinki · <a href="mailto:hei@paahto.example">hei@paahto.example</a></p>
+    <p class="f-note">Paahto on kuvitteellinen kahvila, jonka <a href="https://jnwebdesign.com/">JN Design</a> teki portfolioonsa. Hinnat ja tilaukset ovat keksittyjä. Kuvat: Unsplash.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

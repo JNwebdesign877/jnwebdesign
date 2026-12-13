@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista ja tilaus · Paahto</title>
+<meta name="claude:search" content="A multi-page Finnish website concept for a fictional specialty café and micro-roastery: home with a full-bleed café photo hero, spinning stamp and menu ticker; a menu page where you order ahead for pickup on a printed-receipt panel; a roastery page with a scroll story; and a find-us page with hours. Coffee shop website demo.">
+<meta name="description" content="Paahdon lista: kahvit, leivonnaiset, aamiainen ja pavut kotiin. Tilaa noudettavaksi ja maksa vasta tiskillä.">
+<meta name="theme-color" content="#f5efe6">
+<link rel="preload" href="assets/fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="p-lista">
+<a class="skip" href="#sisalto">Siirry sisältöön</a>
+
+<header class="top" id="top">
+  <a class="brand" href="index.html" aria-label="Paahto, etusivu">paahto</a>
+  <nav class="nav" id="nav" aria-label="Päävalikko">
+      <a href="lista.html" aria-current="page">Lista</a>
+      <a href="paahtimo.html">Paahtimo</a>
+      <a href="loyda.html">Löydä meidät</a>
+      <a class="nav-order" href="lista.html#tilaa">Tilaa noudettavaksi</a>
+  </nav>
+  <span class="open-chip" id="openChip"><i aria-hidden="true"></i><span>Auki tänään 7–18</span></span>
+  <a class="btn btn-ink btn-sm top-order" href="lista.html#tilaa">Tilaa noudettavaksi</a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav"><span class="sr">Valikko</span><i></i><i></i></button>
+</header>
+
+<main id="sisalto">
+<section class="menu" id="lista" aria-labelledby="menuTitle">
+  <div class="menu-head">
+    <h1 id="menuTitle">Lista</h1>
+    <p>Valitse, mitä haluat, ja kerro, milloin tulet. Kuppi odottaa tiskillä nimelläsi, maksat vasta kun tulet hakemaan.</p>
+  </div>
+
+  <div class="menu-grid">
+    <div class="menu-main">
+      <div class="tabs" role="tablist" aria-label="Listan osat">
+        <button role="tab" id="tab-kahvit" aria-controls="p-kahvit" aria-selected="true">Kahvit</button>
+        <button role="tab" id="tab-leivonnaiset" aria-controls="p-leivonnaiset" aria-selected="false" tabindex="-1">Leivonnaiset</button>
+        <button role="tab" id="tab-aamiainen" aria-controls="p-aamiainen" aria-selected="false" tabindex="-1">Aamiainen</button>
+        <button role="tab" id="tab-pavut" aria-controls="p-pavut" aria-selected="false" tabindex="-1">Pavut kotiin</button>
+        <span class="tab-ink" aria-hidden="true"></span>
+      </div>
+
+      <div class="menu-photo" aria-hidden="true">
+        <img data-for="kahvit" class="on" src="assets/img/pour-900.jpg" srcset="assets/img/pour-900.jpg 900w, assets/img/pour-2000.jpg 2000w" sizes="(max-width:900px) 100vw, 60vw" alt="" width="900" height="504">
+        <img data-for="leivonnaiset" src="assets/img/croissant-900.jpg" srcset="assets/img/croissant-900.jpg 900w, assets/img/croissant-2000.jpg 2000w" sizes="(max-width:900px) 100vw, 60vw" alt="" width="900" height="720" loading="lazy">
+        <img data-for="aamiainen" src="assets/img/bread-900.jpg" srcset="assets/img/bread-900.jpg 900w, assets/img/bread-2000.jpg 2000w" sizes="(max-width:900px) 100vw, 60vw" alt="" width="900" height="599" loading="lazy">
+        <img data-for="pavut" src="assets/img/beans-900.jpg" srcset="assets/img/beans-900.jpg 900w, assets/img/beans-2000.jpg 2000w" sizes="(max-width:900px) 100vw, 60vw" alt="" width="900" height="600" loading="lazy">
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-kahvit" aria-labelledby="tab-kahvit">
+        <ul class="items">
+          <li data-id="suodatin" data-price="4.50"><div><h2>Päivän suodatin</h2><p>Etiopia, Guji. Persikkaa ja jasmiinia, kevyt kuin tee.</p></div><span class="pr">4,50</span></li>
+          <li data-id="cortado" data-price="4.20"><div><h2>Cortado</h2><p>Tuplaespresso ja yhtä paljon lämmintä maitoa.</p></div><span class="pr">4,20</span></li>
+          <li data-id="kappu" data-price="4.90"><div><h2>Kaurakappuccino</h2><p>Kaurajuoma ilman lisähintaa. Myös laktoositon.</p></div><span class="pr">4,90</span></li>
+          <li data-id="jaa" data-price="5.20"><div><h2>Jääkahvi</h2><p>Kylmäuutettu 18 tuntia, tarjoillaan isolla jääpalalla.</p></div><span class="pr">5,20</span></li>
+          <li data-id="espresso" data-price="3.20"><div><h2>Espresso</h2><p>Talon sekoitus: maitosuklaata ja paahdettua mantelia.</p></div><span class="pr">3,20</span></li>
+        </ul>
+      </div>
+      <div class="panel" role="tabpanel" id="p-leivonnaiset" aria-labelledby="tab-leivonnaiset" hidden>
+        <ul class="items">
+          <li data-id="puusti" data-price="3.80"><div><h2>Korvapuusti</h2><p>Paljon kardemummaa. Uunista kahdesti päivässä, klo 7 ja 12.</p></div><span class="pr">3,80</span></li>
+          <li data-id="croissant" data-price="3.90"><div><h2>Voicroissant</h2><p>Kolme päivää taikinana, rapea ja voinen.</p></div><span class="pr">3,90</span></li>
+          <li data-id="piirakka" data-price="4.60"><div><h2>Mustikkapiirakka</h2><p>Isoäidin ohje, vaniljakastikkeen kanssa.</p></div><span class="pr">4,60</span></li>
+          <li data-id="keksi" data-price="2.50"><div><h2>Kaurakeksi</h2><p>Suolaista kinuskia. Vegaaninen.</p></div><span class="pr">2,50</span></li>
+        </ul>
+      </div>
+      <div class="panel" role="tabpanel" id="p-aamiainen" aria-labelledby="tab-aamiainen" hidden>
+        <ul class="items">
+          <li data-id="ruis" data-price="8.90"><div><h2>Ruisleipä</h2><p>Avokado, pikkelöity punasipuli ja pehmeä kananmuna.</p></div><span class="pr">8,90</span></li>
+          <li data-id="puuro" data-price="6.50"><div><h2>Kaurapuuro</h2><p>Puolukkaa, voisilmä ja ripaus suolaa. Arkisin 7–11.</p></div><span class="pr">6,50</span></li>
+          <li data-id="kulho" data-price="7.40"><div><h2>Jogurttikulho</h2><p>Oma granola, kauden hedelmät ja hunaja.</p></div><span class="pr">7,40</span></li>
+        </ul>
+      </div>
+      <div class="panel" role="tabpanel" id="p-pavut" aria-labelledby="tab-pavut" hidden>
+        <ul class="items">
+          <li data-id="guji" data-price="16.00"><div><h2>Guji, Etiopia · 250 g</h2><p>Persikka, jasmiini, hunaja. Suodattimeen.</p></div><span class="pr">16,00</span></li>
+          <li data-id="huila" data-price="14.50"><div><h2>Huila, Kolumbia · 250 g</h2><p>Maitosuklaa ja punainen omena. Pannuun tai pressoon.</p></div><span class="pr">14,50</span></li>
+          <li data-id="talo" data-price="46.00"><div><h2>Talon espresso · 1 kg</h2><p>Sama papu kuin tiskillä. Jauhetaan pyynnöstä.</p></div><span class="pr">46,00</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <aside class="order" id="tilaa" aria-labelledby="orderTitle">
+      <div class="o-roll">
+        <h2 id="orderTitle">Tilauksesi</h2>
+        <p class="o-sub">nouto tiskiltä · Fleminginkatu 21</p>
+        <ul class="o-lines" id="oLines" aria-live="polite"></ul>
+        <p class="o-empty" id="oEmpty">Lisää jotain listalta painamalla <b>+</b>. Tilaus näkyy tässä kuittina.</p>
+        <p class="o-total"><span>Yhteensä</span><span class="dots"></span><b id="oTotal">0,00 €</b></p>
+        <fieldset class="o-when">
+          <legend>Milloin haet?</legend>
+          <div class="chips" id="oWhen"></div>
+        </fieldset>
+        <label class="o-name"><span>Nimi kuppiin</span><input id="oName" type="text" autocomplete="given-name" placeholder="esim. Aino" maxlength="24"></label>
+        <p class="o-err" id="oErr" role="alert"></p>
+        <button class="btn btn-tomato o-go" id="oGo" type="button" disabled>Tilaa noudettavaksi</button>
+        <p class="o-fine">Maksat vasta haettaessa. Tämä on demo: tilaus ei lähde oikeasti.</p>
+      </div>
+      <div class="o-done" id="oDone" hidden>
+        <p class="o-num-cap">Tilausnumero</p>
+        <p class="o-num" id="oNum">047</p>
+        <p class="o-ready" id="oReady">Valmiina klo 10.25</p>
+        <p class="o-who" id="oWho"></p>
+        <button class="btn btn-line btn-sm" id="oNew" type="button">Uusi tilaus</button>
+      </div>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p class="f-mark" aria-hidden="true">paahto</p>
+  <div class="f-row">
+    <p>Kahvila ja pienpaahtimo · Fleminginkatu 21, Helsinki · <a href="mailto:hei@paahto.example">hei@paahto.example</a></p>
+    <p class="f-note">Paahto on kuvitteellinen kahvila, jonka <a href="https://jnwebdesign.com/">JN Design</a> teki portfolioonsa. Hinnat ja tilaukset ovat keksittyjä. Kuvat: Unsplash.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
