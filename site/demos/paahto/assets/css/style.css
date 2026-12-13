@@ -150,7 +150,7 @@ p{margin:0}
 
 .items{list-style:none;margin:0;padding:0}
 .items li{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:14px 20px;padding:20px 0;border-bottom:1px solid rgb(36 22 15/.1)}
-.items h3{font:400 clamp(24px,2.2vw,30px)/1.1 var(--serif);letter-spacing:-.01em}
+.items h2{font:400 clamp(24px,2.2vw,30px)/1.1 var(--serif);letter-spacing:-.01em}
 .items p{color:var(--ink-2);font-size:15.5px;margin-top:5px;max-width:52ch}
 .pr{font:600 15px/1 var(--mono);font-variant-numeric:tabular-nums}
 .qty{display:flex;align-items:center;gap:2px;border-radius:4px;background:var(--paper-2);padding:3px;transition:background-color .3s}
@@ -172,7 +172,7 @@ p{margin:0}
 .o-roll,.o-done{background:var(--receipt);padding:26px 26px 36px;font:400 14px/1.5 var(--mono);
   -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 10px repeat-x;
   mask:linear-gradient(#000,#000) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 10px repeat-x}
-.order h3{font:400 30px/1 var(--serif);letter-spacing:-.01em}
+.order h2{font:400 30px/1 var(--serif);letter-spacing:-.01em}
 .o-sub{font-size:12px;color:var(--ink-2);letter-spacing:.04em;margin:6px 0 14px;padding-bottom:14px;border-bottom:1.5px dashed rgb(36 22 15/.3)}
 .o-lines{list-style:none;margin:0;padding:0}
 .o-lines li{display:flex;gap:8px;align-items:baseline;padding:4px 0;animation:lineIn .5s var(--ease)}

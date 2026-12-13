@@ -104,7 +104,7 @@
   const cart = new Map();
   const items = [...document.querySelectorAll('.items li')];
   items.forEach(li => {
-    const name = li.querySelector('h3').textContent;
+    const name = li.querySelector('h2').textContent;
     const q = document.createElement('div');
     q.className = 'qty';
     q.innerHTML = `<button class="minus" type="button" aria-label="Vähennä: ${name}">${minus}</button><output aria-live="polite">0</output><button class="plus" type="button" aria-label="Lisää tilaukseen: ${name}">${plus}</button>`;
@@ -114,7 +114,7 @@
   });
   function change(li, d) {
     const id = li.dataset.id;
-    const cur = cart.get(id) || { n: 0, name: li.querySelector('h3').textContent.split(' · ')[0], price: +li.dataset.price };
+    const cur = cart.get(id) || { n: 0, name: li.querySelector('h2').textContent.split(' · ')[0], price: +li.dataset.price };
     cur.n = Math.max(0, Math.min(9, cur.n + d));
     if (cur.n) cart.set(id, cur); else cart.delete(id);
     const q = li.querySelector('.qty');
