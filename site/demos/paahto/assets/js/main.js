@@ -2,60 +2,64 @@
   const doc = document.documentElement;
   doc.classList.add('js');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
 
-  /* ---------- header ---------- */
-  const top = document.getElementById('top');
-  const onScrollHeader = () => top.classList.toggle('solid', scrollY > 40);
+  /* ---------- header + phone menu ---------- */
+  const top = $('top');
+  const home = !!$('hero');
+  const onScrollHeader = () => top.classList.toggle('solid', !home || scrollY > 40);
+  const btn = $('menuBtn');
+  const setMenu = open => { btn.setAttribute('aria-expanded', open); doc.classList.toggle('menu-open', open); };
+  btn.addEventListener('click', () => setMenu(btn.getAttribute('aria-expanded') !== 'true'));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && doc.classList.contains('menu-open')) { setMenu(false); btn.focus(); } });
+  $('nav').addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
 
-  const hero = document.getElementById('hero');
-
-  /* ---------- hero scroll: zoom in, word drifts apart ---------- */
-  function heroScroll() {
-    const h = hero.offsetHeight;
-    const p = Math.min(Math.max(scrollY / h, 0), 1);
-    hero.style.setProperty('--zoom', (1 + p * .14).toFixed(4));
-    hero.querySelector('.hero-copy').style.opacity = String(1 - p * 1.6);
-    if (!mq.matches) ticket.style.translate = `0 ${(-p * 120).toFixed(1)}px`;
-  }
-
-  /* ---------- ticket: live date, open state, buns ---------- */
+  /* ---------- open state (every page) ---------- */
   const days = ['su', 'ma', 'ti', 'ke', 'to', 'pe', 'la'];
   const hours = { 0: [9, 16], 1: [7, 18], 2: [7, 18], 3: [7, 18], 4: [7, 18], 5: [7, 18], 6: [8, 17] };
+  const pad = n => String(n).padStart(2, '0');
   function clock() {
     const d = new Date();
-    const pad = n => String(n).padStart(2, '0');
-    document.getElementById('tDate').textContent = `${days[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.`;
-    document.getElementById('tTime').textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
     const [o, c] = hours[d.getDay()];
     const hr = d.getHours() + d.getMinutes() / 60;
     const open = hr >= o && hr < c;
-    const txt = open ? 'Auki nyt' : (hr < o ? `Avataan klo ${o}` : 'Suljettu nyt');
-    document.getElementById('tOpen').textContent = txt; document.getElementById('tHours').textContent = `${o}–${c}`;
-    document.querySelector('.t-open').classList.toggle('closed', !open);
-    const chip = document.getElementById('openChip');
+    const chip = $('openChip');
     chip.classList.toggle('closed', !open);
     chip.lastElementChild.textContent = open ? `Auki nyt, ${o}–${c}` : `Tänään ${o}–${c}`;
+    if (!$('tDate')) return;
+    $('tDate').textContent = `${days[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.`;
+    $('tTime').textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    $('tOpen').textContent = open ? 'Auki nyt' : (hr < o ? `Avataan klo ${o}` : 'Suljettu nyt');
+    $('tHours').textContent = `${o}–${c}`;
+    document.querySelector('.t-open').classList.toggle('closed', !open);
     // buns sell through the day: fresh batch at 7, again at 12
     const b = hr < 12 ? Math.max(3, Math.round(24 - (hr - 7) * 3)) : Math.max(2, Math.round(20 - (hr - 12) * 3));
-    const el = document.getElementById('buns');
-    if (el.textContent !== String(b)) { el.textContent = b; }
+    if ($('buns').textContent !== String(b)) $('buns').textContent = b;
   }
   clock(); setInterval(clock, 30000);
-  // a bun gets sold while you watch
-  if (!reduce) setTimeout(() => {
-    const el = document.getElementById('buns');
-    const n = Math.max(1, +el.textContent - 1);
-    el.textContent = n; el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick');
-  }, 5200);
 
-  /* ---------- phones: the receipt prints under the hero ---------- */
-  const ticket = hero.querySelector('.ticket');
-  const slot = document.getElementById('todaySlot');
-  const mq = matchMedia('(max-width: 640px)');
-  const placeTicket = () => { (mq.matches ? slot : hero).appendChild(ticket); };
-  mq.addEventListener('change', placeTicket); placeTicket();
+  /* ---------- home hero ---------- */
+  let heroScroll = () => {};
+  if (home) {
+    const hero = $('hero');
+    const ticket = hero.querySelector('.ticket');
+    const slot = $('todaySlot');
+    const mq = matchMedia('(max-width: 640px)');
+    const placeTicket = () => { (mq.matches ? slot : hero).appendChild(ticket); };
+    mq.addEventListener('change', placeTicket); placeTicket();
+    heroScroll = () => {
+      const p = Math.min(Math.max(scrollY / hero.offsetHeight, 0), 1);
+      hero.style.setProperty('--zoom', (1 + p * .14).toFixed(4));
+      hero.querySelector('.hero-copy').style.opacity = String(1 - p * 1.6);
+      ticket.style.translate = mq.matches ? '' : `0 ${(-p * 120).toFixed(1)}px`;
+    };
+    // a bun gets sold while you watch
+    if (!reduce) setTimeout(() => {
+      const el = $('buns');
+      el.textContent = Math.max(1, +el.textContent - 1); el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick');
+    }, 5200);
+  }
 
-  /* ---------- wire up ---------- */
   let ticking = false;
   const frame = () => { ticking = false; onScrollHeader(); if (!reduce) heroScroll(); };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
@@ -70,6 +74,7 @@
   const plus = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
   const minus = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>';
 
+  if (document.querySelector('.tabs')) {
   /* tabs */
   const tabs = [...document.querySelectorAll('.tabs [role=tab]')];
   const ink = document.querySelector('.tab-ink');
@@ -93,7 +98,7 @@
     });
   });
   addEventListener('resize', () => moveInk(tabs.find(t => t.getAttribute('aria-selected') === 'true')));
-  document.fonts.ready.then(() => moveInk(tabs[0]));
+  document.fonts.ready.then(() => moveInk(tabs.find(t => t.getAttribute('aria-selected') === 'true')));
 
   /* quantity steppers */
   const cart = new Map();
@@ -193,7 +198,13 @@
     done.hidden = true; roll.hidden = false;
   });
 
+  // open a tab from the address, e.g. lista.html#p-pavut
+  const fromHash = tabs.find(t => '#' + t.getAttribute('aria-controls') === location.hash);
+  if (fromHash) select(fromHash);
+  }
+
   /* roast story: photos wipe up, text swaps, meter browns */
+  if (document.getElementById('paahtimo')) {
   const roast = document.getElementById('paahtimo');
   const rImgs = [...roast.querySelectorAll('.r-photos img')];
   const rSteps = [...roast.querySelectorAll('.r-step')];
@@ -218,6 +229,8 @@
   let tk = false;
   addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(() => { tk = false; roastScroll(); }); } }, { passive: true });
   roastScroll();
+
+  }
 
   /* today's hours */
   const day = new Date().getDay();

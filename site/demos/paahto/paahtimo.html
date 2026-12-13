@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paahtimo · Paahto</title>
+<meta name="claude:search" content="A multi-page Finnish website concept for a fictional specialty café and micro-roastery: home with a full-bleed café photo hero, spinning stamp and menu ticker; a menu page where you order ahead for pickup on a printed-receipt panel; a roastery page with a scroll story; and a find-us page with hours. Coffee shop website demo.">
+<meta name="description" content="Näin Paahdossa paahdetaan: vihreät pavut suoraan tiloilta, paahto tiistaisin, paahtopäivä jokaisessa pussissa.">
+<meta name="theme-color" content="#f5efe6">
+<link rel="preload" href="assets/fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="p-paahtimo">
+<a class="skip" href="#sisalto">Siirry sisältöön</a>
+
+<header class="top" id="top">
+  <a class="brand" href="index.html" aria-label="Paahto, etusivu">paahto</a>
+  <nav class="nav" id="nav" aria-label="Päävalikko">
+      <a href="lista.html">Lista</a>
+      <a href="paahtimo.html" aria-current="page">Paahtimo</a>
+      <a href="loyda.html">Löydä meidät</a>
+      <a class="nav-order" href="lista.html#tilaa">Tilaa noudettavaksi</a>
+  </nav>
+  <span class="open-chip" id="openChip"><i aria-hidden="true"></i><span>Auki tänään 7–18</span></span>
+  <a class="btn btn-ink btn-sm top-order" href="lista.html#tilaa">Tilaa noudettavaksi</a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav"><span class="sr">Valikko</span><i></i><i></i></button>
+</header>
+
+<main id="sisalto">
+<section class="roast" id="paahtimo" aria-labelledby="roastTitle">
+  <div class="r-pin">
+    <div class="r-photos" aria-hidden="true">
+      <img src="assets/img/beans-2000.jpg" srcset="assets/img/beans-900.jpg 900w, assets/img/beans-2000.jpg 2000w" sizes="100vw" alt="" width="2000" height="1333" loading="lazy">
+      <img src="assets/img/roaster-2000.jpg" srcset="assets/img/roaster-900.jpg 900w, assets/img/roaster-2000.jpg 2000w" sizes="100vw" alt="" width="2000" height="1333" loading="lazy">
+      <img src="assets/img/pour-2000.jpg" srcset="assets/img/pour-900.jpg 900w, assets/img/pour-2000.jpg 2000w" sizes="100vw" alt="" width="2000" height="1119" loading="lazy">
+    </div>
+    <h1 class="sr" id="roastTitle">Paahtimo</h1>
+    <div class="r-steps">
+      <div class="r-step"><p class="r-big">Vihreät pavut kolmelta tilalta, joita tunnemme nimeltä.</p><p class="r-small">Ostamme suoraan Etiopiasta, Kolumbiasta ja Hondurasista. Maksamme reilusti yli pörssihinnan.</p></div>
+      <div class="r-step"><p class="r-big">Paahdamme tiistaisin, kaksitoista kiloa kerrallaan.</p><p class="r-small">Takahuoneen pieni rumpupaahdin. Ovi on auki, tule katsomaan ja haistamaan.</p></div>
+      <div class="r-step"><p class="r-big">Parhaimmillaan viidestä kahteenkymmeneen päivää paahdosta.</p><p class="r-small">Siksi jokaisessa pussissa ja listan kahvissa lukee paahtopäivä.</p></div>
+    </div>
+    <div class="r-meter" aria-hidden="true"><span class="r-meter-l">vihreä</span><span class="r-bar"><i></i></span><span class="r-meter-r">paahdettu</span></div>
+  </div>
+</section>
+
+<section class="beans-cta">
+  <h2>Samat pavut kotiin.</h2>
+  <p>Guji, Huila ja talon espresso, 250 g ja 1 kg pusseissa. Jauhamme pyynnöstä.</p>
+  <a class="btn btn-tomato" href="lista.html#p-pavut">Katso pavut <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</section>
+</main>
+
+<footer class="foot">
+  <p class="f-mark" aria-hidden="true">paahto</p>
+  <div class="f-row">
+    <p>Kahvila ja pienpaahtimo · Fleminginkatu 21, Helsinki · <a href="mailto:hei@paahto.example">hei@paahto.example</a></p>
+    <p class="f-note">Paahto on kuvitteellinen kahvila, jonka <a href="https://jnwebdesign.com/">JN Design</a> teki portfolioonsa. Hinnat ja tilaukset ovat keksittyjä. Kuvat: Unsplash.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

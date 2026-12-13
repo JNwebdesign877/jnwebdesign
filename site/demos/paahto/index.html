@@ -4,28 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paahto · Kahvila ja pienpaahtimo Kalliossa</title>
-<meta name="claude:search" content="A one-page Finnish website concept for a fictional specialty café and micro-roastery. Full-bleed café photo hero with a spinning stamp and menu ticker, a menu where you order ahead for pickup on a printed-receipt style panel, a scroll story about roasting, and opening hours. Restaurant or coffee shop website demo.">
+<meta name="claude:search" content="A multi-page Finnish website concept for a fictional specialty café and micro-roastery: home with a full-bleed café photo hero, spinning stamp and menu ticker; a menu page where you order ahead for pickup on a printed-receipt panel; a roastery page with a scroll story; and a find-us page with hours. Coffee shop website demo.">
 <meta name="description" content="Paahto on kahvila ja pienpaahtimo Kalliossa. Tilaa kahvi ja pulla noudettavaksi, katso päivän suodatin ja aukioloajat.">
 <meta name="theme-color" content="#f5efe6">
 <link rel="preload" href="assets/fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/img/hero-2400.jpg" imagesrcset="assets/img/hero-1200.jpg 1200w, assets/img/hero-2400.jpg 2400w" imagesizes="100vw">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
-<a class="skip" href="#lista">Siirry listaan</a>
+<body class="p-home">
+<a class="skip" href="#sisalto">Siirry sisältöön</a>
 
 <header class="top" id="top">
-  <a class="brand" href="#top" aria-label="Paahto, etusivu">paahto</a>
-  <nav class="nav" aria-label="Päävalikko">
-    <a href="#lista">Lista</a>
-    <a href="#paahtimo">Paahtimo</a>
-    <a href="#loyda">Löydä meidät</a>
+  <a class="brand" href="index.html" aria-label="Paahto, etusivu">paahto</a>
+  <nav class="nav" id="nav" aria-label="Päävalikko">
+      <a href="lista.html">Lista</a>
+      <a href="paahtimo.html">Paahtimo</a>
+      <a href="loyda.html">Löydä meidät</a>
+      <a class="nav-order" href="lista.html#tilaa">Tilaa noudettavaksi</a>
   </nav>
   <span class="open-chip" id="openChip"><i aria-hidden="true"></i><span>Auki tänään 7–18</span></span>
-  <a class="btn btn-ink btn-sm" href="#tilaa">Tilaa noudettavaksi</a>
+  <a class="btn btn-ink btn-sm top-order" href="lista.html#tilaa">Tilaa noudettavaksi</a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav"><span class="sr">Valikko</span><i></i><i></i></button>
 </header>
 
-<main>
+<main id="sisalto">
 <section class="hero" id="hero" aria-labelledby="heroTitle">
   <picture><source media="(max-width: 640px)" srcset="assets/img/latte-900.jpg 900w, assets/img/latte-2000.jpg 2000w" sizes="100vw"><img class="ph" src="assets/img/hero-2400.jpg" srcset="assets/img/hero-1200.jpg 1200w, assets/img/hero-2400.jpg 2400w" sizes="100vw" width="2400" height="1600" alt="Paahdon sali: kasveja, puupöytiä ja tiski lasikaton alla"></picture>
   <svg class="stamp" viewBox="0 0 200 200" aria-hidden="true">
@@ -53,131 +55,28 @@
     </div>
   </aside>
   <div class="ticker" aria-hidden="true"><div class="tk-run"><span>Päivän suodatin · Etiopia, Guji · 4,50</span><span>Korvapuustit uunista klo 7 ja 12</span><span>Kaurajuoma ilman lisähintaa</span><span>Jääkahvi kylmäuutettu 18 h</span><span>Paahdamme tiistaisin, tule haistamaan</span><span>Päivän suodatin · Etiopia, Guji · 4,50</span><span>Korvapuustit uunista klo 7 ja 12</span><span>Kaurajuoma ilman lisähintaa</span><span>Jääkahvi kylmäuutettu 18 h</span><span>Paahdamme tiistaisin, tule haistamaan</span></div></div>
-  <a class="cue" href="#lista" aria-label="Vieritä listaan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  <a class="cue" href="lista.html" aria-label="Vieritä listaan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
 </section>
 <div class="today-slot" id="todaySlot"></div>
 
-<section class="menu" id="lista" aria-labelledby="menuTitle">
-  <div class="menu-head">
-    <h2 id="menuTitle">Lista</h2>
-    <p>Valitse, mitä haluat, ja kerro, milloin tulet. Kuppi odottaa tiskillä nimelläsi, maksat vasta kun tulet hakemaan.</p>
-  </div>
-
-  <div class="menu-grid">
-    <div class="menu-main">
-      <div class="tabs" role="tablist" aria-label="Listan osat">
-        <button role="tab" id="tab-kahvit" aria-controls="p-kahvit" aria-selected="true">Kahvit</button>
-        <button role="tab" id="tab-leivonnaiset" aria-controls="p-leivonnaiset" aria-selected="false" tabindex="-1">Leivonnaiset</button>
-        <button role="tab" id="tab-aamiainen" aria-controls="p-aamiainen" aria-selected="false" tabindex="-1">Aamiainen</button>
-        <button role="tab" id="tab-pavut" aria-controls="p-pavut" aria-selected="false" tabindex="-1">Pavut kotiin</button>
-        <span class="tab-ink" aria-hidden="true"></span>
-      </div>
-
-      <div class="menu-photo" aria-hidden="true">
-        <img data-for="kahvit" class="on" src="assets/img/pour-900.jpg" srcset="assets/img/pour-900.jpg 900w, assets/img/pour-2000.jpg 2000w" sizes="(max-width:900px) 100vw, 60vw" alt="" width="900" height="504">
-        <img data-for="leivonnaiset" src="assets/img/croissant-900.jpg" srcset="assets/img/croissant-900.jpg 900w, assets/img/croissant-2000.jpg 2000w" sizes="(max-width:900px) 100vw, 60vw" alt="" width="900" height="720" loading="lazy">
-        <img data-for="aamiainen" src="assets/img/bread-900.jpg" srcset="assets/img/bread-900.jpg 900w, assets/img/bread-2000.jpg 2000w" sizes="(max-width:900px) 100vw, 60vw" alt="" width="900" height="599" loading="lazy">
-        <img data-for="pavut" src="assets/img/beans-900.jpg" srcset="assets/img/beans-900.jpg 900w, assets/img/beans-2000.jpg 2000w" sizes="(max-width:900px) 100vw, 60vw" alt="" width="900" height="600" loading="lazy">
-      </div>
-
-      <div class="panel" role="tabpanel" id="p-kahvit" aria-labelledby="tab-kahvit">
-        <ul class="items">
-          <li data-id="suodatin" data-price="4.50"><div><h3>Päivän suodatin</h3><p>Etiopia, Guji. Persikkaa ja jasmiinia, kevyt kuin tee.</p></div><span class="pr">4,50</span></li>
-          <li data-id="cortado" data-price="4.20"><div><h3>Cortado</h3><p>Tuplaespresso ja yhtä paljon lämmintä maitoa.</p></div><span class="pr">4,20</span></li>
-          <li data-id="kappu" data-price="4.90"><div><h3>Kaurakappuccino</h3><p>Kaurajuoma ilman lisähintaa. Myös laktoositon.</p></div><span class="pr">4,90</span></li>
-          <li data-id="jaa" data-price="5.20"><div><h3>Jääkahvi</h3><p>Kylmäuutettu 18 tuntia, tarjoillaan isolla jääpalalla.</p></div><span class="pr">5,20</span></li>
-          <li data-id="espresso" data-price="3.20"><div><h3>Espresso</h3><p>Talon sekoitus: maitosuklaata ja paahdettua mantelia.</p></div><span class="pr">3,20</span></li>
-        </ul>
-      </div>
-      <div class="panel" role="tabpanel" id="p-leivonnaiset" aria-labelledby="tab-leivonnaiset" hidden>
-        <ul class="items">
-          <li data-id="puusti" data-price="3.80"><div><h3>Korvapuusti</h3><p>Paljon kardemummaa. Uunista kahdesti päivässä, klo 7 ja 12.</p></div><span class="pr">3,80</span></li>
-          <li data-id="croissant" data-price="3.90"><div><h3>Voicroissant</h3><p>Kolme päivää taikinana, rapea ja voinen.</p></div><span class="pr">3,90</span></li>
-          <li data-id="piirakka" data-price="4.60"><div><h3>Mustikkapiirakka</h3><p>Isoäidin ohje, vaniljakastikkeen kanssa.</p></div><span class="pr">4,60</span></li>
-          <li data-id="keksi" data-price="2.50"><div><h3>Kaurakeksi</h3><p>Suolaista kinuskia. Vegaaninen.</p></div><span class="pr">2,50</span></li>
-        </ul>
-      </div>
-      <div class="panel" role="tabpanel" id="p-aamiainen" aria-labelledby="tab-aamiainen" hidden>
-        <ul class="items">
-          <li data-id="ruis" data-price="8.90"><div><h3>Ruisleipä</h3><p>Avokado, pikkelöity punasipuli ja pehmeä kananmuna.</p></div><span class="pr">8,90</span></li>
-          <li data-id="puuro" data-price="6.50"><div><h3>Kaurapuuro</h3><p>Puolukkaa, voisilmä ja ripaus suolaa. Arkisin 7–11.</p></div><span class="pr">6,50</span></li>
-          <li data-id="kulho" data-price="7.40"><div><h3>Jogurttikulho</h3><p>Oma granola, kauden hedelmät ja hunaja.</p></div><span class="pr">7,40</span></li>
-        </ul>
-      </div>
-      <div class="panel" role="tabpanel" id="p-pavut" aria-labelledby="tab-pavut" hidden>
-        <ul class="items">
-          <li data-id="guji" data-price="16.00"><div><h3>Guji, Etiopia · 250 g</h3><p>Persikka, jasmiini, hunaja. Suodattimeen.</p></div><span class="pr">16,00</span></li>
-          <li data-id="huila" data-price="14.50"><div><h3>Huila, Kolumbia · 250 g</h3><p>Maitosuklaa ja punainen omena. Pannuun tai pressoon.</p></div><span class="pr">14,50</span></li>
-          <li data-id="talo" data-price="46.00"><div><h3>Talon espresso · 1 kg</h3><p>Sama papu kuin tiskillä. Jauhetaan pyynnöstä.</p></div><span class="pr">46,00</span></li>
-        </ul>
-      </div>
-    </div>
-
-    <aside class="order" id="tilaa" aria-labelledby="orderTitle">
-      <div class="o-roll">
-        <h3 id="orderTitle">Tilauksesi</h3>
-        <p class="o-sub">nouto tiskiltä · Fleminginkatu 21</p>
-        <ul class="o-lines" id="oLines" aria-live="polite"></ul>
-        <p class="o-empty" id="oEmpty">Lisää jotain listalta painamalla <b>+</b>. Tilaus näkyy tässä kuittina.</p>
-        <p class="o-total"><span>Yhteensä</span><span class="dots"></span><b id="oTotal">0,00 €</b></p>
-        <fieldset class="o-when">
-          <legend>Milloin haet?</legend>
-          <div class="chips" id="oWhen"></div>
-        </fieldset>
-        <label class="o-name"><span>Nimi kuppiin</span><input id="oName" type="text" autocomplete="given-name" placeholder="esim. Aino" maxlength="24"></label>
-        <p class="o-err" id="oErr" role="alert"></p>
-        <button class="btn btn-tomato o-go" id="oGo" type="button" disabled>Tilaa noudettavaksi</button>
-        <p class="o-fine">Maksat vasta haettaessa. Tämä on demo: tilaus ei lähde oikeasti.</p>
-      </div>
-      <div class="o-done" id="oDone" hidden>
-        <p class="o-num-cap">Tilausnumero</p>
-        <p class="o-num" id="oNum">047</p>
-        <p class="o-ready" id="oReady">Valmiina klo 10.25</p>
-        <p class="o-who" id="oWho"></p>
-        <button class="btn btn-line btn-sm" id="oNew" type="button">Uusi tilaus</button>
-      </div>
-    </aside>
-  </div>
+<section class="doors" aria-label="Paahdossa">
+  <a class="door d-lista" href="lista.html">
+    <img src="assets/img/pour-900.jpg" srcset="assets/img/pour-900.jpg 900w, assets/img/pour-2000.jpg 2000w" sizes="(max-width:860px) 100vw, 60vw" alt="" width="900" height="504" loading="lazy">
+    <span class="d-t"><b>Lista</b><span>Tilaa kahvi ja pulla valmiiksi, maksa tiskillä.</span></span>
+    <span class="d-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+  <a class="door d-paahtimo" href="paahtimo.html">
+    <img src="assets/img/roaster-900.jpg" srcset="assets/img/roaster-900.jpg 900w, assets/img/roaster-2000.jpg 2000w" sizes="(max-width:860px) 100vw, 40vw" alt="" width="900" height="600" loading="lazy">
+    <span class="d-t"><b>Paahtimo</b><span>Paahdamme tiistaisin takahuoneessa.</span></span>
+    <span class="d-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+  <a class="door d-loyda" href="loyda.html">
+    <img src="assets/img/window-900.jpg" srcset="assets/img/window-900.jpg 900w, assets/img/window-2000.jpg 2000w" sizes="(max-width:860px) 100vw, 40vw" alt="" width="900" height="600" loading="lazy">
+    <span class="d-t"><b>Löydä meidät</b><span>Fleminginkatu 21, Kallio. Auki joka päivä.</span></span>
+    <span class="d-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
 </section>
 
-<section class="roast" id="paahtimo" aria-labelledby="roastTitle">
-  <div class="r-pin">
-    <div class="r-photos" aria-hidden="true">
-      <img src="assets/img/beans-2000.jpg" srcset="assets/img/beans-900.jpg 900w, assets/img/beans-2000.jpg 2000w" sizes="100vw" alt="" width="2000" height="1333" loading="lazy">
-      <img src="assets/img/roaster-2000.jpg" srcset="assets/img/roaster-900.jpg 900w, assets/img/roaster-2000.jpg 2000w" sizes="100vw" alt="" width="2000" height="1333" loading="lazy">
-      <img src="assets/img/pour-2000.jpg" srcset="assets/img/pour-900.jpg 900w, assets/img/pour-2000.jpg 2000w" sizes="100vw" alt="" width="2000" height="1119" loading="lazy">
-    </div>
-    <h2 class="sr" id="roastTitle">Paahtimo</h2>
-    <div class="r-steps">
-      <div class="r-step"><p class="r-big">Vihreät pavut kolmelta tilalta, joita tunnemme nimeltä.</p><p class="r-small">Ostamme suoraan Etiopiasta, Kolumbiasta ja Hondurasista. Maksamme reilusti yli pörssihinnan.</p></div>
-      <div class="r-step"><p class="r-big">Paahdamme tiistaisin, kaksitoista kiloa kerrallaan.</p><p class="r-small">Takahuoneen pieni rumpupaahdin. Ovi on auki, tule katsomaan ja haistamaan.</p></div>
-      <div class="r-step"><p class="r-big">Parhaimmillaan viidestä kahteenkymmeneen päivää paahdosta.</p><p class="r-small">Siksi jokaisessa pussissa ja listan kahvissa lukee paahtopäivä.</p></div>
-    </div>
-    <div class="r-meter" aria-hidden="true"><span class="r-meter-l">vihreä</span><span class="r-bar"><i></i></span><span class="r-meter-r">paahdettu</span></div>
-  </div>
-</section>
-
-<section class="visit" id="loyda" aria-labelledby="visitTitle">
-  <div class="v-photo"><img src="assets/img/window-2000.jpg" srcset="assets/img/window-900.jpg 900w, assets/img/window-2000.jpg 2000w" sizes="(max-width:900px) 100vw, 50vw" alt="Ikkunapöytä, kahvipannu ja viherkasveja aamuvalossa" width="2000" height="1333" loading="lazy"></div>
-  <div class="v-text">
-    <h2 id="visitTitle">Ikkunapöytä on yleensä vapaana yhdeksän jälkeen.</h2>
-    <address>
-      <p class="v-addr">Fleminginkatu 21<br>00500 Helsinki</p>
-      <p>Kallion kirjastolta kolme minuuttia kävellen. Ratikat 1 ja 9, pysäkki Kaarlenkatu.</p>
-    </address>
-    <table class="hours" aria-label="Aukioloajat">
-      <tbody>
-        <tr data-d="1 2 3 4 5"><th scope="row">Arkisin</th><td>7–18</td></tr>
-        <tr data-d="6"><th scope="row">Lauantai</th><td>8–17</td></tr>
-        <tr data-d="0"><th scope="row">Sunnuntai</th><td>9–16</td></tr>
-      </tbody>
-    </table>
-    <div class="acts">
-      <a class="btn btn-ink" href="https://www.google.com/maps/search/?api=1&amp;query=Fleminginkatu+21+Helsinki" target="_blank" rel="noopener">Reittiohjeet <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="btn btn-line" href="tel:+358401234567">040 123 4567</a>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer class="foot">
