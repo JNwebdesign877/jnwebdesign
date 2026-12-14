@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-56Q3VSSV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workspace · designing WORK+SPACE (concept)</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url("assets/fonts/archivo-wdth-latin.woff2") format("woff2")}
+:root{
+  --ground:#fafaf8;--ink:#1d1d1b;--muted:#5e5e59;--hair:#d9d9d4;--hair-2:#e9e9e5;--rose:#cf8475;--rose-l:#e3a99c;
+  --pad:clamp(1.25rem,4vw,4rem);--ease:cubic-bezier(.16,1,.3,1);--head:4.75rem;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;-webkit-text-size-adjust:100%;scrollbar-color:#bdbdb7 var(--ground)}
+body{font-family:"Archivo",system-ui,sans-serif;font-stretch:100%;background:var(--ground);color:var(--ink);font-size:1.0625rem;line-height:1.6;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--rose-l);color:var(--ink)}
+::-webkit-scrollbar{width:9px}::-webkit-scrollbar-track{background:var(--ground)}::-webkit-scrollbar-thumb{background:#c4c4be}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:1.5px solid var(--rose);outline-offset:4px}
+.num{font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.plus{color:var(--rose)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(1rem,2vw,2rem);padding-inline:var(--pad)}
+
+/* ---------- header ---------- */
+.site-head{position:fixed;inset:0 0 auto;z-index:50;height:var(--head);display:flex;align-items:center;padding-inline:var(--pad);background:rgba(250,250,248,.9);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .4s}
+.site-head.lined{border-color:var(--hair)}
+.brand{display:flex;align-items:center;text-decoration:none;color:var(--ink)}
+.brand svg{height:23px;width:auto;display:block}
+.nav{display:flex;gap:2.4rem;margin-left:auto;align-items:center}
+.nav a{text-decoration:none;font-size:.94rem;color:var(--muted);transition:color .3s;display:flex;align-items:center;gap:.45rem}
+.nav a::before{content:"+";color:var(--rose);opacity:0;transform:rotate(-90deg);transition:opacity .3s,transform .5s var(--ease)}
+.nav a:hover,.nav a[aria-current="page"]{color:var(--ink)}
+.nav a:hover::before,.nav a[aria-current="page"]::before{opacity:1;transform:none}
+.nav .cta{border:1px solid var(--ink);color:var(--ink);padding:.6rem 1rem;margin-left:.6rem}
+.nav .cta::before{display:none}
+.nav .cta:hover{background:var(--ink);color:var(--ground)}
+.menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--ink);padding:.5rem .85rem;cursor:pointer;border-radius:0}
+.concept-tag{margin-left:1.2rem;font-size:.72rem;color:var(--muted);border:1px solid var(--hair);padding:.2rem .5rem;white-space:nowrap}
+.concept-tag b{color:var(--ink);font-weight:500}
+
+.mnav{position:fixed;inset:0;z-index:70;background:var(--ground);display:flex;flex-direction:column;padding:calc(var(--head) + 1rem) var(--pad) 2rem;clip-path:inset(0 0 100% 0);transition:clip-path .6s var(--ease);visibility:hidden}
+.mnav.open{clip-path:inset(0);visibility:visible}
+.mnav a{font-size:clamp(2rem,9vw,2.8rem);font-weight:300;text-decoration:none;line-height:1.3;border-bottom:1px solid var(--hair);padding:.45rem 0;letter-spacing:-.02em}
+.mnav .close{position:absolute;top:1.1rem;right:var(--pad);background:none;border:1px solid var(--ink);padding:.5rem .85rem;cursor:pointer}
+.mnav p{margin-top:auto;color:var(--muted);font-size:.95rem}
+
+/* page transition: a single plus turns */
+.wipe{position:fixed;inset:0;z-index:90;background:var(--ground);display:grid;place-items:center;pointer-events:none;opacity:0}
+.wipe svg{width:64px;height:64px;color:var(--rose)}
+.wipe.in{animation:fIn .35s ease forwards}
+.wipe.in svg{animation:turn .7s var(--ease) forwards}
+.wipe.out{animation:fOut .45s ease forwards}
+@keyframes fIn{to{opacity:1}}@keyframes fOut{from{opacity:1}to{opacity:0}}
+@keyframes turn{from{transform:rotate(0) scale(.6)}to{transform:rotate(90deg) scale(1)}}
+
+.view{display:none}.view.active{display:block}
+
+
+/* ---------- framed opening (photo with registration pluses) ---------- */
+.opening{position:relative}
+.opening .ph{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 0 0 0);background:var(--hair-2)}
+.opening .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.06) translate(0,0)}to{transform:scale(1.14) translate(-1.5%,-1%)}}
+.reveal .ph{clip-path:inset(100% 0 0 0);transition:clip-path 1.6s var(--ease) .2s}
+.reveal.on .ph{clip-path:inset(0 0 0 0)}
+.reg{position:absolute;width:15px;height:15px;color:var(--ink);pointer-events:none}
+.reg::before,.reg::after{content:"";position:absolute;background:currentColor}
+.reg::before{left:7px;top:0;width:1px;height:15px}.reg::after{top:7px;left:0;height:1px;width:15px}
+.reg.tl{left:-8px;top:-8px}.reg.tr{right:-8px;top:-8px}.reg.bl{left:-8px;bottom:-8px}.reg.br{right:-8px;bottom:-8px}
+.cap{display:flex;justify-content:space-between;gap:1rem;margin-top:.9rem;font-size:.86rem;color:var(--muted)}
+
+/* ---------- HOME hero ---------- */
+.hero{position:relative;height:100svh;min-height:680px;overflow:hidden}
+.hero .grid{position:relative;height:100%;grid-template-rows:var(--head) 1fr auto;padding-bottom:clamp(1.5rem,3vw,2.6rem)}
+.hero .opening{grid-column:7/13;grid-row:2;margin:clamp(1.5rem,4vh,3rem) 0 clamp(2rem,5vh,3.5rem);min-height:0}
+.hero .lede{grid-column:1/6;grid-row:2;align-self:start;margin-top:clamp(2.2rem,8vh,5rem);max-width:24rem;color:var(--muted);font-size:1rem;line-height:1.5;background:var(--ground);padding:.2rem 0}
+.hero h1{grid-column:1/9;grid-row:2/4;align-self:end;font-weight:250;font-size:clamp(3.4rem,10.4vw,10.5rem);line-height:.86;letter-spacing:-.055em;position:relative;z-index:2;margin-bottom:clamp(-.3rem,-.5vw,0rem)}
+.hero h1 .lo{display:block;font-size:.34em;letter-spacing:-.03em;font-weight:300;margin-bottom:.25em;color:var(--muted)}
+.hero h1 .plus{font-weight:200;display:inline-block;margin:0 .02em}
+.tblock{grid-column:9/13;grid-row:3;align-self:end;border:1px solid var(--ink);display:grid;grid-template-columns:auto 1fr;font-size:.8rem;background:var(--ground);position:relative;z-index:2}
+.tblock dt,.tblock dd{padding:.45rem .7rem;border-bottom:1px solid var(--hair)}
+.tblock dt{color:var(--muted);border-right:1px solid var(--hair)}
+.tblock dt:nth-last-of-type(1),.tblock dd:last-child{border-bottom:0}
+
+/* ---------- sections ---------- */
+.sec{padding-block:clamp(6rem,14vw,13rem)}
+.statement{grid-column:4/12;font-weight:300;font-size:clamp(1.8rem,3.6vw,3.3rem);line-height:1.14;letter-spacing:-.03em;text-wrap:balance}
+.statement .plus{font-weight:200}
+.sub{grid-column:4/9;margin-top:2.4rem;color:var(--muted);max-width:36rem}
+.h2{font-weight:300;font-size:clamp(2.2rem,5vw,4.6rem);line-height:.95;letter-spacing:-.045em}
+.more{display:inline-flex;align-items:center;gap:.55rem;text-decoration:none;font-size:.95rem;border-bottom:1px solid var(--ink);padding-bottom:.25rem}
+.more .p{color:var(--rose);display:inline-block;transition:transform .5s var(--ease)}
+.more:hover .p{transform:rotate(90deg)}
+
+/* gallery of projects (asymmetric, lots of air) */
+.gal{row-gap:clamp(4rem,9vw,8rem)}
+.gal .h2{grid-column:1/6;grid-row:1;align-self:start}
+.gal .more{grid-column:1/6;align-self:end;justify-self:start;grid-row:1}
+.gal a{text-decoration:none;display:block}
+.gal .g1{grid-column:6/13;grid-row:1}
+.gal .g1 .opening{aspect-ratio:16/10}
+.gal .g2{grid-column:2/6}
+.gal .g2 .opening{aspect-ratio:4/5}
+.gal .g3{grid-column:8/12;align-self:end}
+.gal .g3 .opening{aspect-ratio:1/1}
+.gal .ttl{display:block;font-size:1.2rem;letter-spacing:-.01em;color:var(--ink)}
+.gal a .opening .reg{opacity:0;transition:opacity .4s, transform .5s var(--ease)}
+.gal a:hover .opening .reg{opacity:1}
+.gal a:hover .reg.tl{transform:translate(-4px,-4px)}.gal a:hover .reg.tr{transform:translate(4px,-4px)}.gal a:hover .reg.bl{transform:translate(-4px,4px)}.gal a:hover .reg.br{transform:translate(4px,4px)}
+.gal a .ph img{transition:transform 1.4s var(--ease)}
+
+/* services */
+.svcs{border-top:1px solid var(--hair)}
+.srow{grid-column:1/13;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(1rem,2vw,2rem);align-items:baseline;padding:clamp(1.8rem,3.6vw,3rem) 0;border-bottom:1px solid var(--hair);text-decoration:none}
+.srow .mark{grid-column:1/2;color:var(--rose);font-size:1.6rem;font-weight:200;transition:transform .6s var(--ease);display:inline-block;width:max-content}
+.srow h3{grid-column:2/8;font-weight:300;font-size:clamp(1.9rem,4.4vw,4rem);letter-spacing:-.045em;line-height:1}
+.srow p{grid-column:9/13;color:var(--muted);font-size:1rem}
+.srow:hover .mark{transform:rotate(90deg)}
+.svc-head{grid-column:1/13;margin-bottom:clamp(2.4rem,5vw,4rem)}
+
+/* 20 years: a dimension line */
+.dim{grid-column:1/13;margin-top:clamp(2rem,4vw,3rem)}
+.dim svg{width:100%;height:46px;overflow:visible;display:block}
+.dim .ln{stroke:var(--ink);stroke-width:1;fill:none;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s var(--ease)}
+.dim.on .ln{stroke-dashoffset:0}
+.dim .labels{display:flex;justify-content:space-between;font-size:.86rem;color:var(--muted);margin-top:.4rem}
+.dim .labels b{font-weight:500;color:var(--ink)}
+.years-t{grid-column:1/7;font-weight:200;font-size:clamp(5rem,15vw,14rem);line-height:.8;letter-spacing:-.07em}
+.years-t small{display:block;font-size:max(.13em,1.1rem);letter-spacing:-.02em;font-weight:300;margin-top:1rem;line-height:1.2;max-width:18ch}
+.years-p{grid-column:8/13;align-self:end;color:var(--muted)}
+.years-p p+p{margin-top:1rem}
+.years-p strong{color:var(--ink);font-weight:500}
+
+/* clients */
+.clients{grid-column:4/13;columns:3;column-gap:2rem;list-style:none;margin-top:2.6rem}
+.clients li{break-inside:avoid;padding:.55rem 0;border-top:1px solid var(--hair-2);font-size:.98rem}
+.cl-h{grid-column:1/4}
+
+/* news */
+.news-h{grid-column:1/4}
+.news-list{grid-column:4/13}
+.news-list a{display:grid;grid-template-columns:8rem 1fr 1.4rem;gap:1.4rem;align-items:baseline;padding:1.5rem 0;border-bottom:1px solid var(--hair);text-decoration:none}
+.news-list a:first-child{border-top:1px solid var(--hair)}
+.news-list time{color:var(--muted);font-size:.9rem}
+.news-list b{font-weight:300;font-size:clamp(1.25rem,2vw,1.7rem);letter-spacing:-.025em;line-height:1.2}
+.news-list .p{color:var(--rose);transition:transform .5s var(--ease)}
+.news-list a:hover .p{transform:rotate(90deg)}
+.nl{grid-column:4/9;margin-top:3rem}
+.nl label{display:block;font-size:.95rem;margin-bottom:.5rem}
+.nl .row{display:flex;border-bottom:1px solid var(--ink)}
+.nl input{flex:1;min-width:0;border:0;background:transparent;padding:.8rem 0}
+.nl input::placeholder{color:#6a6a65}
+.nl button{border:0;background:none;padding:0 .2rem 0 1rem;cursor:pointer;font-weight:500}
+.nl button:hover{color:var(--rose)}
+.nl small{display:block;margin-top:.6rem;font-size:.85rem;min-height:1.2em;color:var(--muted)}
+.nl small.err{color:#a2402f}
+
+/* footer */
+.foot{border-top:1px solid var(--hair);padding-block:clamp(5rem,11vw,10rem) 4.5rem;position:relative;overflow:hidden}
+.foot .call{grid-column:1/9;font-weight:250;font-size:clamp(2.8rem,7.4vw,7rem);line-height:.9;letter-spacing:-.055em;position:relative}
+.foot .person{grid-column:9/13;align-self:end;position:relative;background:var(--ground)}
+.person b{display:block;font-weight:500;font-size:1.1rem}
+.person span{display:block;color:var(--muted);margin:.15rem 0 1rem;font-size:.95rem}
+.person a{display:block;text-decoration:none;padding:.45rem 0;border-top:1px solid var(--hair)}
+.person a:hover{color:var(--rose)}
+.foot .cols{grid-column:1/13;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:clamp(4rem,8vw,7rem);padding-top:1.6rem;border-top:1px solid var(--hair);font-size:.9rem;color:var(--muted);position:relative}
+.foot .cols h4{color:var(--ink);font-weight:500;font-size:.9rem;margin-bottom:.6rem}
+.foot .cols a{display:block;text-decoration:none;padding:.1rem 0}
+.foot .cols a:hover{color:var(--ink)}
+
+/* ---------- inner page hero ---------- */
+.phero{position:relative;min-height:min(88svh,56rem);overflow:hidden}
+.phero .grid{position:relative;min-height:inherit;grid-template-rows:var(--head) 1fr auto;padding-bottom:clamp(2rem,4vw,3.5rem)}
+.phero .opening{grid-column:8/13;grid-row:2;margin:clamp(2rem,6vh,4rem) 0 clamp(2rem,5vh,3rem)}
+.phero h1{grid-column:1/8;grid-row:3;font-weight:250;font-size:clamp(3.4rem,10vw,9.6rem);line-height:.86;letter-spacing:-.06em;position:relative}
+.phero .intro{grid-column:8/13;grid-row:3;align-self:end;color:var(--muted);max-width:28rem;position:relative;background:var(--ground)}
+
+/* projects index */
+.tools{grid-column:1/13;display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:2.4rem}
+.search{display:flex;align-items:center;border-bottom:1px solid var(--ink);min-width:min(26rem,100%)}
+.search svg{width:16px;height:16px;flex:none}
+.search input{border:0;background:transparent;padding:.8rem .7rem;width:100%}
+.search input::placeholder{color:#6a6a65}
+.count{color:var(--muted);font-size:.92rem}
+.plist{grid-column:1/13;border-top:1px solid var(--ink)}
+.prow{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(1rem,2vw,2rem);align-items:baseline;padding:1.15rem 0;border-bottom:1px solid var(--hair);text-decoration:none}
+.prow .c{grid-column:1/4;font-size:.95rem;color:var(--muted)}
+.prow .t{grid-column:4/12;font-weight:300;font-size:clamp(1.2rem,2vw,1.7rem);letter-spacing:-.025em;line-height:1.2;transition:transform .5s var(--ease)}
+.prow .p{grid-column:12/13;justify-self:end;color:var(--rose);font-size:1.3rem;font-weight:200;transition:transform .5s var(--ease)}
+.prow:hover .t{transform:translateX(.6rem)}
+.prow:hover .p{transform:rotate(90deg)}
+.prow .thumb{display:none}
+.empty{grid-column:1/13;padding:3rem 0;color:var(--muted);display:none}.empty.show{display:block}
+.note{grid-column:1/13;font-size:.85rem;color:var(--muted);margin-top:1.6rem}
+.float{position:fixed;z-index:40;width:20rem;aspect-ratio:4/3;pointer-events:none;left:0;top:0;opacity:0;transition:opacity .35s}
+.float.show{opacity:1}
+.float .ph{position:absolute;inset:0;overflow:hidden}
+.float img{width:100%;height:100%;object-fit:cover}
+
+/* services page */
+.svc{grid-column:1/13;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(1rem,2vw,2rem);padding-block:clamp(4.5rem,9vw,8rem);border-top:1px solid var(--hair)}
+.svc .mark{grid-column:1/2;color:var(--rose);font-weight:200;font-size:2rem;line-height:1}
+.svc h2{grid-column:2/8;font-weight:300;font-size:clamp(2rem,4.2vw,3.8rem);line-height:1;letter-spacing:-.045em;text-wrap:balance}
+.svc .lead{grid-column:2/8;margin-top:1.8rem;color:var(--muted);max-width:36rem}
+.svc .opening{grid-column:9/13;grid-row:1/3;aspect-ratio:4/5}
+.svc ul{grid-column:2/13;list-style:none;columns:3;column-gap:2rem;margin-top:clamp(2.5rem,5vw,4rem)}
+.svc li{break-inside:avoid;padding:.65rem 0;border-top:1px solid var(--hair-2);font-size:.96rem}
+
+/* story */
+.eq{grid-column:1/13;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .3em;font-weight:250;font-size:clamp(3rem,9vw,8.6rem);line-height:.95;letter-spacing:-.06em}
+.eq .plus{font-weight:200}
+.eq button{all:unset;cursor:pointer;color:#85857f;transition:color .4s}
+.eq button[aria-pressed="true"],.eq button:hover{color:var(--ink)}
+.eq button:focus-visible{outline:1.5px solid var(--rose);outline-offset:6px}
+.eq-text{grid-column:4/11;margin-top:2.4rem;min-height:5.2em;font-size:1.25rem;font-weight:300;line-height:1.5;letter-spacing:-.01em}
+.story-a{grid-column:1/6}
+.story-b{grid-column:7/13}
+.story-a h2,.story-b h2{font-weight:300;font-size:1.7rem;letter-spacing:-.03em;line-height:1.15;margin-bottom:1.2rem}
+.story-a p{color:var(--muted);margin-bottom:1rem}
+.trends{list-style:none}
+.trends li{display:flex;gap:1rem;padding:.8rem 0;border-top:1px solid var(--hair);font-size:1.1rem;font-weight:300}
+.trends li:last-child{border-bottom:1px solid var(--hair)}
+.trends li::before{content:"+";color:var(--rose)}
+.offer{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+.offer span{border:1px solid var(--hair);padding:.45rem .75rem;font-size:.92rem}
+
+/* people */
+.filters{grid-column:1/13;display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin-bottom:2rem}
+.filters button{border:0;background:none;padding:.3rem 0;cursor:pointer;color:var(--muted);display:flex;gap:.4rem;align-items:center;border-bottom:1px solid transparent}
+.filters button::before{content:"+";color:var(--rose);opacity:0;transition:opacity .3s}
+.filters button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
+.filters button[aria-pressed="true"]::before,.filters button:hover::before{opacity:1}
+.people{grid-column:1/13;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+.pp{padding:1.6rem 1.6rem 1.6rem 0;border-bottom:1px solid var(--hair);display:flex;flex-direction:column}
+.pp .face{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:1.2rem;filter:grayscale(1) contrast(1.02);transition:filter .6s}
+.pp:hover .face{filter:none}
+.pp b{font-weight:300;font-size:1.45rem;letter-spacing:-.03em;line-height:1.1}
+.pp span{color:var(--muted);font-size:.92rem;line-height:1.4;margin:.45rem 0 1.2rem}
+.pp a{margin-top:auto;font-size:.88rem;text-decoration:none;word-break:break-all}
+.pp a+a{margin-top:.15rem}
+.pp a:hover{color:var(--rose)}
+.recruit{grid-column:1/13;margin-top:clamp(4rem,8vw,7rem);display:flex;justify-content:space-between;align-items:baseline;gap:2rem;flex-wrap:wrap;border-top:1px solid var(--hair);padding-top:2rem}
+.recruit b{font-weight:300;font-size:clamp(1.6rem,3vw,2.4rem);letter-spacing:-.04em}
+
+/* contact */
+.info{grid-column:1/5}
+.info dl{display:grid;gap:1.6rem}
+.info dt{font-size:.85rem;color:var(--muted);margin-bottom:.15rem}
+.info dd{font-size:1.15rem;font-weight:300;letter-spacing:-.01em}
+.info dd a{text-decoration:none;border-bottom:1px solid var(--hair)}
+.info dd a:hover{border-color:var(--rose)}
+form.cf{grid-column:6/13;display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 2rem}
+.f{display:flex;flex-direction:column;gap:.35rem}
+.f.full{grid-column:1/-1}
+.f label,.f .lbl{font-size:.9rem;color:var(--muted)}
+.f input,.f textarea{border:0;border-bottom:1px solid var(--ink);background:transparent;padding:.6rem 0;font-size:1.1rem;font-weight:300;border-radius:0}
+.f textarea{min-height:7.5rem;resize:vertical}
+.f input:focus,.f textarea:focus{outline:none;border-bottom-color:var(--rose);box-shadow:0 1px 0 var(--rose)}
+.f .err{color:#a2402f;font-size:.85rem;min-height:1.1em}
+.f.bad input,.f.bad textarea{border-bottom-color:#a2402f}
+.topics{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.3rem}
+.topics label{color:var(--ink);font-size:.95rem;border:1px solid var(--hair);padding:.5rem .8rem;cursor:pointer;transition:border-color .25s,background .25s}
+.topics input{position:absolute;opacity:0;pointer-events:none}
+.topics label:has(input:checked){border-color:var(--ink);background:var(--ink);color:var(--ground)}
+.topics label:has(input:focus-visible){outline:1.5px solid var(--rose);outline-offset:3px}
+.send{grid-column:1/-1;display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.8rem;border:1px solid var(--ink);background:var(--ink);color:var(--ground);padding:.85rem 1.25rem;cursor:pointer;border-radius:0;text-decoration:none;transition:background .3s,color .3s}
+.btn .p{color:var(--rose-l);transition:transform .5s var(--ease)}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn:hover .p{transform:rotate(90deg);color:var(--rose)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--ground)}
+.btn[disabled]{opacity:.55;cursor:progress}
+.send small{color:var(--muted);font-size:.85rem}
+.sent{display:none;grid-column:1/-1;border:1px solid var(--ink);padding:1.4rem}
+.sent.show{display:block}
+.sent b{display:block;font-weight:400;font-size:1.3rem;letter-spacing:-.02em;margin-bottom:.3rem}
+.sent p{color:var(--muted)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .nav{display:none}.menu-btn{display:inline-flex}
+  .hero .opening{grid-column:5/13}
+  .hero h1{grid-column:1/13}
+  .tblock{display:none}
+  .statement,.sub{grid-column:1/13}
+  .gal .h2,.gal .more{grid-column:1/13;grid-row:auto}
+  .gal .g1{grid-column:1/13;grid-row:auto}
+  .gal .g2{grid-column:1/7}.gal .g3{grid-column:7/13}
+  .srow h3{grid-column:2/13}.srow p{grid-column:2/13;margin-top:.6rem}
+  .years-t,.years-p{grid-column:1/13}.years-p{margin-top:2rem}
+  .cl-h,.clients,.news-h,.news-list,.nl{grid-column:1/13}
+  .clients{columns:2}
+  .foot .call,.foot .person{grid-column:1/13}.foot .person{margin-top:2.4rem}
+  .foot .cols{grid-template-columns:1fr 1fr}
+  .phero .opening{grid-column:5/13}
+  .phero h1{grid-column:1/13}.phero .intro{grid-column:1/13;grid-row:4;margin-top:1.4rem}
+  .svc h2,.svc .lead{grid-column:2/13}.svc .opening{grid-column:2/13;grid-row:auto;aspect-ratio:16/10;margin-top:2rem}
+  .svc ul{columns:2}
+  .story-a,.story-b{grid-column:1/13}.story-b{margin-top:3rem}
+  .eq-text{grid-column:1/13}
+  .people{grid-template-columns:repeat(2,1fr)}
+  .info,form.cf{grid-column:1/13}form.cf{margin-top:3rem}
+  .prow .c{grid-column:1/13}.prow .t{grid-column:1/12}.prow .p{grid-row:1/3}
+  .float{display:none}
+}
+@media (max-width:640px){
+  :root{--head:4.1rem}
+  .hero .grid{grid-template-rows:var(--head) auto 1fr auto}
+  .hero .opening{grid-column:1/13;grid-row:2;aspect-ratio:4/5;margin:1.2rem 0 0;max-height:52svh}
+  .hero .lede{display:none}
+  .hero h1{grid-row:4;font-size:clamp(2.8rem,16vw,4.6rem)}
+  .gal .g2,.gal .g3{grid-column:1/13}
+  .clients,.svc ul{columns:1}
+  .people{grid-template-columns:1fr}
+  form.cf{grid-template-columns:1fr}
+  .news-list a{grid-template-columns:1fr 1.2rem;gap:.2rem 1rem}
+  .news-list .p{grid-row:1/3;grid-column:2}
+  .foot .cols{grid-template-columns:1fr}
+  .phero{min-height:auto}
+  .phero .grid{grid-template-rows:var(--head) auto auto auto}
+  .phero .opening{grid-column:1/13;aspect-ratio:3/2;margin:1.4rem 0 2rem}
+  .phero h1{font-size:clamp(2.6rem,15vw,4.4rem)}
+  .svc .mark{display:none}.svc h2,.svc .lead,.svc ul,.svc .opening{grid-column:1/13}
+  .srow .mark{display:none}.srow h3,.srow p{grid-column:1/13}
+  .concept-tag{margin-left:.7rem;font-size:.66rem;padding:.15rem .4rem}
+  .brand svg{height:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .reveal .ph{clip-path:inset(0)!important}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head" id="head">
+  <a class="brand" href="#/" aria-label="Workspace, home"><svg viewBox="0 0 209.9 33.0" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M113.8 32.4C113.6 32.3 113.5 32.2 113.3 32.0C113.2 31.7 113.2 6.4 113.3 5.9C113.5 5.3 113.7 5.3 115.8 5.3C117.9 5.3 118.0 5.4 118.1 6.2C118.3 7.3 118.5 7.4 119.7 6.5C123.5 3.7 129.4 4.7 132.5 8.7C135.0 11.9 135.5 16.9 133.7 20.7C131.7 25.1 127.6 27.1 122.8 26.2C121.6 26.0 120.9 25.7 119.7 24.9C119.0 24.4 118.7 24.3 118.5 24.4C118.3 24.5 118.3 24.5 118.3 28.2C118.2 32.1 118.2 31.9 117.9 32.2C117.8 32.3 117.7 32.4 117.6 32.4C117.3 32.5 114.0 32.5 113.8 32.4ZM43.4 26.4C38.0 26.0 34.2 22.5 33.6 17.4C32.8 10.8 36.4 6.0 42.7 5.0C46.2 4.5 49.9 5.6 52.3 7.9C56.0 11.5 56.4 18.2 53.2 22.4C51.1 25.3 47.5 26.7 43.4 26.4ZM100.2 26.4C96.3 26.1 93.4 23.7 92.8 20.2C92.6 18.7 92.7 18.6 95.1 18.6C97.4 18.6 97.4 18.6 97.8 19.7C98.2 20.6 98.7 21.2 99.5 21.6C101.2 22.4 103.7 22.0 104.3 20.7C104.9 19.5 104.0 18.4 101.9 17.9C95.6 16.2 93.8 14.9 93.4 11.9C92.8 6.5 98.8 3.1 104.6 5.6C106.7 6.6 108.3 8.7 108.4 10.5C108.4 11.4 108.1 11.4 106.0 11.4C103.9 11.5 103.8 11.4 103.4 10.7C102.2 8.6 98.6 8.9 98.5 11.0C98.5 12.0 99.1 12.5 100.9 13.1C105.8 14.6 106.8 15.0 107.9 16.1C108.8 17.0 109.3 17.9 109.4 19.1C109.9 23.7 106.0 26.8 100.2 26.4ZM146.5 26.4C144.0 26.2 141.9 25.3 140.3 23.5C136.0 19.1 136.4 10.7 141.2 7.0C144.5 4.4 149.3 4.2 152.5 6.6C153.2 7.1 153.4 7.1 153.7 6.9C153.8 6.8 153.8 6.7 154.0 6.1C154.1 5.4 154.3 5.3 156.5 5.3C158.4 5.3 158.5 5.3 158.7 5.8C158.8 6.0 158.9 24.7 158.8 25.4C158.7 26.0 158.5 26.1 156.8 26.1C154.3 26.2 154.1 26.1 153.9 25.1C153.8 24.3 153.5 24.1 152.8 24.6C151.9 25.2 151.6 25.4 151.1 25.6C150.3 26.0 149.3 26.3 148.0 26.4C147.4 26.5 147.2 26.5 146.5 26.4ZM172.5 26.4C166.6 26.0 162.7 21.7 162.7 15.6C162.7 10.2 166.0 6.2 171.1 5.2C175.4 4.3 179.7 5.8 182.2 9.0C183.5 10.7 184.3 12.6 183.9 13.2C183.7 13.5 183.6 13.5 181.4 13.5C179.2 13.5 179.2 13.5 178.9 12.9C178.3 12.0 178.1 11.8 177.7 11.3C175.0 8.6 170.9 8.9 168.9 12.0C167.5 14.0 167.6 17.6 169.0 19.6C170.5 21.6 172.8 22.3 175.3 21.6C176.8 21.2 177.7 20.4 178.7 18.5C179.3 17.5 179.2 17.5 181.6 17.5C184.0 17.5 184.2 17.6 183.8 19.0C182.6 23.9 178.1 26.8 172.5 26.4ZM196.1 26.3C191.7 25.8 188.3 22.9 187.3 18.8C187.1 18.0 187.2 17.6 187.5 17.4C187.7 17.3 187.8 17.3 189.7 17.2C192.3 17.2 192.1 17.4 192.2 15.7C192.3 13.2 192.6 13.4 189.8 13.4C187.2 13.4 187.0 13.3 187.6 11.7C190.2 3.7 202.1 2.4 206.8 9.5C208.5 12.0 209.4 16.5 208.2 17.1C208.0 17.2 208.0 17.2 200.3 17.2C191.6 17.3 192.3 17.2 192.3 17.8C192.3 19.0 193.8 20.8 195.3 21.4C198.0 22.5 200.7 21.8 202.5 19.6C203.2 18.8 203.2 18.8 205.6 18.8C207.4 18.8 207.4 18.8 207.6 18.9C208.1 19.3 208.0 20.0 207.1 21.4C204.8 25.0 200.9 26.8 196.1 26.3ZM8.0 26.1C7.1 26.0 6.9 25.7 6.2 23.2C6.0 22.7 5.8 21.8 5.6 21.3C5.4 20.9 5.1 20.0 5.0 19.4C4.8 18.8 4.5 17.9 4.4 17.5C4.2 17.0 3.9 16.2 3.8 15.7C3.7 15.3 3.4 14.4 3.2 13.8C3.0 13.1 2.7 12.2 2.5 11.8C2.4 11.3 2.2 10.5 2.0 10.0C1.8 9.6 1.6 8.8 1.4 8.3C1.3 7.9 1.1 7.2 1.0 6.9C0.5 5.4 0.6 5.3 3.2 5.3C5.8 5.3 5.7 5.2 6.2 7.3C6.4 7.9 6.7 8.9 6.8 9.4C7.0 9.9 7.3 10.8 7.4 11.3C7.5 11.8 7.8 12.8 8.0 13.4C8.2 14.0 8.4 14.9 8.6 15.4C9.4 18.5 9.8 18.4 10.9 14.4C11.1 13.8 11.4 12.8 11.6 12.2C11.8 11.6 12.0 10.7 12.2 10.3C12.3 9.8 12.6 8.8 12.8 8.1C13.1 7.4 13.3 6.6 13.4 6.4C13.7 5.3 13.7 5.3 16.2 5.3C18.9 5.3 18.7 5.2 19.4 7.7C19.6 8.3 19.9 9.1 20.0 9.6C20.2 10.1 20.4 10.9 20.6 11.5C20.8 12.0 21.0 12.8 21.2 13.3C21.3 13.8 21.6 14.6 21.8 15.2C22.7 18.6 23.1 18.4 24.2 14.1C24.3 13.6 24.6 12.7 24.8 12.1C25.0 11.5 25.2 10.6 25.4 10.0C25.5 9.4 25.8 8.5 26.0 7.9C26.1 7.3 26.3 6.7 26.4 6.5C26.8 5.3 26.8 5.3 29.3 5.3C32.0 5.3 32.0 5.3 30.9 8.5C30.7 9.1 30.4 10.0 30.2 10.6C30.0 11.2 29.8 12.1 29.6 12.6C29.4 13.1 29.1 14.0 29.0 14.4C28.9 14.9 28.6 15.7 28.5 16.1C28.3 16.6 28.0 17.5 27.9 18.0C27.7 18.6 27.4 19.5 27.2 20.0C27.0 20.5 26.8 21.4 26.6 21.8C25.9 24.2 25.4 25.7 25.1 25.9C24.6 26.2 21.3 26.3 20.8 25.9C20.5 25.7 20.1 24.7 19.5 22.8C19.4 22.4 19.1 21.3 18.8 20.4C17.7 17.2 17.1 15.2 16.9 14.6C16.6 13.6 16.2 13.3 15.9 13.8C15.8 14.0 15.1 16.0 14.8 16.9C14.6 17.5 13.8 19.9 12.9 22.8C12.6 23.7 12.3 24.6 12.2 24.9C11.9 25.8 11.7 26.0 11.0 26.1C10.5 26.2 8.4 26.2 8.0 26.1ZM60.0 26.1C59.6 26.0 59.4 25.9 59.2 25.6C59.1 25.3 59.1 6.3 59.2 5.9C59.4 5.4 59.6 5.3 61.6 5.3C63.9 5.3 63.9 5.3 64.1 6.4C64.2 7.3 64.4 7.4 65.0 6.9C66.3 5.8 67.1 5.3 68.2 5.1C69.1 4.9 69.3 5.1 69.2 7.5C69.2 9.4 69.2 9.5 69.0 9.8C68.8 9.9 68.7 10.0 67.7 10.3C66.1 10.7 65.0 11.7 64.5 13.4C64.1 14.4 64.1 14.1 64.1 20.1C64.1 25.9 64.1 25.6 63.8 25.9C63.6 26.1 63.4 26.1 61.9 26.1C61.0 26.1 60.2 26.1 60.0 26.1ZM73.3 26.1C72.9 26.1 72.7 25.9 72.5 25.6C72.4 25.2 72.4 1.4 72.5 1.0C72.8 0.5 72.8 0.5 74.9 0.5C77.0 0.5 77.1 0.5 77.3 1.0C77.4 1.2 77.4 1.2 77.5 6.7C77.5 11.8 77.5 12.2 77.6 12.4C77.7 12.6 77.8 12.7 78.0 12.6C78.3 12.6 78.1 12.7 81.8 8.5C84.0 6.0 84.4 5.6 84.7 5.4C85.0 5.3 85.0 5.3 87.4 5.3C89.9 5.3 90.0 5.3 90.1 5.6C90.3 6.0 90.5 5.7 86.0 10.8C83.1 14.0 82.7 14.5 82.6 14.7C82.5 15.0 82.5 15.3 82.6 15.6C82.7 15.8 82.8 16.0 87.9 21.9C91.0 25.5 91.1 25.6 90.7 25.9C90.5 26.1 90.4 26.1 88.5 26.1C85.3 26.2 85.3 26.2 84.2 24.9C84.0 24.6 83.3 23.8 82.7 23.2C82.2 22.5 81.2 21.3 80.5 20.6C78.6 18.4 78.4 18.1 78.2 18.0C77.9 17.8 77.7 17.8 77.5 18.1C77.5 18.2 77.5 19.3 77.5 21.9C77.4 23.8 77.4 25.5 77.4 25.5C77.1 26.1 77.0 26.1 75.2 26.1C74.3 26.1 73.5 26.1 73.3 26.1ZM45.9 21.7C47.1 21.4 47.7 21.1 48.5 20.2C50.3 18.3 50.7 15.1 49.4 12.5C47.9 9.5 43.9 8.6 41.1 10.5C37.7 12.9 37.9 18.8 41.3 21.0C42.5 21.8 44.4 22.1 45.9 21.7ZM125.0 21.7C128.0 21.1 129.6 19.0 129.6 15.7C129.6 12.2 127.5 9.7 124.2 9.5C119.8 9.2 116.8 13.9 118.6 18.4C119.6 20.9 122.3 22.3 125.0 21.7ZM149.8 21.6C153.0 20.8 154.7 17.4 153.7 13.7C153.0 10.8 150.1 9.0 147.0 9.6C143.5 10.3 141.7 13.8 142.8 17.8C143.6 20.9 146.6 22.5 149.8 21.6ZM202.5 13.2C203.7 12.6 201.5 10.1 199.3 9.5C198.2 9.2 196.4 9.4 195.4 9.8C193.7 10.7 192.0 12.9 192.9 13.3C193.2 13.4 202.3 13.4 202.5 13.2Z"/></svg></a>
+  <span class="concept-tag">Concept · <b>JN design</b></span>
+  <nav class="nav" aria-label="Main menu">
+    <a href="#/projects">Projects</a>
+    <a href="#/services">Services</a>
+    <a href="#/story">Our story</a>
+    <a href="#/people">People</a>
+    <a href="./" hreflang="fi" lang="fi" aria-label="Suomeksi">FI</a>
+    <a class="cta" href="#/contact">Contact us</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mnav">Menu</button>
+</header>
+
+<div class="mnav" id="mnav" role="dialog" aria-label="Menu">
+  <button class="close" id="menuClose">Close</button>
+  <a href="#/">Home</a><a href="#/projects">Projects</a><a href="#/services">Services</a><a href="#/story">Our story</a><a href="#/people">People</a><a href="#/contact">Contact us</a><a href="./" hreflang="fi" lang="fi">Suomeksi</a>
+  <p>Sturenkatu 16, 00510 Helsinki, Finland<br>info@workspace.fi</p>
+</div>
+
+<div class="wipe" id="wipe" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 4v56M4 32h56" stroke="currentColor" stroke-width="1.5"/></svg></div>
+<div class="float" id="float" aria-hidden="true"><div class="ph"><img alt="" id="floatImg" src="ws/t01.jpg"></div><i class="reg tl"></i><i class="reg tr"></i><i class="reg bl"></i><i class="reg br"></i></div>
+
+<main id="main">
+
+<!-- ================= ETUSIVU ================= -->
+<div class="view" data-view="/" data-title="Workspace">
+  <section class="hero" aria-label="Workspace">
+    <div class="grid">
+      <p class="lede" lang="en">Visionary designer of urban interactions, that drive performance, inspire innovation, and improve <span style="white-space:nowrap">well-being.</span></p>
+      <div class="opening reveal">
+        <div class="ph"><img src="ws/L-hero.jpg" alt="A spacious office with a long meeting table and large windows"></div>
+        <i class="reg tl"></i><i class="reg tr"></i><i class="reg bl"></i><i class="reg br"></i>
+      </div>
+      <h1><span class="lo">designing</span>WORK<span class="plus">+</span>SPACE</h1>
+      <dl class="tblock num">
+        <dt>Studio</dt><dd>Workspace Oy</dd>
+        <dt>Address</dt><dd>Sturenkatu 16, Helsinki</dd>
+        <dt>Since</dt><dd>2006</dd>
+        <dt>Projects</dt><dd>2000+</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec grid">
+    <p class="statement">To us, work is more than a physical environment. It is community and creative collaboration that sparks new ideas and creates value.</p>
+    <p class="sub">We firmly believe innovation happens when people can meet and work together freely and with joy.</p>
+  </section>
+
+  <section class="grid gal" style="padding-bottom:clamp(6rem,14vw,13rem)">
+    <h2 class="h2">Our pro&shy;jects</h2>
+    <a class="more" href="#/projects">All projects <span class="p">+</span></a>
+    <a class="g1" href="https://workspace.fi/project/globaali-innovaatioiden-keskus/" target="_blank" rel="noopener">
+      <div class="opening"><div class="ph"><img src="ws/S-alvar.jpg" alt="" loading="lazy"></div><i class="reg tl"></i><i class="reg tr"></i><i class="reg bl"></i><i class="reg br"></i></div>
+      <span class="cap"><span class="ttl">Global innovation centre</span><span>Varian Siemens Healthineers</span></span>
+    </a>
+    <a class="g2" href="https://workspace.fi/project/kohti-parempaa-tiimityota/" target="_blank" rel="noopener">
+      <div class="opening"><div class="ph"><img src="ws/L-lumene.jpg" alt="" loading="lazy" style="object-position:74% 45%"></div><i class="reg tl"></i><i class="reg tr"></i><i class="reg bl"></i><i class="reg br"></i></div>
+      <span class="cap"><span class="ttl">Towards better teamwork</span><span>Lumene</span></span>
+    </a>
+    <a class="g3" href="https://workspace.fi/project/uusi-konsepti-uudistetut-tilat/" target="_blank" rel="noopener">
+      <div class="opening"><div class="ph"><img src="ws/L-finance.jpg" alt="" loading="lazy"></div><i class="reg tl"></i><i class="reg tr"></i><i class="reg bl"></i><i class="reg br"></i></div>
+      <span class="cap"><span class="ttl">A new concept, renewed spaces</span><span>Financial sector company</span></span>
+    </a>
+  </section>
+
+  <section class="grid" style="padding-bottom:clamp(6rem,14vw,13rem)">
+    <div class="svc-head"><h2 class="h2">Services</h2></div>
+    <div class="svcs" style="grid-column:1/13">
+      <a class="srow" href="#/services"><span class="mark">+</span><h3>People and work</h3><p>We develop operating models for hybrid, multi-location work.</p></a>
+      <a class="srow" href="#/services"><span class="mark">+</span><h3>Design and space</h3><p>We design attractive, functional and efficient spaces, drawing on more than 2000 projects.</p></a>
+      <a class="srow" href="#/services"><span class="mark">+</span><h3>Data and measurement</h3><p>We collect and measure user data, so we know what really happens in a space.</p></a>
+    </div>
+  </section>
+
+  <section class="grid" style="padding-bottom:clamp(6rem,14vw,13rem)">
+    <h2 class="years-t num">20<small>years at the forefront of workplace change.</small></h2>
+    <div class="years-p">
+      <p>We have seen the trends, the disruptions and their consequences for space planning, technology and the way we work. <strong>The next and most significant change is AI.</strong></p>
+      <p>We believe it will change workplaces, organisations and everyday work more deeply than any earlier shift.</p>
+    </div>
+    <div class="dim" id="dim" aria-hidden="true">
+      <svg viewBox="0 0 1000 46" preserveAspectRatio="none">
+        <path class="ln" pathLength="1" d="M0 8V40M1000 8V40M0 24H1000M0 24l14 -6M0 24l14 6M1000 24l-14 -6M1000 24l-14 6M-6 30l12 -12M994 30l12 -12"/>
+      </svg>
+      <div class="labels num"><span><b>2006</b> Workspace is founded</span><span>20 years</span><span><b>2026</b> AI</span></div>
+    </div>
+  </section>
+
+  <section class="grid" style="padding-bottom:clamp(6rem,14vw,13rem)">
+    <h2 class="h2 cl-h">Clients</h2>
+    <ul class="clients" id="clients"></ul>
+  </section>
+
+  <section class="grid" style="padding-bottom:clamp(6rem,14vw,13rem)">
+    <h2 class="h2 news-h">News</h2>
+    <div class="news-list">
+      <a href="https://workspace.fi/suomiareena-kukoistava-tyoelama/" target="_blank" rel="noopener"><time class="num">10.08.2026</time><b>SuomiAreena &amp; a flourishing working life</b><span class="p">+</span></a>
+      <a href="https://workspace.fi/tyon-tulevaisuus-2030/" target="_blank" rel="noopener"><time class="num">25.06.2026</time><b>The future of work 2030</b><span class="p">+</span></a>
+      <a href="https://workspace.fi/kohti-parempaa-tiimityota-lumenen-toimistolla/" target="_blank" rel="noopener"><time class="num">23.04.2026</time><b>Towards better teamwork at the Lumene office</b><span class="p">+</span></a>
+    </div>
+    <form class="nl" id="nl" novalidate>
+      <label for="nlEmail">Subscribe to the Workspace newsletter</label>
+      <div class="row"><input id="nlEmail" type="email" placeholder="name@company.com" autocomplete="email"><button type="submit">Subscribe +</button></div>
+      <small id="nlMsg" aria-live="polite"></small>
+    </form>
+  </section>
+</div>
+
+<!-- ================= PROJEKTIT ================= -->
+<div class="view" data-view="/projects" data-title="Projects">
+  <section class="phero">
+    <div class="grid">
+      <div class="opening reveal"><div class="ph"><img src="ws/t15.jpg" alt=""></div><i class="reg tl"></i><i class="reg tr"></i><i class="reg bl"></i><i class="reg br"></i></div>
+      <h1>Projects</h1>
+      <p class="intro">More than 2000 projects, from offices to service spaces. Here are some our clients have wanted to share.</p>
+    </div>
+  </section>
+  <section class="sec grid" style="padding-top:clamp(3rem,6vw,5rem)">
+    <div class="tools">
+      <label class="search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10.5 10.5l5 5" stroke="currentColor" stroke-width="1.2"/></svg><span class="sr">Search projects</span><input id="pq" type="search" placeholder="Search by client or project"></label>
+      <span class="count num" id="pcount" aria-live="polite"></span>
+    </div>
+    <div class="plist" id="plist"></div>
+    <p class="empty" id="pempty">No projects match that search. Try a client name, for example “Sanoma”.</p>
+    <p class="note">Each row opens the case study on the current workspace.fi site.</p>
+  </section>
+</div>
+
+<!-- ================= PALVELUT ================= -->
+<div class="view" data-view="/services" data-title="Services">
+  <section class="phero">
+    <div class="grid">
+      <div class="opening reveal"><div class="ph"><img src="ws/S-palvelut.jpg" alt=""></div><i class="reg tl"></i><i class="reg tr"></i><i class="reg bl"></i><i class="reg br"></i></div>
+      <h1>Services</h1>
+      <p class="intro">People and work, design and space, data and measurement. Three perspectives on the same change.</p>
+    </div>
+  </section>
+  <div class="grid" style="padding-bottom:clamp(4rem,8vw,7rem)">
+    <section class="svc">
+      <span class="mark">+</span>
+      <h2>Workplace development and service design</h2>
+      <p class="lead">We understand where you are today and where you are heading. We design concepts and spaces that support your work culture and connect to your strategy, and we support your journey of change with our experience.</p>
+      <div class="opening"><div class="ph"><img src="ws/W-151.jpg" alt="" loading="lazy"></div><i class="reg tl"></i><i class="reg tr"></i><i class="reg bl"></i><i class="reg br"></i></div>
+      <ul><li>Functional concepts, workplace studies and surveys</li><li>Space programmes and workplace concepts</li><li>Workplace vision and design guidelines</li><li>Co-creation workshops and staff events</li><li>Customer journeys, day-in-the-life studies and design sprints</li><li>Change management and change communication</li><li>Ground-rules workshops</li><li>Impact mechanisms and space efficiency assessments</li><li>Pilots and testing</li><li>Project management</li></ul>
+    </section>
+    <section class="svc">
+      <span class="mark">+</span>
+      <h2>Architecture and interior design</h2>
+      <p class="lead">We design spaces that support the culture you want and express your brand. We work closely with our clients using agile methods, bringing clarity and certainty to every phase of the project.</p>
+      <div class="opening"><div class="ph"><img src="ws/S-epv2.jpg" alt="" loading="lazy"></div><i class="reg tl"></i><i class="reg tr"></i><i class="reg bl"></i><i class="reg br"></i></div>
+      <ul><li>Lead and architectural design, interior design</li><li>Needs assessments, permit applications and 3D modelling</li><li>Spatial, visual and service concepts</li><li>Service and work spaces</li><li>Furniture, lighting, colour and material specifications</li><li>Acoustics, wayfinding and brand elements</li><li>Prototypes, model spaces and pilot spaces</li><li>Tendering and supervision</li><li>Project management</li></ul>
+    </section>
+    <section class="svc">
+      <span class="mark">+</span>
+      <h2>Measuring change and impact</h2>
+      <p class="lead">To anticipate, follow and prove the effects of development work, progress should be measured. We research, develop and offer working ways to measure change and impact.</p>
+      <div class="opening"><div class="ph"><img src="ws/W-199.jpg" alt="" loading="lazy"></div><i class="reg tl"></i><i class="reg tr"></i><i class="reg bl"></i><i class="reg br"></i></div>
+      <ul><li>Simulations and analysis</li><li>Change metrics</li><li>Assessing the effects of workplace change</li><li>Systems modelling</li><li>Analysing interaction culture</li><li>Interaction survey</li><li>Measuring interaction behaviour</li><li>Impact analysis</li><li>Project management</li></ul>
+    </section>
+  </div>
+</div>
+
+<!-- ================= TARINAMME ================= -->
+<div class="view" data-view="/story" data-title="Our story">
+  <section class="phero">
+    <div class="grid">
+      <div class="opening reveal"><div class="ph"><img src="ws/W-094.jpg" alt=""></div><i class="reg tl"></i><i class="reg tr"></i><i class="reg bl"></i><i class="reg br"></i></div>
+      <h1>Our story</h1>
+      <p class="intro">A consulting and design studio founded in 2006, specialising in work environments.</p>
+    </div>
+  </section>
+  <section class="sec grid">
+    <div class="eq" role="group" aria-label="Our approach"><button aria-pressed="true">Data</button><span class="plus">+</span><button aria-pressed="false">design</button><span class="plus">+</span><button aria-pressed="false">people</button></div>
+    <p class="eq-text" id="eqText" aria-live="polite"></p>
+  </section>
+  <section class="grid" style="padding-bottom:clamp(6rem,14vw,13rem)">
+    <div class="story-a">
+      <h2>Interaction that creates value</h2>
+      <p>We believe work is interaction between people who need each other, and that value is created in those moments. Our mission is to make more of that value-creating interaction possible.</p>
+      <p>We study what value is and for whom, how it is measured, and how the quality of interaction connects to business performance.</p>
+      <div class="offer"><span>Impact analytics</span><span>Concepts and consulting</span><span>Design services</span></div>
+    </div>
+    <div class="story-b">
+      <h2>We focus on what these trends mean for leadership</h2>
+      <ul class="trends"><li>The shift towards a service society</li><li>Multichannel revenue streams</li><li>Individuals’ growing power over their work</li><li>Sustainability</li><li>Artificial intelligence</li></ul>
+    </div>
+  </section>
+</div>
+
+<!-- ================= IHMISET ================= -->
+<div class="view" data-view="/people" data-title="People">
+  <section class="phero">
+    <div class="grid">
+      <div class="opening reveal"><div class="ph"><img src="ws/W-011.jpg" alt=""></div><i class="reg tl"></i><i class="reg tr"></i><i class="reg bl"></i><i class="reg br"></i></div>
+      <h1>People</h1>
+      <p class="intro">Interior architects, workplace developers and data interpreters. Call the person whose expertise you need.</p>
+    </div>
+  </section>
+  <section class="sec grid" style="padding-top:clamp(3rem,6vw,5rem)">
+    <div class="filters" id="pf" role="group" aria-label="Filter by expertise">
+      <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="arch">Interior architects</button><button aria-pressed="false" data-f="dev">Workplace development</button><button aria-pressed="false" data-f="data">Data and impact</button><button aria-pressed="false" data-f="lead">Management</button>
+    </div>
+    <div class="people" id="people"></div>
+    <div class="recruit"><b>Want to work with us?</b><a class="btn ghost" href="mailto:rekrytointi@workspace.fi">rekrytointi@workspace.fi <span class="p">+</span></a></div>
+  </section>
+</div>
+
+<!-- ================= OTA YHTEYTTÄ ================= -->
+<div class="view" data-view="/contact" data-title="Contact">
+  <section class="phero" style="min-height:min(70svh,44rem)">
+    <div class="grid">
+      <div class="opening reveal"><div class="ph"><img src="ws/W-173.jpg" alt=""></div><i class="reg tl"></i><i class="reg tr"></i><i class="reg bl"></i><i class="reg br"></i></div>
+      <h1>Let’s talk</h1>
+      <p class="intro">Tell us what you are changing. We reply within two working days.</p>
+    </div>
+  </section>
+  <section class="sec grid" style="padding-top:clamp(3rem,6vw,5rem)">
+    <div class="info">
+      <dl>
+        <div><dt>Studio</dt><dd>Sturenkatu 16<br>00510 Helsinki, Finland</dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:info@workspace.fi">info@workspace.fi</a></dd></div>
+        <div><dt>Workplace development and project management</dt><dd>Susanne Mansner<br><a href="tel:+358503637678" class="num">+358 50 363 7678</a></dd></div>
+        <div><dt>Business ID</dt><dd class="num">2031218-3</dd></div>
+      </dl>
+    </div>
+    <form class="cf" id="cf" novalidate>
+      <div class="f"><label for="cName">Name</label><input id="cName" autocomplete="name" required><span class="err"></span></div>
+      <div class="f"><label for="cOrg">Organisation</label><input id="cOrg" autocomplete="organization"><span class="err"></span></div>
+      <div class="f full"><label for="cMail">Email</label><input id="cMail" type="email" autocomplete="email" required><span class="err"></span></div>
+      <div class="f full"><span class="lbl">What would you like to talk about?</span>
+        <div class="topics"><label><input type="radio" name="topic" value="toimisto" checked>Office renewal</label><label><input type="radio" name="topic" value="selvitys">Workplace study</label><label><input type="radio" name="topic" value="mittaus">Measuring change</label><label><input type="radio" name="topic" value="muu">Something else</label></div>
+      </div>
+      <div class="f full"><label for="cMsg">Message</label><textarea id="cMsg" required placeholder="E.g. moving in the autumn, 120 employees, hybrid work"></textarea><span class="err"></span></div>
+      <div class="send"><button class="btn" type="submit" id="cSend"><span class="lbl">Send message</span> <span class="p">+</span></button><small>This is a demo: nothing is sent.</small></div>
+      <div class="sent" id="sent" role="status"><b>Thank you, your message has been received.</b><p>In this demo the message goes nowhere. On the real site it would go to info@workspace.fi.</p></div>
+    </form>
+  </section>
+</div>
+
+</main>
+
+<footer class="foot">
+  <div class="grid">
+    <p class="call">Let’s talk<br>about space<span class="plus">+</span></p>
+    <div class="person">
+      <b>Susanne Mansner</b><span>Workplace development and project management</span>
+      <a href="tel:+358503637678" class="num">+358 50 363 7678</a>
+      <a href="mailto:susanne.mansner@workspace.fi">susanne.mansner@workspace.fi</a>
+    </div>
+    <div class="cols">
+      <div><h4>Workspace Oy</h4>Sturenkatu 16<br>00510 Helsinki<br><span class="num">Business ID 2031218-3</span><br><a href="mailto:info@workspace.fi">info@workspace.fi</a></div>
+      <div><h4>Contents</h4><a href="#/projects">Projects</a><a href="#/services">Services</a><a href="#/story">Our story</a><a href="#/people">People</a><a href="#/contact">Contact us</a></div>
+      <div><h4>Follow</h4><a href="https://www.linkedin.com/company/workspace-oy/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/workspace_agency/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/Workspace-Oy-234539909957762/" target="_blank" rel="noopener">Facebook</a></div>
+      <div><h4>Memberships</h4>RAKLI, the Finnish association of property owners and developers<br>Design Forum Finland</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(()=>{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s=>document.querySelector(s), $$ = s=>[...document.querySelectorAll(s)];
+
+/* ---------- router ---------- */
+const views=$$('.view'), head=$('#head'), wipe=$('#wipe'); let current=null;
+function enter(v){
+  views.forEach(x=>x.classList.toggle('active',x===v));
+  $$('.nav a').forEach(a=>{ if(a.getAttribute('href')==='#'+v.dataset.view) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  document.title=(v.dataset.view==='/'?'Workspace · designing WORK+SPACE':v.dataset.title+' · Workspace')+' (concept)';
+  scrollTo(0,0); current=v;
+  v.querySelectorAll('.reveal').forEach(o=>{ o.classList.remove('on'); requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add('on'))); });
+  onScroll();
+}
+function show(path,animate){
+  const v=views.find(x=>x.dataset.view===path)||views[0];
+  if(!animate||RM){ enter(v); return; }
+  wipe.className='wipe'; void wipe.offsetWidth; wipe.className='wipe in';
+  setTimeout(()=>{ enter(v); wipe.className='wipe out'; },560);
+}
+function onScroll(){ head.classList.toggle('lined', scrollY>40); }
+addEventListener('scroll',onScroll,{passive:true});
+const mnav=$('#mnav'), mb=$('#menuBtn');
+function closeMenu(){ mnav.classList.remove('open'); mb.setAttribute('aria-expanded','false'); }
+mb.onclick=()=>{ mnav.classList.add('open'); mb.setAttribute('aria-expanded','true'); $('#menuClose').focus(); };
+$('#menuClose').onclick=()=>{ closeMenu(); mb.focus(); };
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&mnav.classList.contains('open')){ closeMenu(); mb.focus(); } });
+const route=()=>{ show(location.hash.replace(/^#/,'')||'/', current!==null); closeMenu(); };
+addEventListener('hashchange',route);
+
+/* dimension line */
+const dim=$('#dim');
+new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) dim.classList.add('on'); }),{threshold:.6}).observe(dim);
+
+/* clients */
+const clients=['Varian Siemens Healthineers','Lumene','Sanoma','NEFCO','Suominen','Barona','EPV Energia','Business Helsinki','Marimekko','Turku Energia','Ministry of Education and Culture','Finnair','Kesko','VTT','OP Ryhmä','Tallink Silja','Mehiläinen','Senaatti-kiinteistöt','Finnish National Opera and Ballet','VR Group','ABB','Keva','Apotti','Otavamedia','Terveystalo','THL'];
+$('#clients').innerHTML=clients.map(c=>`<li>${c}</li>`).join('');
+
+/* newsletter */
+$('#nl').addEventListener('submit',e=>{ e.preventDefault(); const v=$('#nlEmail').value.trim(), m=$('#nlMsg');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ m.className='err'; m.textContent='Check the email address, for example name@company.com.'; $('#nlEmail').focus(); return; }
+  m.className=''; m.textContent='Thank you! Demo: the subscription was not saved.'; $('#nlEmail').value=''; });
+
+/* projects */
+const P=[
+['Varian Siemens Healthineers','Global innovation centre','globaali-innovaatioiden-keskus'],
+['Financial sector company','A new concept, renewed spaces','uusi-konsepti-uudistetut-tilat'],
+['Lumene','Towards better teamwork','kohti-parempaa-tiimityota'],
+['Sanoma Oyj','Sanomatalo: a workplace where people and media meet','sanomatalo-tyoymparistohanke-jossa-ihmiset-ja-media-kohtaavat'],
+['NEFCO','Together towards a greener future','yhdessa-kohti-vihreaa-tulevaisuutta'],
+['Suominen Oyj','New premises as a strategic asset','uusi-toimitila-strategisena-voimavarana'],
+['Barona','Garden: a boulevard feel for employees','barona-garden-bulevarditunnelmaa-tyontekijoille'],
+['EPV Energia Oy','Atmosphere and light above the Helsinki rooftops','epv-energia-oy-tunnelmaa-ja-valoa-helsingin-kattojen-ylla'],
+['WeAre Solutions Oy','Encounters and play of light in a striking loft office','weare-solutions-kohtaamisia-ja-valon-leikkia-nayttavassa-loft-toimistossa'],
+['Business Helsinki','More working together, fewer energy-hungry square metres','business-helsinki'],
+['A-Kruunu','The timeless beauty of nature in space and brand','a-kruunu-luonnon-ajatonta-kauneutta-tilassa-ja-brandi-ilmeessa'],
+['Hasan-ryhmä','A functionalist hall became an interface for creativity','funkkishalli-muuttui-luovuuden-kayttoliittymaksi-joka-houkuttelee-palaamaan-takaisin-toimistolle'],
+['Share Company','The Pantry','the-pantry'],
+['VALO Hotel & Work','What does it take to create a unique service and space concept?','millaista-on-luoda-uniikki-palvelu-ja-tilakonsepti'],
+['Helsinki Deaconess Institute','A 130-year-old building blooms again','hdl'],
+['Marimekko','The neighbourhood as workplace inspiration','tyoympariston-inspiraationa-naapurusto'],
+['Turku Energia','A smart building full of light','alytalo-taynna-valoa'],
+['Ministry of Education and Culture','Space savings through workplace change','okm-tyoymparistomuutoksella-tilasaastoihin'],
+['Finnish Standards Association SFS','Towards a paperless office','suomen-standardisoimisliitto-sfs-kohti-paperitonta-toimistoa'],
+['Oulanka Visitor Centre','An experiential service hub for a national park','luontokeskus-uudistuu-elamyksellinen-palvelukeidas-oulangan-kansallispuistoon'],
+['ABB Vaasa','Transforming a historic industrial hall','historiallisen-teollisuushallin-muodonmuutos-modernia-tyota-tukevaksi-tilaksi'],
+['Tallink Silja','A shared, unified experience','jaettu-yhtenainen-kokemus'],
+['Kesko','K-Campus: towards the future of work','kesko-k-kampus-kohti-tyonteon-tulevaisuutta'],
+['VTT','Future Hub: designing work together','vtt-future-hub-tyon-muotoilua-yhdessa'],
+['OP Ryhmä','A change of space calls for a change of culture','op-ryhma-muutos-haastaa-myos-esimiestyoskentelya'],
+['Huld Oy','An unforgettable first impression','huld-oy-unohtumaton-ensivaikutelma'],
+['Finnish Centre for Pensions','New premises accelerating new ways of working','uudet-tilat-ja-tyoymparisto-toimintatapojen-uudistuksen-vauhdittajana'],
+['Mehiläinen','Lasten Mehiläinen: families at the heart of design','lasten-mehilainen-lapsiperheet-kayttajalahtoisen-suunnittelun-sydamena'],
+['Otavamedia','Successes created together','otavamedia'],
+['Senate Properties, Criminal Sanctions Agency','Strategic design towards the world’s best prison','strategisella-muotoilulla-kohti-maailman-parasta-vankilaa'],
+['Apotti','A colourful, lasting new office','varikas-ja-aikaa-kestava-apotin-uusi-toimisto'],
+['Keva','A more adaptable Keva','uudistumiskykyisempi-keva'],
+['Finnair','Real adaptability through co-creation','finnair-hotthack'],
+['Finnish National Opera and Ballet','Opera and ballet in the heart of the city','kansallisoopperajabaletti'],
+['VR Group','Free of frames: a headquarters that changes with the company','vr'],
+['Finnish Institute for Health and Welfare','A pioneer in workplace development','thl-3']
+];
+const plist=$('#plist'), pq=$('#pq'), fl=$('#float'), fi=$('#floatImg');
+plist.innerHTML=P.map((p,i)=>`<a class="prow" href="https://workspace.fi/project/${p[2]}/" target="_blank" rel="noopener" data-img="ws/t${String(i+1).padStart(2,'0')}.jpg" data-q="${(p[0]+' '+p[1]).toLowerCase()}"><span class="c">${p[0]}</span><span class="t">${p[1]}</span><span class="p" aria-hidden="true">+</span></a>`).join('');
+const rows=[...plist.children];
+function filterP(){ const q=pq.value.trim().toLowerCase(); let n=0; rows.forEach(r=>{ const on=!q||r.dataset.q.includes(q); r.style.display=on?'':'none'; if(on) n++; }); $('#pcount').textContent=n+' / '+rows.length+' projects'; $('#pempty').classList.toggle('show',n===0); }
+pq.addEventListener('input',filterP); filterP();
+let fx=0,fy=0,tx=0,ty=0,raf=null;
+function loop(){ fx+=(tx-fx)*.16; fy+=(ty-fy)*.16; fl.style.transform=`translate(${fx}px,${fy}px)`; raf=requestAnimationFrame(loop); }
+plist.addEventListener('mousemove',e=>{ tx=e.clientX+36; ty=e.clientY-130; if(tx+340>innerWidth) tx=e.clientX-360; });
+rows.forEach(r=>{ r.addEventListener('mouseenter',()=>{ fi.src=r.dataset.img; fl.classList.add('show'); if(!raf){ fx=tx; fy=ty; loop(); } }); r.addEventListener('mouseleave',()=>fl.classList.remove('show')); });
+plist.addEventListener('mouseleave',()=>{ fl.classList.remove('show'); cancelAnimationFrame(raf); raf=null; });
+
+/* story */
+const eq=['We collect and measure user data. That is how we know what really happens in a space, and can design it to meet real needs.','We design spaces that promote wellbeing, productivity and creativity, and that express the company’s brand.','Work is interaction between people who need each other. Workspace makes multi-location work manageable by combining data, design and an understanding of human behaviour.'];
+const eqB=$$('.eq button'), eqT=$('#eqText');
+function setEq(k){ eqB.forEach((b,i)=>b.setAttribute('aria-pressed',i===k)); eqT.textContent=eq[k]; }
+eqB.forEach((b,i)=>{ b.onclick=()=>setEq(i); b.onmouseenter=()=>setEq(i); }); setEq(0);
+
+/* people */
+const PEOPLE=[
+['Ilkka Kaakinen','CEO','','ilkka.kaakinen@workspace.fi','lead'],
+['Susanne Mansner','Workplace development and project management','+358 50 363 7678','susanne.mansner@workspace.fi','dev'],
+['Heikki Prokkola','Principal consultant','+358 50 529 4564','heikki.prokkola@workspace.fi','dev'],
+['Jyrki Yläoutinen','Principal consultant','+358 40 040 1678','jyrki.ylaoutinen@workspace.fi','dev'],
+['Ilona Karlsson','Change management, data and analytics','+358 45 636 2659','ilona.karlsson@workspace.fi','data'],
+['Kenny Hytönen','Principal consultant','','kenny.hytonen@workspace.fi','dev'],
+['Laura Krusius','Service experience management, service spaces','+358 40 014 2273','laura.krusius@workspace.fi','dev'],
+['Nina Kallén','Interior architect SIO, head of interior design','+358 40 145 7494','nina.kallen@workspace.fi','arch'],
+['Nunnu Kotilainen','Interior architect SIO, workplace development, project management','+358 40 524 0869','nunnu.kotilainen@workspace.fi','arch'],
+['Eva Kober','Interior architect','+358 50 358 9949','eva.kober@workspace.fi','arch'],
+['Martta Suurpää','Interior architect SIO','+358 50 582 1095','martta.suurpaa@workspace.fi','arch'],
+['Marika Häkkinen','Interior architect','+358 44 286 9903','marika.hakkinen@workspace.fi','arch'],
+['Heidi Ollikainen','Interior architect','+358 40 758 7890','heidi.ollikainen@workspace.fi','arch'],
+['Tytti Kemppainen','Interior architect','+358 40 572 0253','tytti.kemppainen@workspace.fi','arch'],
+['Juha Eskelinen','Impact measurement and evaluation','+358 40 081 3858','juha.eskelinen@melkior.fi','data'],
+['Jukka Vartiainen','Finance manager','','jukka.vartiainen@workspace.fi','lead']
+];
+$('#people').innerHTML=PEOPLE.map((p,i)=>`<div class="pp" data-g="${p[4]}"><img class="face" src="ws/pp${String(i+1).padStart(2,'0')}.jpg" alt="${p[0]}" loading="lazy"><b>${p[0]}</b><span>${p[1]}</span>${p[2]?`<a class="num" href="tel:${p[2].replace(/\s/g,'')}">${p[2]}</a>`:''}<a href="mailto:${p[3]}">${p[3]}</a></div>`).join('');
+$$('#pf button').forEach(b=>b.onclick=()=>{ $$('#pf button').forEach(x=>x.setAttribute('aria-pressed',x===b)); const f=b.dataset.f; $$('.pp').forEach(p=>p.style.display=(f==='all'||p.dataset.g===f)?'':'none'); });
+
+/* contact */
+const cf=$('#cf');
+function setErr(id,msg){ const f=$(id).closest('.f'); f.classList.toggle('bad',!!msg); f.querySelector('.err').textContent=msg||''; }
+cf.addEventListener('submit',e=>{ e.preventDefault();
+  const n=$('#cName').value.trim(), m=$('#cMail').value.trim(), t=$('#cMsg').value.trim(); let first=null;
+  setErr('#cName',n?'':'Please enter your name.'); if(!n) first=first||'#cName';
+  const okM=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m); setErr('#cMail',okM?'':(m?'Check the address, for example name@company.com.':'Enter your email so we can reply.')); if(!okM) first=first||'#cMail';
+  setErr('#cMsg',t?'':'Tell us briefly what you are planning.'); if(!t) first=first||'#cMsg';
+  if(first){ $(first).focus(); return; }
+  const b=$('#cSend'), l=b.querySelector('.lbl'); b.disabled=true; l.textContent='Sending…';
+  setTimeout(()=>{ b.disabled=false; l.textContent='Send message'; $('#sent').classList.add('show'); cf.reset(); },900);
+});
+
+route();
+})();
+</script>
+</body>
+</html>
