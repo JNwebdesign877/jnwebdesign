@@ -145,6 +145,8 @@
   "ty_tase": "Tilitoimisto",
   "ty_holvi": "Ravintola",
   "ty_paahto": "Kahvila",
+  "ty_runko": "Rakennusliike",
+  "rk_alt_desktop": "Kuvakaappaus Runko-rakennusliikedemon etusivusta tietokoneella",
   "badge_top": "Kiinteä hinta",
   "badge_bot": "alkaen",
   "proof_price": "Kiinteä hinta alkaen 350 €",
