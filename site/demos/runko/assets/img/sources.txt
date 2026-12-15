@@ -1,13 +1,13 @@
 Runko demo photos (all Unsplash License, free):
-hero: https://unsplash.com/photos/zATb5INtsZ4
-hero-phone: https://unsplash.com/photos/bxx6Wc_rra8
+hero: https://unsplash.com/photos/zSu5hgaEx2Q
+hero-phone: https://unsplash.com/photos/zSu5hgaEx2Q (portrait crop)
 s-perustus: https://unsplash.com/photos/dSjrv4w1g1Q
 s-runko: https://unsplash.com/photos/kkdfOe0iRu8
-s-katto: https://unsplash.com/photos/jS5HNFxYGE8
+s-katto: https://unsplash.com/photos/d92bqqn1acA
 s-avaimet: https://unsplash.com/photos/6LSKem6Fkt4
 k-metsala: https://unsplash.com/photos/UEhjiKh63Ek
 k-lasi: https://unsplash.com/photos/HqRia4KQi1w
-k-harju: https://unsplash.com/photos/TiVPTYCG_3E
+k-harju: https://unsplash.com/photos/6nTIsDdHVcc
 k-ranta: https://unsplash.com/photos/POycdKPE8KQ
 k-aframe: https://unsplash.com/photos/JSezq0Td59k
 k-hamara: https://unsplash.com/photos/Ywyr5vjnExA
