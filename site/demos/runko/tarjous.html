@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <!-- Google tag -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-56Q3VSSV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pyydä tarjous · Runko Rakennus</title>
+<meta name="description" content="Suunnittele talosi perustiedot ja näe suuntaa-antava aikataulu. Lähetä tarjouspyyntö Runko Rakennukselle.">
+<meta name="claude:search" content="Quote page of the Runko builder demo: a planner with house type, size, floors, plot and scope that draws a floor-plan footprint and a mini Gantt timeline live, plus a request form.">
+<meta name="theme-color" content="#0f0e0c">
+<link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="p-tarjous">
+<a class="skip" href="#sisalto">Siirry sisältöön</a>
+<header class="top" id="top">
+  <a class="brand" href="index.html" aria-label="Runko Rakennus, etusivu"><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M2 25 17 5l15 20Z"/><path class="b-a" d="M17 5v20M9.5 25 17 15l7.5 10"/></svg><b>RUNKO</b><span>Rakennus</span></a>
+  <nav class="nav" id="nav" aria-label="Päävalikko">
+    <a href="kohteet.html">Kohteet</a>
+    <a href="palvelut.html">Palvelut</a>
+    <a class="btn btn-sm" href="tarjous.html" aria-current="page">Pyydä tarjous <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav"><span class="sr">Valikko</span><i></i><i></i></button>
+</header>
+
+<main id="sisalto">
+<section class="phead">
+  <h1 data-split>Pyydä tarjous</h1>
+  <p class="lede">Valitse talon perustiedot. Näet heti suuntaa-antavan aikataulun ja voit lähettää sen meille.</p>
+  <span class="ruler" aria-hidden="true"></span>
+</section>
+
+<section class="planner" id="planner" aria-label="Talosuunnittelija">
+  <form class="ctrl" onsubmit="return false">
+    <fieldset><legend>Talotyyppi</legend><div class="seg"><input type="radio" id="tyyppi0" name="tyyppi" value="okt" checked><label for="tyyppi0">Omakotitalo</label><input type="radio" id="tyyppi1" name="tyyppi" value="pari"><label for="tyyppi1">Paritalo</label></div></fieldset>
+    <fieldset><legend>Koko</legend>
+      <div class="range-row"><label for="size" class="sr">Asuinpinta-ala neliöinä</label><output id="sizeOut" for="size">150<small>m²</small></output></div>
+      <input type="range" id="size" min="90" max="260" step="2" value="150">
+      <div class="ticks" aria-hidden="true"><span>90</span><span>175</span><span>260 m²</span></div>
+    </fieldset>
+    <fieldset><legend>Kerroksia</legend><div class="seg"><input type="radio" id="kerros0" name="kerros" value="1.5" checked><label for="kerros0">1½ krs</label><input type="radio" id="kerros1" name="kerros" value="1"><label for="kerros1">1 krs</label><input type="radio" id="kerros2" name="kerros" value="2"><label for="kerros2">2 krs</label></div></fieldset>
+    <fieldset><legend>Tontti</legend><div class="seg"><input type="radio" id="tontti0" name="tontti" value="valmis" checked><label for="tontti0">Rakennusvalmis</label><input type="radio" id="tontti1" name="tontti" value="pohja"><label for="tontti1">Vaatii pohjatöitä</label></div></fieldset>
+    <fieldset><legend>Laajuus</legend><div class="seg"><input type="radio" id="laajuus0" name="laajuus" value="avaimet" checked><label for="laajuus0">Avaimet käteen</label><input type="radio" id="laajuus1" name="laajuus" value="runko"><label for="laajuus1">Runko ja katto</label></div></fieldset>
+  </form>
+  <div class="sheet" aria-live="polite">
+    <div class="sheet-top"><p class="t">Luonnos<b id="planName">Omakotitalo</b></p><p class="t" style="text-align:right">Mittakaava<b>1:200</b></p></div>
+    <svg class="plan-svg" viewBox="0 0 580 290" aria-hidden="true">
+      <rect class="fp" x="200" y="80" width="180" height="110"/>
+      <rect class="fp2" x="290" y="80" width="0.01" height="110"/>
+      <path id="dimW" d=""/><path id="dimH" d=""/>
+      <text id="tW" text-anchor="middle"></text><text id="tH" text-anchor="middle"></text>
+    </svg>
+    <div class="est"><div><span>Rakennusaika työmaalla</span><b id="weeks">32–35 vk</b></div><div><span>Muuttovalmis aikaisintaan</span><b id="move">syyskuu 2027</b></div></div>
+    <div class="mini"><div class="r"><span>Pohjatyöt</span><div class="t"><span class="b"></span></div></div><div class="r"><span>Perustus</span><div class="t"><span class="b"></span></div></div><div class="r"><span>Runko</span><div class="t"><span class="b hot"></span></div></div><div class="r"><span>Katto</span><div class="t"><span class="b"></span></div></div><div class="r"><span>Talotekniikka</span><div class="t"><span class="b"></span></div></div><div class="r"><span>Sisätyöt</span><div class="t"><span class="b"></span></div></div><div class="r"><span>Luovutus</span><div class="t"><span class="b hot"></span></div></div></div>
+    <p class="fine">Arvio olettaa noin 14 viikkoa suunnitteluun ja lupiin ennen työmaan alkua. Tarkka aikataulu sovitaan tarjouksessa.</p>
+  </div>
+</section>
+
+<section class="form-sec" aria-labelledby="formH">
+  <div><h2 id="formH">Lähetä meille</h2><p class="lede" style="margin-top:18px">Luonnos tulee viestin mukana. Soitamme kahden arkipäivän sisällä ja sovimme tonttikäynnin.</p></div>
+  <form class="form" id="form" novalidate>
+    <div class="field"><label for="f-name">Nimi</label><input id="f-name" name="nimi" autocomplete="name" required><span class="err">Kirjoita nimesi, niin tiedämme kenelle soittaa.</span></div>
+    <div class="field"><label for="f-tel">Puhelin</label><input id="f-tel" name="puhelin" type="tel" autocomplete="tel" required><span class="err">Tarvitsemme numeron, jotta voimme soittaa.</span></div>
+    <div class="field"><label for="f-mail">Sähköposti</label><input id="f-mail" name="email" type="email" autocomplete="email" required><span class="err">Tarkista sähköpostiosoite, esimerkiksi nimi@esimerkki.fi.</span></div>
+    <div class="field"><label for="f-plot">Tontin sijainti <small>(kunta tai osoite)</small></label><input id="f-plot" name="tontti" placeholder="esim. Sipoo, Söderkulla"></div>
+    <div class="field full"><label for="msgSummary">Luonnos</label><input id="msgSummary" name="luonnos" readonly></div>
+    <div class="field full"><label for="f-msg">Toiveet <small>(vapaaehtoinen)</small></label><textarea id="f-msg" name="viesti" placeholder="Esim. sauna järvelle päin, iso eteinen, autokatos"></textarea></div>
+    <div class="send"><button class="btn" type="submit">Lähetä tarjouspyyntö <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button><p>Tämä on demo, viestiä ei oikeasti lähetetä.</p></div>
+    <div class="done" tabindex="-1" role="status"><h3>Kiitos, pyyntö on perillä</h3><p>Työnjohtajamme soittaa sinulle kahden arkipäivän sisällä.</p></div>
+  </form>
+</section>
+</main>
+<footer class="foot">
+  <p class="f-mark" aria-hidden="true">RUNKO</p>
+  <div>
+    <h4>Toimisto</h4>
+    <p>Runko Rakennus Oy<br>Konepajankuja 3, 00510 Helsinki</p>
+    <p><a href="tel:+358401234567">040 123 4567</a><br><a href="mailto:tarjous@runko.example">tarjous@runko.example</a></p>
+  </div>
+  <div>
+    <h4>Sivut</h4>
+    <ul><li><a href="kohteet.html">Kohteet</a></li><li><a href="palvelut.html">Palvelut ja aikataulu</a></li><li><a href="tarjous.html">Pyydä tarjous</a></li></ul>
+  </div>
+  <p class="note">Runko Rakennus on kuvitteellinen rakennusliike, jonka <a href="https://jnwebdesign.com/">JN Design</a> teki portfolioonsa. Kohteet, luvut ja aikataulut ovat keksittyjä. Kuvat: Unsplash.</p>
+</footer>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
