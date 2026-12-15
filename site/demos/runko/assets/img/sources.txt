@@ -7,10 +7,10 @@ s-katto: https://unsplash.com/photos/d92bqqn1acA
 s-avaimet: https://unsplash.com/photos/6LSKem6Fkt4
 k-metsala: https://unsplash.com/photos/UEhjiKh63Ek
 k-lasi: https://unsplash.com/photos/HqRia4KQi1w
-k-harju: https://unsplash.com/photos/6nTIsDdHVcc
-k-ranta: https://unsplash.com/photos/POycdKPE8KQ
+k-harju: https://unsplash.com/photos/TQLBs8fGwak
+k-ranta: https://unsplash.com/photos/YD345zjYTJQ
 k-aframe: https://unsplash.com/photos/JSezq0Td59k
-k-hamara: https://unsplash.com/photos/Ywyr5vjnExA
+k-hamara: https://unsplash.com/photos/DXTRyjAeA5E
 in-talvi: https://unsplash.com/photos/lgOnObd8XII
 in-takka: https://unsplash.com/photos/fZHP8uq6WhQ
 w-kirves: https://unsplash.com/photos/X1P1_EDNnok

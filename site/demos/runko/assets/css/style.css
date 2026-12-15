@@ -184,7 +184,7 @@ p{margin:0 0 1em;max-width:62ch}
 .frame .img{height:var(--imgh);overflow:hidden;background:var(--slab)}
 .frame img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter .6s var(--ease);filter:saturate(.8) brightness(.86)}
 .frame:hover img{transform:scale(1.04);filter:none}
-.frame .edge{position:absolute;top:calc(26px + var(--imgh) - 26px);left:20px;font:600 .72rem/1 var(--body);letter-spacing:.2em;color:var(--amber)}
+.frame .edge{position:absolute;top:calc(26px + var(--imgh) - 31px);left:16px;padding:5px 5px 4px 7px;background:rgba(11,10,9,.78);font:600 .72rem/1 var(--body);letter-spacing:.2em;color:var(--amber)}
 .frame .cap{padding:34px 6px 18px}
 .frame h3{font-size:clamp(1.8rem,2.6vw,2.5rem)}
 .frame .meta{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;color:var(--mute);font-size:1rem}
