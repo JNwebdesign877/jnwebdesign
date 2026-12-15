@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <!-- Google tag -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-56Q3VSSV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kohteet · Runko Rakennus</title>
+<meta name="description" content="Runko Rakennuksen valmiit omakotitalot, paritalot ja vapaa-ajan asunnot Uudellamaalla.">
+<meta name="claude:search" content="Projects page of the Runko house builder demo: a drag slider between a blueprint rendering and the finished house, filters and a project grid.">
+<meta name="theme-color" content="#0f0e0c">
+<link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="p-kohteet">
+<a class="skip" href="#sisalto">Siirry sisältöön</a>
+<header class="top" id="top">
+  <a class="brand" href="index.html" aria-label="Runko Rakennus, etusivu"><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M2 25 17 5l15 20Z"/><path class="b-a" d="M17 5v20M9.5 25 17 15l7.5 10"/></svg><b>RUNKO</b><span>Rakennus</span></a>
+  <nav class="nav" id="nav" aria-label="Päävalikko">
+    <a href="kohteet.html" aria-current="page">Kohteet</a>
+    <a href="palvelut.html">Palvelut</a>
+    <a class="btn btn-sm" href="tarjous.html">Pyydä tarjous <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav"><span class="sr">Valikko</span><i></i><i></i></button>
+</header>
+
+<main id="sisalto">
+<section class="phead">
+  <h1 data-split>Kohteet</h1>
+  <p class="lede">Kuusi viimeisintä kotia. Vedä kuvan päällä nähdäksesi, mistä talo lähti.</p>
+  <span class="ruler" aria-hidden="true"></span>
+</section>
+
+<section class="compare" aria-labelledby="featH">
+  <div class="cmp" role="group" aria-label="Suunnitelma ja valmis talo rinnakkain">
+    <div class="real"><img src="assets/img/k-metsala-2000.jpg" alt="Talo Metsälä valmiina iltavalaistuksessa" width="2000" height="1333"></div>
+    <div class="plan" aria-hidden="true"><img src="assets/img/k-metsala-2000.jpg" alt=""></div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="edges" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feConvolveMatrix order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha="true"/><feComponentTransfer><feFuncR type="linear" slope="6.5"/><feFuncG type="linear" slope="5.8"/><feFuncB type="linear" slope="5"/></feComponentTransfer></filter></svg>
+    <span class="lab l" aria-hidden="true">Suunnitelma</span><span class="lab r" aria-hidden="true">Valmis</span>
+    <div class="handle"><button type="button" role="slider" aria-label="Siirrä vertailua" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52"><svg viewBox="0 0 26 14" aria-hidden="true"><path d="M7 2 2 7l5 5M19 2l5 5-5 5"/></svg></button></div>
+  </div>
+  <div class="feat rv">
+    <h2 id="featH">Talo Metsälä</h2>
+    <dl class="spec">
+      <dt>Sijainti</dt><dd>Sipoo, Söderkulla</dd>
+      <dt>Koko</dt><dd>162 m², 1½ krs</dd>
+      <dt>Rakennusaika</dt><dd>33 viikkoa</dd>
+      <dt>Ulkoverhous</dt><dd>Tervattu kuusipaneeli</dd>
+      <dt>Lämmitys</dt><dd>Maalämpö</dd>
+    </dl>
+    <a class="btn btn-line" href="tarjous.html">Haluan samanlaisen <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+<div class="filters" role="group" aria-label="Suodata kohteita">
+  <button type="button" data-f="all" aria-pressed="true">Kaikki</button>
+  <button type="button" data-f="okt" aria-pressed="false">Omakotitalot</button>
+  <button type="button" data-f="pari" aria-pressed="false">Paritalot</button>
+  <button type="button" data-f="vapaa" aria-pressed="false">Vapaa-ajan asunnot</button>
+  <span class="count" aria-live="polite">6 kohdetta</span>
+</div>
+<section class="grid" aria-label="Kohdelista">
+    <a class="proj rv" id="k-metsala" data-type="okt" href="tarjous.html">
+      <div class="img"><img src="assets/img/k-metsala-900.jpg" srcset="assets/img/k-metsala-900.jpg 900w, assets/img/k-metsala-2000.jpg 2000w" sizes="(max-width:900px) 100vw, 58vw" width="2000" height="1333" alt="Musta puuverhoiltu omakotitalo metsänreunassa, ikkunoissa valot" loading="lazy" decoding="async"></div>
+      <div class="row"><h3>Talo Metsälä</h3><span class="yr">2025</span></div>
+      <p class="meta">Sipoo · Omakotitalo · 162 m² · 1½ krs · 33 viikkoa</p>
+    </a>
+    <a class="proj rv" id="k-lasi" data-type="vapaa" href="tarjous.html">
+      <div class="img"><img src="assets/img/k-lasi-900.jpg" srcset="assets/img/k-lasi-900.jpg 900w, assets/img/k-lasi-2000.jpg 2000w" sizes="(max-width:900px) 100vw, 58vw" width="2000" height="1333" alt="Lasiseinäinen talo pimeässä illassa, sisällä lämmin valo" loading="lazy" decoding="async"></div>
+      <div class="row"><h3>Talo Lasikuisti</h3><span class="yr">2024</span></div>
+      <p class="meta">Porvoo · Vapaa-ajan asunto · 128 m² · 1 krs · 26 viikkoa</p>
+    </a>
+    <a class="proj rv" id="k-harju" data-type="okt" href="tarjous.html">
+      <div class="img"><img src="assets/img/k-harju-900.jpg" srcset="assets/img/k-harju-900.jpg 900w, assets/img/k-harju-2000.jpg 2000w" sizes="(max-width:900px) 100vw, 58vw" width="2000" height="1333" alt="Puuverhoiltu kaksikerroksinen talo hämärässä, pihalla valaisimia" loading="lazy" decoding="async"></div>
+      <div class="row"><h3>Talo Harju</h3><span class="yr">2024</span></div>
+      <p class="meta">Nurmijärvi · Omakotitalo · 214 m² · 2 krs · 38 viikkoa</p>
+    </a>
+    <a class="proj rv" id="k-ranta" data-type="okt" href="tarjous.html">
+      <div class="img"><img src="assets/img/k-ranta-900.jpg" srcset="assets/img/k-ranta-900.jpg 900w, assets/img/k-ranta-2000.jpg 2000w" sizes="(max-width:900px) 100vw, 58vw" width="2000" height="1333" alt="Harmaa puutalo rannalla pilvisenä päivänä" loading="lazy" decoding="async"></div>
+      <div class="row"><h3>Talo Rantakivi</h3><span class="yr">2023</span></div>
+      <p class="meta">Kirkkonummi · Omakotitalo · 146 m² · 1½ krs · 31 viikkoa</p>
+    </a>
+    <a class="proj rv" id="k-aframe" data-type="vapaa" href="tarjous.html">
+      <div class="img"><img src="assets/img/k-aframe-900.jpg" srcset="assets/img/k-aframe-900.jpg 900w, assets/img/k-aframe-2000.jpg 2000w" sizes="(max-width:900px) 100vw, 58vw" width="2000" height="1333" alt="A-mallinen hirsitalo kuusimetsässä, iso lasipääty" loading="lazy" decoding="async"></div>
+      <div class="row"><h3>Talo Kolmio</h3><span class="yr">2023</span></div>
+      <p class="meta">Lohja · Vapaa-ajan asunto · 98 m² · 1½ krs · 22 viikkoa</p>
+    </a>
+    <a class="proj rv" id="k-hamara" data-type="pari" href="tarjous.html">
+      <div class="img"><img src="assets/img/k-hamara-900.jpg" srcset="assets/img/k-hamara-900.jpg 900w, assets/img/k-hamara-2000.jpg 2000w" sizes="(max-width:900px) 100vw, 58vw" width="2000" height="1333" alt="Moderni puutalo hämärässä, ikkunoissa lämmin valo" loading="lazy" decoding="async"></div>
+      <div class="row"><h3>Paritalo Hämärä</h3><span class="yr">2025</span></div>
+      <p class="meta">Espoo · Paritalo · 236 m² · 2 krs · 41 viikkoa</p>
+    </a>
+    
+</section>
+</main>
+<footer class="foot">
+  <p class="f-mark" aria-hidden="true">RUNKO</p>
+  <div>
+    <h4>Toimisto</h4>
+    <p>Runko Rakennus Oy<br>Konepajankuja 3, 00510 Helsinki</p>
+    <p><a href="tel:+358401234567">040 123 4567</a><br><a href="mailto:tarjous@runko.example">tarjous@runko.example</a></p>
+  </div>
+  <div>
+    <h4>Sivut</h4>
+    <ul><li><a href="kohteet.html">Kohteet</a></li><li><a href="palvelut.html">Palvelut ja aikataulu</a></li><li><a href="tarjous.html">Pyydä tarjous</a></li></ul>
+  </div>
+  <p class="note">Runko Rakennus on kuvitteellinen rakennusliike, jonka <a href="https://jnwebdesign.com/">JN Design</a> teki portfolioonsa. Kohteet, luvut ja aikataulut ovat keksittyjä. Kuvat: Unsplash.</p>
+</footer>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
