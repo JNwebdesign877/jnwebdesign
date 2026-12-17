@@ -11,7 +11,7 @@ $domain = 'https://jnwebdesign.com/'
 
 $langs = @('en', 'fi', 'sv')
 $default = 'en'
-$pages = @('index', 'work', 'services', 'about', 'contact')
+$pages = @('index', 'work', 'services', 'about', 'contact', 'check')
 
 function Read-Text($path) { [IO.File]::ReadAllText($path, $utf8) }
 
@@ -39,7 +39,7 @@ function Get-LangPath($lang) { if ($lang -eq $default) { '' } else { "$lang/" } 
 
 # Which look each page gets. Home, work and packages (services) have their own scroll scenes;
 # the other pages use the light paper look and also load the older content styles.
-$views = @{ index = 'home'; work = 'work'; services = 'pk' }
+$views = @{ index = 'home'; work = 'work'; services = 'pk'; check = 'check' }
 function Get-View($page) { if ($views.ContainsKey($page)) { $views[$page] } else { 'plain' } }
 function Get-PageCss($page, $base) { if ((Get-View $page) -eq 'plain') { "  <link rel=""stylesheet"" href=""$($base)assets/css/style.css"">`n" } else { '' } }
 
@@ -81,7 +81,7 @@ foreach ($lang in $langs) {
     $v['base']  = $base
     $v['title'] = $s["t_$page"]
     $v['desc']  = $s["d_$page"]
-    foreach ($p in 'work','services','about','contact') { $v["cur_$p"] = if ($p -eq $page) { ' aria-current="page"' } else { '' } }
+    foreach ($p in 'work','services','about','contact','check') { $v["cur_$p"] = if ($p -eq $page) { ' aria-current="page"' } else { '' } }
     foreach ($l in $langs) {
       $v["href_$l"]    = $base + (Get-LangPath $l) + $file
       $v["abs_$l"]     = $domain + (Get-LangPath $l) + $(if ($page -eq 'index') { '' } else { $file })
@@ -121,7 +121,7 @@ foreach ($p in $landing.pages) {
   $v['base']  = '../'
   $v['title'] = $p.t
   $v['desc']  = $p.d
-  foreach ($q in 'work','services','about','contact') { $v["cur_$q"] = '' }
+  foreach ($q in 'work','services','about','contact','check') { $v["cur_$q"] = '' }
   $v['href_fi'] = $file
   $v['href_en'] = '../services.html'
   $v['href_sv'] = '../sv/services.html'
