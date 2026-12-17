@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Google tag -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-56Q3VSSV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Free website check | JN design</title>
+  <meta name="description" content="Check for free how fast your business website is on a phone, whether Google can find it and whether it is secure. Results in about 20 seconds.">
+  <meta name="author" content="Julius Nordman">
+  <meta name="theme-color" content="#0a1024">
+  <link rel="canonical" href="https://jnwebdesign.com/check.html">
+  <link rel="alternate" hreflang="fi" href="https://jnwebdesign.com/fi/check.html">
+  <link rel="alternate" hreflang="sv" href="https://jnwebdesign.com/sv/check.html">
+  <link rel="alternate" hreflang="en" href="https://jnwebdesign.com/check.html">
+  <link rel="alternate" hreflang="x-default" href="https://jnwebdesign.com/check.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JN design">
+  <meta property="og:title" content="Free website check | JN design">
+  <meta property="og:description" content="Check for free how fast your business website is on a phone, whether Google can find it and whether it is secure. Results in about 20 seconds.">
+  <meta property="og:url" content="https://jnwebdesign.com/check.html">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:image" content="https://jnwebdesign.com/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="JN design">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png?v=2">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png?v=2">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Schibsted+Grotesk:wght@400;500;600&family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/motion.css">
+  <script>
+    /* Reduced motion shows every scene at rest. Add ?motion=1 to the URL to force animation on (kept for this tab).
+       A page reached through the blue page wipe starts covered, then the wipe lifts. */
+    (function (root) {
+      var force = /[?&]motion=1\b/.test(location.search);
+      try {
+        if (force) sessionStorage.setItem('jn-motion', '1');
+        else force = sessionStorage.getItem('jn-motion') === '1';
+        if (sessionStorage.getItem('jn-wipe')) { root.classList.add('wiping'); sessionStorage.removeItem('jn-wipe'); }
+      } catch (e) {}
+      if (!force && window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('rm');
+    })(document.documentElement);
+  </script>
+</head>
+<body class="page-check v-check">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="bar" id="bar"></div>
+  <div class="cur" id="cur"></div><div class="ring" id="ring" data-drag="Drag" data-open="Open" data-hi="Hi!"><b id="ringT"></b></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <nav class="k-nav band" aria-label="Menu"><div class="sh-wrap">
+    <a class="logo" href="index.html" aria-label="JN design, home"><img src="assets/img/jn-logo-small.png" width="480" height="65" alt="JN design"></a>
+    <div class="k-links"><a href="index.html">Home</a><a href="work.html">Work</a><a href="services.html">Packages</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+    <div class="k-navr">
+      <a class="hmail" href="mailto:julius.nordman@jnwebdesign.com" aria-label="Email julius.nordman@jnwebdesign.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span>julius.nordman@jnwebdesign.com</span></a>
+      <div class="lng" aria-label="Language"><a href="check.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="fi/check.html" hreflang="fi" lang="fi">FI</a><a href="sv/check.html" hreflang="sv" lang="sv">SV</a></div>
+      <a class="k-btn" href="contact.html">Get a quote</a>
+    </div>
+  </div></nav>
+
+  <main id="main">
+    <section class="ck band" id="ck" data-key="" data-locale="en">
+      <div class="wrap ck-top">
+        <h1 class="ck-h">How good is your website?</h1>
+        <p class="ck-lead">Type in your business website address. In about 20 seconds you get a plain verdict on phone speed, how it works on mobile, how Google sees it and security.</p>
+
+        <form class="ck-form" id="ckForm" novalidate>
+          <label class="visually-hidden" for="ckUrl">Your website address</label>
+          <div class="ck-field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.8 5.8 3.8 9s-1.2 6.2-3.8 9c-2.6-2.8-3.8-5.8-3.8-9S9.4 5.8 12 3Z"/></svg>
+            <input id="ckUrl" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="e.g. yourbusiness.com" aria-describedby="ckMsg">
+            <button class="btn b-blue ck-go" id="ckGo" type="submit"><span>Check</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <p class="ck-msg" id="ckMsg" role="status" aria-live="polite"></p>
+        </form>
+        <ul class="ck-notes">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Free, no sign-up</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Measured by Google PageSpeed</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Nothing is saved</li>
+        </ul>
+        <p class="ck-nosite">No website yet? <a href="services.html">One-page site from €350<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></p>
+      </div>
+
+      <div class="wrap ck-out" id="ckOut" hidden>
+        <div class="ck-phone" aria-hidden="true">
+          <div class="ck-screen"><img id="ckShot" alt="" width="412" height="823"><i class="ck-scan"></i></div>
+        </div>
+
+        <div class="ck-panel">
+          <div class="ck-wait" id="ckWait">
+            <p class="ck-site" id="ckSiteW"></p>
+            <ol class="ck-steps">
+              <li data-at="0">Opening your site at phone size</li>
+              <li data-at="5">Measuring speed on a mobile connection</li>
+              <li data-at="14">Checking the Google basics</li>
+              <li data-at="22">Adding up the score</li>
+            </ol>
+            <p class="ck-time"><span id="ckSec">0</span> s · usually 15–30 seconds</p>
+          </div>
+
+          <div class="ck-res" id="ckRes" hidden>
+            <p class="ck-site" id="ckSite"></p>
+            <div class="ck-score">
+              <p class="ck-num"><b id="ckNum">0</b><span>/100</span></p>
+              <div>
+                <p class="ck-verdict" id="ckVerdict"></p>
+                <p class="ck-sum" id="ckSum"></p>
+              </div>
+            </div>
+            <ul class="ck-rows" id="ckRows"></ul>
+            <p class="ck-src">Measured with Google PageSpeed Insights, mobile. Scores vary a little from run to run.</p>
+          </div>
+
+          <div class="ck-err" id="ckErr" hidden>
+            <h2 id="ckErrH" tabindex="-1"></h2>
+            <p id="ckErrT"></p>
+            <div class="ck-acts">
+              <a class="btn b-blue" id="ckErrMail" href="mailto:julius.nordman@jnwebdesign.com">Send me the address</a>
+              <button class="btn b-ghost" type="button" id="ckRetry">Try again</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="ck-offer" id="ckOffer" hidden>
+          <h2 id="ckOfferH"></h2>
+          <p>A new, fast website from €350, ready in a day. I make a free mockup first, so you see the result before you decide anything.</p>
+          <div class="ck-acts">
+            <a class="btn b-blue" id="ckMock" href="contact.html">Ask for a free mockup<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="ck-mail" href="mailto:julius.nordman@jnwebdesign.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>julius.nordman@jnwebdesign.com</a>
+          </div>
+          <p class="ck-again"><button type="button" id="ckAgain">Check another site</button><button type="button" id="ckCopy" data-done="Link copied">Copy link to this result</button></p>
+        </aside>
+      </div>
+
+      <script type="application/json" id="ckText">{"invalid":"Type the address like yourbusiness.com","checking":"Checking…","good":"In good shape","ok":"Room to improve","bad":"Needs fixing","sum_good":"Your site is fast and the basics are in place.","sum_ok":"Your site works, but a few things cost you visitors and visibility on Google.","sum_bad":"Some things on your site are costing you customers. The good news: they are easy to fix.","offer_good":"Want it even better?","offer_bad":"Want this fixed?","speed":"Speed on a phone","speed_t":"The main content shows after {s} seconds. A good time is under 2.5 seconds.","phone":"Works on a phone","phone_ok":"The page fits the phone screen.","phone_bad":"The page does not fit the phone screen, so people have to zoom to read.","google":"Found on Google","google_ok":"Title, description and the other basics are in place.","google_bad":"To fix: {list}.","secure":"Secure connection","secure_ok":"The connection is encrypted (https) and browsers show the lock.","secure_bad":"The connection is not encrypted. Browsers may warn visitors, and Google prefers secure sites.","yes":"OK","no":"Missing","a_title":"the page has no title","a_desc":"no description for search results","a_crawl":"the page is blocked from Google","a_status":"the page returns an error code","a_alt":"images have no text descriptions","a_links":"link texts are unclear","e_site_h":"The site would not open","e_site_t":"Google could not open {url}. Check that the address is right, or send it to me and I will look at it myself.","e_busy_h":"The check is busy right now","e_busy_t":"Google's measuring service did not answer just now. Try again in a moment, or send me the address and I will check it myself and reply the same day.","mail_subject":"Website check: {url}","prefill":"Hi! I checked my site {url} and it scored {score}/100. I would like a free mockup of a new site."}</script>
+    </section>
+    <script src="assets/js/check.js" defer></script>
+  </main>
+
+  <footer class="sfoot band">
+    <div class="sh-wrap">
+      <div class="brand">
+        <img src="assets/img/jn-logo-large.png" width="720" height="193" alt="JN design">
+        <p>Clear websites for small businesses, from Helsinki.</p>
+        <div class="lng" aria-label="Language"><a href="check.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="fi/check.html" hreflang="fi" lang="fi">FI</a><a href="sv/check.html" hreflang="sv" lang="sv">SV</a></div>
+      </div>
+      <div>
+        <b>Pages</b>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="work.html">Work</a></li>
+          <li><a href="services.html">Packages</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="check.html" aria-current="page">Website check</a></li>
+        </ul>
+      </div>
+      <div>
+        <b>Contact</b>
+        <ul>
+          <li><a href="mailto:julius.nordman@jnwebdesign.com">julius.nordman@jnwebdesign.com</a></li>
+          <li><a href="tel:+358452249789">+358 45 224 9789</a></li>
+          <li>Helsinki, Finland</li>
+        </ul>
+      </div>
+      <div class="sfoot-bot"><span>© 2026 JN design, Julius Nordman</span><span>Designed and coded in Helsinki.</span></div>
+    </div>
+  </footer>
+
+  <button class="menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu" data-open="Open menu" data-close="Close menu"><span></span><span></span></button>
+  <div class="menu" id="menu" hidden>
+    <nav class="menu-in band" aria-label="Menu">
+      <a href="index.html">Home</a><a href="work.html">Work</a><a href="services.html">Packages</a><a href="about.html">About</a><a href="contact.html">Contact</a><a class="menu-sm" href="check.html">Website check</a>
+    </nav>
+    <div class="menu-foot band">
+      <div class="lng" aria-label="Language"><a href="check.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="fi/check.html" hreflang="fi" lang="fi">FI</a><a href="sv/check.html" hreflang="sv" lang="sv">SV</a></div>
+      <a class="lmail" href="mailto:julius.nordman@jnwebdesign.com">julius.nordman@jnwebdesign.com</a>
+      <a href="tel:+358452249789">+358 45 224 9789</a>
+    </div>
+  </div>
+  <a class="mailpill" id="pill" href="mailto:julius.nordman@jnwebdesign.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span class="lg">julius.nordman@jnwebdesign.com</span><span class="sh">Email me</span></a>
+  <div class="wipe" id="wipe" aria-hidden="true"><img src="assets/img/jn-logo-large-mono.png" width="840" height="225" alt=""></div>
+
+  <script src="assets/js/motion.js"></script>
+</body>
+</html>

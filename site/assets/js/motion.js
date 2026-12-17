@@ -349,6 +349,10 @@ if (form) {
   /* "Get a quote" on the packages page arrives as ?package=2 */
   const pkg = new URLSearchParams(location.search).get('package');
   if (pkg && select.querySelector('option[value="' + pkg + '"]')) select.value = pkg;
+  /* "Ask for a free mockup" on the website check arrives as ?site=...&msg=... (a redesign request with the result filled in) */
+  const qs = new URLSearchParams(location.search), preMsg = qs.get('msg');
+  if (qs.get('site') && !pkg) select.value = '4';
+  if (preMsg) document.getElementById('f-msg').value = preMsg.slice(0, 600);
   const errorFor = input => input.validity.valueMissing ? d.errReq : input.validity.typeMismatch ? d.errEmail : '';
   const check = input => {
     const field = input.closest('.field'), msg = errorFor(input);

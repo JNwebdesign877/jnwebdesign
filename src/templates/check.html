@@ -1,0 +1,76 @@
+    <section class="ck band" id="ck" data-key="{{psi_api_key}}" data-locale="{{html_lang}}">
+      <div class="wrap ck-top">
+        <h1 class="ck-h">{{ck_h1}}</h1>
+        <p class="ck-lead">{{ck_lead}}</p>
+
+        <form class="ck-form" id="ckForm" novalidate>
+          <label class="visually-hidden" for="ckUrl">{{ck_label}}</label>
+          <div class="ck-field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.8 5.8 3.8 9s-1.2 6.2-3.8 9c-2.6-2.8-3.8-5.8-3.8-9S9.4 5.8 12 3Z"/></svg>
+            <input id="ckUrl" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="{{ck_placeholder}}" aria-describedby="ckMsg">
+            <button class="btn b-blue ck-go" id="ckGo" type="submit"><span>{{ck_btn}}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <p class="ck-msg" id="ckMsg" role="status" aria-live="polite"></p>
+        </form>
+        <ul class="ck-notes">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>{{ck_note1}}</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>{{ck_note2}}</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>{{ck_note3}}</li>
+        </ul>
+        <p class="ck-nosite">{{ck_nosite}} <a href="services.html">{{ck_nosite_link}}<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></p>
+      </div>
+
+      <div class="wrap ck-out" id="ckOut" hidden>
+        <div class="ck-phone" aria-hidden="true">
+          <div class="ck-screen"><img id="ckShot" alt="" width="412" height="823"><i class="ck-scan"></i></div>
+        </div>
+
+        <div class="ck-panel">
+          <div class="ck-wait" id="ckWait">
+            <p class="ck-site" id="ckSiteW"></p>
+            <ol class="ck-steps">
+              <li data-at="0">{{ck_step1}}</li>
+              <li data-at="5">{{ck_step2}}</li>
+              <li data-at="14">{{ck_step3}}</li>
+              <li data-at="22">{{ck_step4}}</li>
+            </ol>
+            <p class="ck-time"><span id="ckSec">0</span> s · {{ck_wait_note}}</p>
+          </div>
+
+          <div class="ck-res" id="ckRes" hidden>
+            <p class="ck-site" id="ckSite"></p>
+            <div class="ck-score">
+              <p class="ck-num"><b id="ckNum">0</b><span>/100</span></p>
+              <div>
+                <p class="ck-verdict" id="ckVerdict"></p>
+                <p class="ck-sum" id="ckSum"></p>
+              </div>
+            </div>
+            <ul class="ck-rows" id="ckRows"></ul>
+            <p class="ck-src">{{ck_source}}</p>
+          </div>
+
+          <div class="ck-err" id="ckErr" hidden>
+            <h2 id="ckErrH" tabindex="-1"></h2>
+            <p id="ckErrT"></p>
+            <div class="ck-acts">
+              <a class="btn b-blue" id="ckErrMail" href="mailto:julius.nordman@jnwebdesign.com">{{ck_err_mail}}</a>
+              <button class="btn b-ghost" type="button" id="ckRetry">{{ck_retry}}</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="ck-offer" id="ckOffer" hidden>
+          <h2 id="ckOfferH"></h2>
+          <p>{{ck_offer_t}}</p>
+          <div class="ck-acts">
+            <a class="btn b-blue" id="ckMock" href="contact.html">{{ck_offer_btn}}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="ck-mail" href="mailto:julius.nordman@jnwebdesign.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>julius.nordman@jnwebdesign.com</a>
+          </div>
+          <p class="ck-again"><button type="button" id="ckAgain">{{ck_again}}</button><button type="button" id="ckCopy" data-done="{{ck_copied}}">{{ck_copy}}</button></p>
+        </aside>
+      </div>
+
+      <script type="application/json" id="ckText">{"invalid":"{{ck_e_invalid}}","checking":"{{ck_checking}}","good":"{{ck_v_good}}","ok":"{{ck_v_ok}}","bad":"{{ck_v_bad}}","sum_good":"{{ck_sum_good}}","sum_ok":"{{ck_sum_ok}}","sum_bad":"{{ck_sum_bad}}","offer_good":"{{ck_offer_good}}","offer_bad":"{{ck_offer_bad}}","speed":"{{ck_r_speed}}","speed_t":"{{ck_r_speed_t}}","phone":"{{ck_r_phone}}","phone_ok":"{{ck_r_phone_ok}}","phone_bad":"{{ck_r_phone_bad}}","google":"{{ck_r_google}}","google_ok":"{{ck_r_google_ok}}","google_bad":"{{ck_r_google_bad}}","secure":"{{ck_r_secure}}","secure_ok":"{{ck_r_secure_ok}}","secure_bad":"{{ck_r_secure_bad}}","yes":"{{ck_yes}}","no":"{{ck_no}}","a_title":"{{ck_a_title}}","a_desc":"{{ck_a_desc}}","a_crawl":"{{ck_a_crawl}}","a_status":"{{ck_a_status}}","a_alt":"{{ck_a_alt}}","a_links":"{{ck_a_links}}","e_site_h":"{{ck_e_site_h}}","e_site_t":"{{ck_e_site_t}}","e_busy_h":"{{ck_e_busy_h}}","e_busy_t":"{{ck_e_busy_t}}","mail_subject":"{{ck_mail_subject}}","prefill":"{{ck_prefill}}"}</script>
+    </section>
+    <script src="{{base}}assets/js/check.js" defer></script>
