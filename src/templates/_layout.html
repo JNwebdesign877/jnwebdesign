@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Schibsted+Grotesk:wght@400;500;600&family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
-{{page_css}}  <link rel="stylesheet" href="{{base}}assets/css/motion.css?v=20261217">
+{{page_css}}  <link rel="stylesheet" href="{{base}}assets/css/motion.css?v=20261219">
   <script>
     /* Reduced motion shows every scene at rest. Add ?motion=1 to the URL to force animation on (kept for this tab).
        A page reached through the blue page wipe starts covered, then the wipe lifts. */
@@ -78,6 +78,7 @@
           <li><a href="services.html">{{nav_services}}</a></li>
           <li><a href="about.html">{{nav_about}}</a></li>
           <li><a href="contact.html">{{nav_contact}}</a></li>
+          <li><a href="build.html"{{cur_build}}>{{nav_build}}</a></li>
           <li><a href="check.html"{{cur_check}}>{{nav_check}}</a></li>{{footer_lp}}
         </ul>
       </div>
@@ -96,7 +97,7 @@
   <button class="menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="{{menu_open}}" data-open="{{menu_open}}" data-close="{{menu_close}}"><span></span><span></span></button>
   <div class="menu" id="menu" hidden>
     <nav class="menu-in band" aria-label="{{menu}}">
-      <a href="index.html">{{nav_home}}</a><a href="work.html">{{nav_work}}</a><a href="services.html">{{nav_services}}</a><a href="about.html">{{nav_about}}</a><a href="contact.html">{{nav_contact}}</a><a class="menu-sm" href="check.html">{{nav_check}}</a>
+      <a href="index.html">{{nav_home}}</a><a href="work.html">{{nav_work}}</a><a href="services.html">{{nav_services}}</a><a href="about.html">{{nav_about}}</a><a href="contact.html">{{nav_contact}}</a><a class="menu-sm" href="build.html">{{nav_build}}</a><a class="menu-sm" href="check.html">{{nav_check}}</a>
     </nav>
     <div class="menu-foot band">
       <div class="lng" aria-label="{{lang_label}}"><a href="{{href_en}}" hreflang="en" lang="en"{{curlang_en}}>EN</a><a href="{{href_fi}}" hreflang="fi" lang="fi"{{curlang_fi}}>FI</a><a href="{{href_sv}}" hreflang="sv" lang="sv"{{curlang_sv}}>SV</a></div>
@@ -107,6 +108,6 @@
   <a class="mailpill" id="pill" href="mailto:julius.nordman@jnwebdesign.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span class="lg">julius.nordman@jnwebdesign.com</span><span class="sh">{{mail_short}}</span></a>
   <div class="wipe" id="wipe" aria-hidden="true"><img src="{{base}}assets/img/jn-logo-large-mono.png" width="840" height="225" alt=""></div>
 
-  <script src="{{base}}assets/js/motion.js?v=20261217"></script>
+  <script src="{{base}}assets/js/motion.js?v=20261219"></script>
 {{analytics}}</body>
 </html>

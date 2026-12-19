@@ -1,0 +1,100 @@
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap">
+    <section class="bd band" id="bd" data-lang="{{html_lang}}" data-base="{{base}}">
+      <div class="wrap bd-grid">
+        <div class="bd-panel" id="bdPanel">
+          <header class="bd-head">
+            <h1 class="bd-h" aria-label="{{bd_h1_a}} {{bd_h1_b}}"><span aria-hidden="true">{{bd_h1_a}}</span> <span class="serif" aria-hidden="true">{{bd_h1_b}}</span></h1>
+            <p class="bd-lead">{{bd_lead}}</p>
+          </header>
+
+          <fieldset class="bd-step bd-s1">
+            <legend class="bd-lg"><i>1</i>{{bd_s1}}</legend>
+            <div class="bd-tiles" id="bdTiles">
+              <button type="button" class="bd-tile" data-b="cafe" aria-pressed="false"><img src="{{base}}demos/paahto/assets/img/latte-900.jpg" width="900" height="1350" alt=""><span>{{bd_b_cafe}}</span></button>
+              <button type="button" class="bd-tile" data-b="salon" aria-pressed="false"><img src="{{base}}demos/kiehkura/assets/img/honey-600.jpg" width="600" height="750" alt=""><span>{{bd_b_salon}}</span></button>
+              <button type="button" class="bd-tile" data-b="reno" aria-pressed="false"><img src="{{base}}demos/vesala/assets/img/hero-900.jpg" width="900" height="720" alt=""><span>{{bd_b_reno}}</span></button>
+              <button type="button" class="bd-tile" data-b="acc" aria-pressed="false"><img src="{{base}}demos/tase/assets/img/meeting-900.jpg" width="900" height="692" alt=""><span>{{bd_b_acc}}</span></button>
+              <button type="button" class="bd-tile" data-b="rest" aria-pressed="false"><img src="{{base}}demos/holvi/assets/img/fire-900.jpg" width="900" height="1125" alt=""><span>{{bd_b_rest}}</span></button>
+            </div>
+          </fieldset>
+
+          <div class="bd-more" id="bdMore" hidden>
+            <fieldset class="bd-step">
+              <legend class="bd-lg"><i>2</i>{{bd_s2}}</legend>
+              <label class="bd-l" for="bdName">{{bd_name_l}}</label>
+              <input class="bd-in" id="bdName" type="text" maxlength="28" autocomplete="organization" spellcheck="false" data-eg="{{bd_eg}}">
+              <p class="bd-l" id="bdColL">{{bd_colour}}</p>
+              <div class="bd-sw" id="bdSw" role="radiogroup" aria-labelledby="bdColL">
+                <button type="button" role="radio" style="--c:#2f55e0" data-c="#2f55e0" aria-label="Cobalt"></button>
+                <button type="button" role="radio" style="--c:#c23b2a" data-c="#c23b2a" aria-label="Red"></button>
+                <button type="button" role="radio" style="--c:#c8902e" data-c="#c8902e" aria-label="Honey"></button>
+                <button type="button" role="radio" style="--c:#2f6b4f" data-c="#2f6b4f" aria-label="Forest"></button>
+                <button type="button" role="radio" style="--c:#1f6f78" data-c="#1f6f78" aria-label="Teal"></button>
+                <button type="button" role="radio" style="--c:#7a3e6e" data-c="#7a3e6e" aria-label="Plum"></button>
+                <label class="bd-own" title="{{bd_custom}}"><input type="color" id="bdOwn" value="#e0603a" aria-label="{{bd_custom}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></label>
+              </div>
+              <p class="bd-l" id="bdMoodL">{{bd_mood}}</p>
+              <div class="bd-seg" id="bdMood" role="radiogroup" aria-labelledby="bdMoodL">
+                <button type="button" role="radio" data-m="calm"><b class="m-calm">Aa</b>{{bd_calm}}</button>
+                <button type="button" role="radio" data-m="bold"><b class="m-bold">Aa</b>{{bd_bold}}</button>
+                <button type="button" role="radio" data-m="playful"><b class="m-playful">Aa</b>{{bd_playful}}</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="bd-step">
+              <legend class="bd-lg"><i>3</i>{{bd_s3}}</legend>
+              <p class="bd-l">{{bd_pages}} <span class="bd-note">{{bd_home_inc}}</span></p>
+              <div class="bd-chk" id="bdPages"></div>
+              <p class="bd-l">{{bd_langs}}</p>
+              <div class="bd-chk" id="bdLangs">
+                <label><input type="checkbox" value="fi"><span>Suomi</span></label>
+                <label><input type="checkbox" value="en"><span>English</span></label>
+                <label><input type="checkbox" value="sv"><span>Svenska</span></label>
+                <label><input type="checkbox" value="et"><span>Eesti</span></label>
+                <label><input type="checkbox" value="ru"><span>Русский</span></label>
+              </div>
+            </fieldset>
+
+            <div class="bd-total" id="bdTotal">
+              <div class="bd-price">
+                <p class="bd-tl">{{bd_total}} · <span id="bdLangN"></span></p>
+                <p class="bd-num" id="bdNum" aria-live="polite">{{pk1_price}}</p>
+              </div>
+              <button type="button" class="btn b-blue" id="bdGet">{{bd_get}}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              <p class="bd-fixed">{{bd_fixed}}</p>
+            </div>
+
+            <form class="bd-step bd-send" id="bdForm" action="https://api.web3forms.com/submit" method="POST" novalidate hidden>
+              <!-- Web3Forms sends each build to Julius's email. The access key is public by design. -->
+              <h2 class="bd-lg" id="bdS4" tabindex="-1"><i>4</i>{{bd_s4}}</h2>
+              <p class="bd-s4t">{{bd_s4_t}}</p>
+              <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <label class="bd-l" for="bdContact">{{bd_contact_l}}</label>
+              <input class="bd-in" id="bdContact" name="contact" type="text" inputmode="email" autocomplete="email" placeholder="{{bd_contact_ph}}" aria-describedby="bdMsg" required>
+              <label class="bd-l" for="bdWho">{{bd_yourname_l}}</label>
+              <input class="bd-in" id="bdWho" name="name" type="text" autocomplete="name">
+              <button class="btn b-blue bd-go" type="submit" id="bdSend">{{bd_send}}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              <p class="bd-msg" id="bdMsg" role="status" aria-live="polite"></p>
+              <p class="bd-priv">{{f_privacy}}</p>
+            </form>
+
+            <div class="bd-done" id="bdDone" hidden>
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="m14 24.5 7 7L34 17"/></svg>
+              <h2 id="bdDoneH" tabindex="-1">{{bd_sent_h}}</h2>
+              <p>{{bd_sent_t}}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bd-stage" id="bdStage" aria-label="{{bd_preview_label}}" role="img">
+          <div class="bd-rig" id="bdRig">
+            <div class="bd-lid" id="bdLid"><div class="bd-screen" id="bdScreen"><div class="glare"></div></div></div>
+            <div class="base"></div>
+          </div>
+          <p class="bd-hint">{{bd_hint}}</p>
+        </div>
+      </div>
+
+      <script type="application/json" id="bdText">{"key":"{{web3forms_key}}","lang1":"{{bd_lang_one}}","langn":"{{bd_lang_many}}","err":"{{bd_err_contact}}","sending":"{{bd_sending}}","fail":"{{bd_fail}}","types":{"cafe":"{{bd_b_cafe}}","salon":"{{bd_b_salon}}","reno":"{{bd_b_reno}}","acc":"{{bd_b_acc}}","rest":"{{bd_b_rest}}"},"moods":{"calm":"{{bd_calm}}","bold":"{{bd_bold}}","playful":"{{bd_playful}}"}}</script>
+    </section>
+    <script src="{{base}}assets/js/build.js?v=20261219" defer></script>
