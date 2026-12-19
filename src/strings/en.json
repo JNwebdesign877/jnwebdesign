@@ -331,7 +331,7 @@
   "bd_total": "Your price",
   "bd_lang_one": "1 language",
   "bd_lang_many": "languages",
-  "bd_fixed": "Fixed price, in writing before I start.",
+  "bd_fixed": "Only the number of languages changes the price. Fixed, in writing before I start.",
   "bd_get": "Get this site",
   "bd_s4": "Where should I send it?",
   "bd_s4_t": "Leave your email or phone number and I’ll get back to you with your site, usually the same day.",
@@ -345,6 +345,8 @@
   "bd_err_contact": "Type an email address or a phone number so I can reach you.",
   "bd_fail": "That didn’t send. Try again, or email me at julius.nordman@jnwebdesign.com.",
   "bd_preview_label": "Live preview of your new website",
-  "bd_hint": "A quick preview. Your real site is built by hand.",
-  "bd_cta": "Build your site in 30 seconds"
+  "bd_hint": "This is a preview of how your site could look. Click its menu to look around. Your real site is built by hand.",
+  "bd_cta": "Build your site in 30 seconds",
+  "bd_badge": "Preview",
+  "bd_scale_label": "What changes the price"
 }

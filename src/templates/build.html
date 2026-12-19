@@ -61,6 +61,11 @@
                 <p class="bd-num" id="bdNum" aria-live="polite">{{pk1_price}}</p>
               </div>
               <button type="button" class="btn b-blue" id="bdGet">{{bd_get}}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              <ol class="bd-scale" id="bdScale" aria-label="{{bd_scale_label}}">
+                <li data-n="1"><span>{{bd_lang_one}}</span><b data-p="350"></b></li>
+                <li data-n="2"><span>2 {{bd_lang_many}}</span><b data-p="550"></b></li>
+                <li data-n="3"><span>3+ {{bd_lang_many}}</span><b data-p="800"></b></li>
+              </ol>
               <p class="bd-fixed">{{bd_fixed}}</p>
             </div>
 
@@ -86,9 +91,9 @@
           </div>
         </div>
 
-        <div class="bd-stage" id="bdStage" aria-label="{{bd_preview_label}}" role="img">
+        <div class="bd-stage" id="bdStage" aria-label="{{bd_preview_label}}" role="region">
           <div class="bd-rig" id="bdRig">
-            <div class="bd-lid" id="bdLid"><div class="bd-screen" id="bdScreen"><div class="glare"></div></div></div>
+            <div class="bd-lid" id="bdLid"><div class="bd-screen" id="bdScreen"><div class="glare"></div><p class="bd-badge" aria-hidden="true"><i></i>{{bd_badge}}</p></div></div>
             <div class="base"></div>
           </div>
           <p class="bd-hint">{{bd_hint}}</p>

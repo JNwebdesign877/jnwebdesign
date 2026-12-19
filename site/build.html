@@ -133,7 +133,12 @@
                 <p class="bd-num" id="bdNum" aria-live="polite">€350</p>
               </div>
               <button type="button" class="btn b-blue" id="bdGet">Get this site<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-              <p class="bd-fixed">Fixed price, in writing before I start.</p>
+              <ol class="bd-scale" id="bdScale" aria-label="What changes the price">
+                <li data-n="1"><span>1 language</span><b data-p="350"></b></li>
+                <li data-n="2"><span>2 languages</span><b data-p="550"></b></li>
+                <li data-n="3"><span>3+ languages</span><b data-p="800"></b></li>
+              </ol>
+              <p class="bd-fixed">Only the number of languages changes the price. Fixed, in writing before I start.</p>
             </div>
 
             <form class="bd-step bd-send" id="bdForm" action="https://api.web3forms.com/submit" method="POST" novalidate hidden>
@@ -158,12 +163,12 @@
           </div>
         </div>
 
-        <div class="bd-stage" id="bdStage" aria-label="Live preview of your new website" role="img">
+        <div class="bd-stage" id="bdStage" aria-label="Live preview of your new website" role="region">
           <div class="bd-rig" id="bdRig">
-            <div class="bd-lid" id="bdLid"><div class="bd-screen" id="bdScreen"><div class="glare"></div></div></div>
+            <div class="bd-lid" id="bdLid"><div class="bd-screen" id="bdScreen"><div class="glare"></div><p class="bd-badge" aria-hidden="true"><i></i>Preview</p></div></div>
             <div class="base"></div>
           </div>
-          <p class="bd-hint">A quick preview. Your real site is built by hand.</p>
+          <p class="bd-hint">This is a preview of how your site could look. Click its menu to look around. Your real site is built by hand.</p>
         </div>
       </div>
 

@@ -331,7 +331,7 @@
   "bd_total": "Hintasi",
   "bd_lang_one": "1 kieli",
   "bd_lang_many": "kieltä",
-  "bd_fixed": "Kiinteä hinta, kirjallisena ennen kuin aloitan.",
+  "bd_fixed": "Hintaan vaikuttaa vain kielten määrä. Kiinteä hinta, kirjallisena ennen kuin aloitan.",
   "bd_get": "Haluan nämä sivut",
   "bd_s4": "Minne lähetän sen?",
   "bd_s4_t": "Jätä sähköpostisi tai puhelinnumerosi, niin palaan asiaan sivujesi kanssa, yleensä samana päivänä.",
@@ -345,6 +345,8 @@
   "bd_err_contact": "Kirjoita sähköposti tai puhelinnumero, jotta saan sinuun yhteyden.",
   "bd_fail": "Lähetys epäonnistui. Yritä uudelleen tai lähetä sähköpostia osoitteeseen julius.nordman@jnwebdesign.com.",
   "bd_preview_label": "Esikatselu uusista kotisivuistasi",
-  "bd_hint": "Nopea esikatselu. Oikeat sivusi teen käsin.",
-  "bd_cta": "Rakenna sivusi 30 sekunnissa"
+  "bd_hint": "Tämä on esikatselu siitä, miltä sivusi voisivat näyttää. Klikkaa sen valikkoa ja katsele. Oikeat sivusi teen käsin.",
+  "bd_cta": "Rakenna sivusi 30 sekunnissa",
+  "bd_badge": "Esikatselu",
+  "bd_scale_label": "Mikä vaikuttaa hintaan"
 }

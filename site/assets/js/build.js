@@ -87,8 +87,8 @@ const siteHTML = (lang, fresh) => {
   const b = B[S.b], w = L[lang], nm = esc(nameOf());
   const ord = b.pages.filter(k => S.pages.includes(k));
   const lng = S.langs.map(l => `<span${l === lang ? ' class="on"' : ''}>${l.toUpperCase()}</span>`).join('');
-  return `<header class="ms-nav"><b class="ms-logo" data-nm>${nm}</b><nav><span class="on">${esc(w.home)}</span>${ord.map(k => `<span${fresh === k ? ' class="new"' : ''}>${esc(w[k])}</span>`).join('')}</nav>${S.langs.length > 1 ? `<div class="ms-lng">${lng}</div>` : ''}<span class="ms-btn">${esc(b.cta[lang])}</span></header>
-  <section class="ms-hero"><div class="ms-ph"><img src="${img(b.hero)}" alt=""></div><div class="ms-ht"><p class="ms-type">${esc(b.type[lang])}</p><h1 data-nm>${nm}</h1><p class="ms-tag">${esc(b.tag[lang])}</p><span class="ms-btn">${esc(b.cta[lang])}${ICON.arrow}</span></div><div class="ms-stamp"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="msc" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs><text><textPath href="#msc">${esc(w.open)} · ${b.hrs} · ${esc(w.open)} · ${b.hrs} ·</textPath></text></svg></div></section>
+  return `<header class="ms-nav"><b class="ms-logo" data-nm>${nm}</b><nav><span class="on" data-go="top">${esc(w.home)}</span>${ord.map(k => `<span data-go="${k}"${fresh === k ? ' class="new"' : ''}>${esc(w[k])}</span>`).join('')}</nav>${S.langs.length > 1 ? `<div class="ms-lng">${lng}</div>` : ''}<span class="ms-btn">${esc(b.cta[lang])}</span></header>
+  <section class="ms-hero"><div class="ms-ph"><img src="${img(b.hero)}" alt=""></div><div class="ms-ht"><p class="ms-type">${esc(b.type[lang])}</p><h1 data-nm>${nm}</h1><p class="ms-tag">${esc(b.tag[lang])}</p><span class="ms-btn" data-go="first">${esc(b.cta[lang])}${ICON.arrow}</span></div><div class="ms-stamp"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="msc" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs><text><textPath href="#msc">${esc(w.open)} · ${b.hrs} · ${esc(w.open)} · ${b.hrs} ·</textPath></text></svg></div></section>
   ${ord.map(k => section(k, lang, fresh)).join('')}
   <footer class="ms-foot"><b data-nm>${nm}</b><span>${esc(b.addr)}</span><span>${esc(w.made)}</span></footer>`;
 };
@@ -121,6 +121,15 @@ const draw = (wipe, fresh) => {
     setTimeout(() => { old.remove(); nl.classList.remove('in', 'go'); }, 950);
   } else if (old) old.remove();
 };
+/* the preview's own menu works: click a page to scroll to it */
+const markNav = key => layer && layer.querySelectorAll('.ms-nav nav span').forEach(s => s.classList.toggle('on', s.dataset.go === key));
+screen.addEventListener('click', e => {
+  const t = e.target.closest('[data-go]'); if (!t || !layer) return;
+  const ms = layer.firstChild, go = t.dataset.go;
+  if (go === 'top') { setY(0); markNav('top'); return; }
+  const s = go === 'first' ? ms.querySelector('.ms-sec') : ms.querySelector(`.ms-sec[data-k="${go}"]`);
+  if (s) { setY(s.offsetTop - 84); markNav(s.dataset.k); }
+});
 screen.addEventListener('wheel', e => {
   if (!layer) return; const max = layer.firstChild.scrollHeight - vh();
   if ((e.deltaY < 0 && y <= 0) || (e.deltaY > 0 && y >= max)) return;
@@ -140,11 +149,13 @@ const syncLangs = () => langIns.forEach(i => { i.checked = S.langs.includes(i.va
 
 /* price: 1 language €350, 2 languages €550, 3 or more €800 */
 const priceFor = n => n >= 3 ? 800 : n === 2 ? 550 : 350;
-const num = $('#bdNum'), langN = $('#bdLangN');
+const num = $('#bdNum'), langN = $('#bdLangN'), scale = $$('#bdScale li');
+$$('#bdScale b').forEach(b => { b.textContent = new Intl.NumberFormat(LOC[pageLang], { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(+b.dataset.p); });
 let shown = 350, anim = 0;
 const showPrice = () => {
   const n = S.langs.length, to = priceFor(n);
   langN.textContent = n === 1 ? T.lang1 : n + ' ' + T.langn;
+  scale.forEach(li => li.classList.toggle('on', Math.min(3, n) === +li.dataset.n));
   const fmt = v => new Intl.NumberFormat(LOC[pageLang], { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(v);
   cancelAnimationFrame(anim);
   if (reduce || to === shown) { shown = to; num.textContent = fmt(to); return; }

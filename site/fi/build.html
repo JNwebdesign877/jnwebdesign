@@ -133,7 +133,12 @@
                 <p class="bd-num" id="bdNum" aria-live="polite">350 €</p>
               </div>
               <button type="button" class="btn b-blue" id="bdGet">Haluan nämä sivut<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-              <p class="bd-fixed">Kiinteä hinta, kirjallisena ennen kuin aloitan.</p>
+              <ol class="bd-scale" id="bdScale" aria-label="Mikä vaikuttaa hintaan">
+                <li data-n="1"><span>1 kieli</span><b data-p="350"></b></li>
+                <li data-n="2"><span>2 kieltä</span><b data-p="550"></b></li>
+                <li data-n="3"><span>3+ kieltä</span><b data-p="800"></b></li>
+              </ol>
+              <p class="bd-fixed">Hintaan vaikuttaa vain kielten määrä. Kiinteä hinta, kirjallisena ennen kuin aloitan.</p>
             </div>
 
             <form class="bd-step bd-send" id="bdForm" action="https://api.web3forms.com/submit" method="POST" novalidate hidden>
@@ -158,12 +163,12 @@
           </div>
         </div>
 
-        <div class="bd-stage" id="bdStage" aria-label="Esikatselu uusista kotisivuistasi" role="img">
+        <div class="bd-stage" id="bdStage" aria-label="Esikatselu uusista kotisivuistasi" role="region">
           <div class="bd-rig" id="bdRig">
-            <div class="bd-lid" id="bdLid"><div class="bd-screen" id="bdScreen"><div class="glare"></div></div></div>
+            <div class="bd-lid" id="bdLid"><div class="bd-screen" id="bdScreen"><div class="glare"></div><p class="bd-badge" aria-hidden="true"><i></i>Esikatselu</p></div></div>
             <div class="base"></div>
           </div>
-          <p class="bd-hint">Nopea esikatselu. Oikeat sivusi teen käsin.</p>
+          <p class="bd-hint">Tämä on esikatselu siitä, miltä sivusi voisivat näyttää. Klikkaa sen valikkoa ja katsele. Oikeat sivusi teen käsin.</p>
         </div>
       </div>
 

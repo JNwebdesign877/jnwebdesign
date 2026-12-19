@@ -331,7 +331,7 @@
   "bd_total": "Ditt pris",
   "bd_lang_one": "1 språk",
   "bd_lang_many": "språk",
-  "bd_fixed": "Fast pris, skriftligt innan jag börjar.",
+  "bd_fixed": "Bara antalet språk påverkar priset. Fast pris, skriftligt innan jag börjar.",
   "bd_get": "Jag vill ha sajten",
   "bd_s4": "Vart ska jag skicka den?",
   "bd_s4_t": "Lämna din e-post eller ditt telefonnummer så hör jag av mig med din sajt, oftast samma dag.",
@@ -345,6 +345,8 @@
   "bd_err_contact": "Skriv en e-postadress eller ett telefonnummer så att jag kan nå dig.",
   "bd_fail": "Det gick inte att skicka. Försök igen eller mejla mig på julius.nordman@jnwebdesign.com.",
   "bd_preview_label": "Förhandsvisning av din nya webbplats",
-  "bd_hint": "En snabb förhandsvisning. Din riktiga sajt bygger jag för hand.",
-  "bd_cta": "Bygg din sajt på 30 sekunder"
+  "bd_hint": "Det här är en förhandsvisning av hur din sajt kan se ut. Klicka i menyn och titta runt. Din riktiga sajt bygger jag för hand.",
+  "bd_cta": "Bygg din sajt på 30 sekunder",
+  "bd_badge": "Förhandsvisning",
+  "bd_scale_label": "Vad som påverkar priset"
 }
