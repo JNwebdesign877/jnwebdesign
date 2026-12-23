@@ -2,7 +2,7 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], calm = matchMedia('(prefers-reduced-motion:reduce)').matches, clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 
   // ---- photos, full size
-  const box = $('#box'), pics = $$('.rows .shot img'); let at = 0;
+  const box = $('#box'), pics = $$('.shot').sort((a, b) => a.dataset.i - b.dataset.i).map(b => $('img', b)); let at = 0;
   const show = i => { at = (i + pics.length) % pics.length; const p = pics[at], b = $('img', box); b.src = p.src.replace('-900.', '-1600.'); b.alt = p.alt; $('p', box).textContent = p.alt; $('span', box).textContent = `${at + 1} / ${pics.length}`; };
   $$('.shot').forEach(s => s.onclick = () => { show(+s.dataset.i); box.showModal(); });
   $$('[data-b]', box).forEach(b => b.onclick = () => +b.dataset.b ? show(at + +b.dataset.b) : box.close());
@@ -13,6 +13,63 @@
   // ---- "Pick dates" on phones, except where the calendar or the map needs the room
   const bar = $('.bar'), seen = new Set(); bar.hidden = false; const watch = new IntersectionObserver(e => { e.forEach(x => seen[x.isIntersecting ? 'add' : 'delete'](x.target)); bar.hidden = seen.size > 0; }); watch.observe($('#book')); watch.observe($('.mapbox'));
 
+  // ---- the menu gets a background once the first picture starts to leave
+  const head = $('.head'), solid = () => head.classList.toggle('solid', scrollY > 40); addEventListener('scroll', solid, { passive: true }); solid();
+  // ---- lamps go on: the pictures inside light up when they come into view, and the months fill in
+  if (!calm) { const on = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) { x.target.classList.add('on'); on.unobserve(x.target); } }), { threshold: .25 }); $$('.lamp,.year dl').forEach(x => { x.classList.add('off'); on.observe(x); }); }
+
+  // ---- falling snow outside, sparks from the fire inside; only while on screen
+  if (!calm) $$('.bits').forEach(c => {
+    const q = c.getContext('2d'), fire = c.dataset.bits === 'spark'; let w, h, raf = 0, last = 0, all = [];
+    const make = y => { const z = Math.random() ** 2; return fire ? { x: Math.random() * w, y: y ?? h + 5, r: .7 + z * 1.6, v: -(18 + Math.random() * 46), p: Math.random() * 6.3, a: 1, life: 3 + Math.random() * 7, t: 0 } : { x: Math.random() * w, y: y ?? -5, r: .8 + z * 2.6, v: 16 + z * 40, p: Math.random() * 6.3, a: .4 + z * .5 }; };
+    new ResizeObserver(() => { const k = Math.min(devicePixelRatio, 2); w = c.clientWidth; h = c.clientHeight; if (!w) return; c.width = w * k; c.height = h * k; q.setTransform(k, 0, 0, k, 0, 0); all = Array.from({ length: Math.min(190, Math.round(fire ? w / 26 : w * h / 7500)) }, () => make(Math.random() * h)); }).observe(c);
+    const step = t => { const d = Math.min(.05, (t - last) / 1000); last = t; q.clearRect(0, 0, w, h); all.forEach((f, i) => {
+      f.y += f.v * d; f.x += Math.sin(t / (fire ? 600 : 1700) + f.p) * (fire ? 22 : 10) * d; if (fire) { f.t += d; if (f.t > f.life || f.y < -5) { all[i] = make(); return; } q.globalAlpha = Math.sin(Math.PI * f.t / f.life) * .9; q.fillStyle = f.p > 3 ? '#ffb04d' : '#ff7a2e'; } else { if (f.y > h + 5) all[i] = make(); q.globalAlpha = f.a; q.fillStyle = '#fff'; }
+      q.beginPath(); q.arc(f.x, f.y, f.r, 0, 6.3); q.fill(); }); raf = requestAnimationFrame(step); };
+    new IntersectionObserver(e => { cancelAnimationFrame(raf); if (e.at(-1).isIntersecting) { last = performance.now(); raf = requestAnimationFrame(step); } }).observe(c);
+  });
+
+  // ---- northern lights over the cabin: drawn only in the open sky of the front photo
+  const au = $('.aurora'), gl = au?.getContext('webgl', { antialias: false, alpha: false });
+  if (gl) {
+    const vs = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+    const fs = `precision highp float;varying vec2 v;uniform float t,on;uniform sampler2D sky;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){return n(p)*.55+n(p*2.1+7.)*.3+n(p*4.3+3.)*.15;}
+// one curtain: a waving lower edge, thin rays, long fade upwards
+vec3 curtain(vec2 u,float base,float tall,float seed,float s){
+  float x=u.x+.10*sin(u.y*5.+t*.13+seed)+.05*u.y;
+  float edge=base+.17*(fbm(vec2(x*1.7+seed,t*.055*s))-.5)+.035*sin(x*9.+t*.22*s+seed*3.);
+  float d=edge-u.y;
+  float ray=.45+.55*fbm(vec2(x*26.+seed*9.+t*.10*s,t*.16));ray*=.6+.8*n(vec2(x*70.-t*.2,seed+t*.09));
+  float H=tall*(.55+.9*n(vec2(x*5.+t*.12*s,seed*4.)));
+  float body=smoothstep(-.022,.012,d)*exp(-max(d,0.)/H);
+  float band=smoothstep(.22,.72,fbm(vec2(x*1.9-t*.045*s,seed*2.+t*.03)));
+  float k=clamp(d/(H*2.),0.,1.);
+  vec3 c=mix(vec3(.10,1.,.42),vec3(.06,.72,.62),smoothstep(0.,.55,k));c=mix(c,vec3(.52,.20,.78),smoothstep(.45,1.,k));
+  return c*body*ray*band;}
+void main(){vec4 m=texture2D(sky,v);vec2 u=vec2(v.x,v.y*.75);
+  vec3 a=vec3(0.);if(m.r>.05)a=curtain(u,.235,.105,1.7,1.)*1.25+curtain(u,.165,.085,5.3,1.35)*.8+curtain(u,.275,.06,9.1,.8)*.55;
+  float w=fbm(vec2(v.x*1.6+1.7-t*.04,t*.05));
+  vec3 g=vec3(.05,.50,.26)*(.25+w)*smoothstep(1.05,.2,v.y);
+  vec3 c=a*smoothstep(.1,.8,m.r)+g*m.g*.75;c=1.-exp(-c*1.25);
+  c+=(h(v*911.+fract(t))-.5)/255.;gl_FragColor=vec4(c*on,1.);}`;
+    const sh = (k, s) => { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); gl.attachShader(pr, o); }, pr = gl.createProgram();
+    sh(gl.VERTEX_SHADER, vs); sh(gl.FRAGMENT_SHADER, fs); gl.linkProgram(pr);
+    const mask = new Image(); mask.onload = () => {
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return; gl.useProgram(pr);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(gl.getAttribLocation(pr, 'p'), 2, gl.FLOAT, false, 0, 0);
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, mask);
+      for (const [k, x] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, x);
+      const T = gl.getUniformLocation(pr, 't'), ON = gl.getUniformLocation(pr, 'on'); let raf = 0, time = 20, last = 0;
+      const paint = () => { gl.uniform1f(T, time); gl.uniform1f(ON, 1); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+      const loop = now => { const d = Math.min(.05, (now - last) / 1000); last = now; time += d * 1.1; paint(); raf = requestAnimationFrame(loop); };
+      new ResizeObserver(() => { au.width = Math.min(au.clientWidth * devicePixelRatio, 1200); au.height = au.width * .75; gl.viewport(0, 0, au.width, au.height); paint(); }).observe(au);
+      if (!calm) new IntersectionObserver(e => { cancelAnimationFrame(raf); if (e.at(-1).isIntersecting) { last = performance.now(); raf = requestAnimationFrame(loop); } }).observe(au);
+      au.classList.add('on');
+    }; mask.src = au.dataset.sky;
+  }
   // ---- the map: the view is a centre and a width in metres
   const svg = $('#ruka'), HOME = { x: 95, y: -55, w: 600 }, ALL = { x: 420, y: 0, w: 3300 }, pins = $$('#pins .pin'), names = $$('.nm', svg); let view = { ...HOME }, raf = 0, sel = null;
   const size = () => { const r = svg.getBoundingClientRect(); return [r.width, r.height, r]; };
