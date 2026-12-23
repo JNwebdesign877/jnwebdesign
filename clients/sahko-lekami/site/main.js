@@ -2,17 +2,33 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
 
-/* Hero: three switches, each lights its own photo when clicked. */
+/* Hero: three switches. A click slides the next photo in behind a strip of light, in one move. */
 const shots = $$('.shot'), words = $$('.switches button');
-let on = -1;
+let on = 0, moving = [];
 const flip = n => {
   if (n === on) return;
-  on = n;
-  shots.forEach((s, i) => { s.classList.toggle('on', i === n); s.classList.toggle('lit', i === n); });
+  moving.forEach(a => a.cancel());
+  const old = shots[on], next = shots[n], dir = n > on ? 1 : -1;
+  shots.forEach(s => s.classList.remove('on', 'old', 'wake'));
+  next.classList.add('on');
   words.forEach((w, i) => w.setAttribute('aria-pressed', i === n));
+  on = n;
+  if (calm.matches) return;
+  old.classList.add('old');
+  const t = { duration: 950, easing: 'cubic-bezier(.65,0,.15,1)' };
+  const move = (el, from, to) => el.animate([{ transform: `translateX(${from}%)` }, { transform: `translateX(${to}%)` }], t);
+  const strip = $('.strip', next);
+  strip.style.cssText = dir > 0 ? 'left:0' : 'right:0';
+  moving = [
+    move(next, 100 * dir, 0),
+    move($('picture', next), -65 * dir, 0),
+    move(old, 0, -35 * dir),
+    strip.animate([{ opacity: 1 }, { opacity: 1, offset: .75 }, { opacity: 0 }], t)
+  ];
+  moving[0].onfinish = () => old.classList.remove('old');
 };
 words.forEach((w, i) => w.addEventListener('click', () => { flip(i); $('#t' + i).checked = true; }));
-flip(0);
+shots[0].classList.add('wake');
 shots.forEach(s => { $('img', s).loading = 'eager'; });
 
 /* Services: the section is held in place and each photo slides in exactly as far as you have scrolled. */

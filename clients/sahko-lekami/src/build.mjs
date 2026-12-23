@@ -84,7 +84,7 @@ ${cfg.noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta name="them
 <section class="hero" id="alku" data-on="0">
   <div class="stage">
     <div class="shots">${hero.map((h, i) => `
-      <div class="shot${i ? '' : ' on'}"><picture><source media="(max-width:760px)" srcset="img/${h.p}-m-900.webp">${img(h.p, h.ws, h.alt, '100vw', [1800, 1188], i ? 'loading="lazy"' : 'fetchpriority="high"')}</picture></div>`).join('')}
+      <div class="shot${i ? '' : ' on'}"><picture><source media="(max-width:760px)" srcset="img/${h.p}-m-900.webp">${img(h.p, h.ws, h.alt, '100vw', [1800, 1188], i ? 'loading="lazy"' : 'fetchpriority="high"')}</picture><i class="strip" aria-hidden="true"></i></div>`).join('')}
     </div>
     <div class="say">
       <div class="line"><h1>Meille mikään työ ei ole liian pieni</h1>

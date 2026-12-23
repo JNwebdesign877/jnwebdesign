@@ -1,5 +1,4 @@
 @font-face{font-family:"Encode Sans";src:url(fonts/encode-sans.woff2) format("woff2");font-weight:100 900;font-stretch:75% 125%;font-display:swap}
-@property --r{syntax:"<percentage>";inherits:false;initial-value:160%}
 :root{color-scheme:light;--lime:#badb67;--ink:#12160d;--soft:#4b5440;--pad:clamp(18px,4vw,64px);--ease:cubic-bezier(.16,1,.3,1);--head:92px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:var(--head)}
@@ -31,17 +30,15 @@ button,input,textarea{font:inherit;color:inherit}
 
 .hero{background:var(--ink);color:#fff}
 .stage{position:relative;height:calc(100svh - var(--head));min-height:560px;overflow:hidden;display:flex;align-items:flex-end}
-.shot{position:absolute;inset:0;opacity:0;transition:opacity .5s}
-.shot.on{opacity:1}
+.shot{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.shot.old{visibility:visible;z-index:0}.shot.on{visibility:visible;z-index:1}
 .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .shot:nth-child(2) img{object-position:50% 40%}.shot:nth-child(3) img{object-position:50% 45%}
-/* lights off: the same photo, dark; lights on: it opens up from its lamp */
 .shot picture{position:absolute;inset:0;display:block}
-.js .shot::before{content:"";position:absolute;inset:0;z-index:1;background:#0a0d07;opacity:.86;--r:0%;
-  -webkit-mask:radial-gradient(circle at var(--x,68%) var(--y,20%),#0000 calc(var(--r) - 45%),#000 var(--r));mask:radial-gradient(circle at var(--x,68%) var(--y,20%),#0000 calc(var(--r) - 45%),#000 var(--r))}
-.js .shot.on.lit::before{animation:light 1.5s var(--ease) .12s forwards}
-.shot:nth-child(2){--x:32%;--y:36%}.shot:nth-child(3){--x:50%;--y:25%}
-@keyframes light{0%{--r:0%}6%{--r:62%}10%{--r:18%}16%{--r:70%}20%{--r:40%}100%{--r:190%}}
+.wake picture{animation:wake 1.5s var(--ease)}
+@keyframes wake{from{filter:brightness(.12)}}
+.strip{position:absolute;top:0;bottom:0;width:7px;background:#f4ffd6;opacity:0}
+.strip::after{content:"";position:absolute;inset:0 -90px;background:linear-gradient(90deg,#badb6700,#badb6773,#badb6700)}
 .shots::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(to top,#0a0d07e6 0%,#0a0d078c 28%,#0a0d0700 54%)}
 .say{position:relative;z-index:3;width:100%;padding:0 var(--pad) clamp(22px,4.5vh,52px);display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,400px);gap:28px 56px;align-items:end}
 h1{font-size:clamp(2rem,min(4.3vw,8vh),4.4rem);max-width:13.5em}
@@ -167,5 +164,5 @@ footer b{color:#fff;font-stretch:125%}footer a{padding:10px 0}footer a:last-chil
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
-  .js .shot::before{display:none}.js .mono path{stroke-dashoffset:0}
+  .js .mono path{stroke-dashoffset:0}
 }
