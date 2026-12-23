@@ -68,6 +68,7 @@
       const x = cx - w / 2, y = cy - h / 2;
       L.forEach((l, j) => {
         const on = j === i || (j === i + 1 && open > 0); l.classList.toggle('on', on); if (!on) return; l.style.zIndex = j;
+        l.classList.toggle('still', t > .5 && !last);
         if (j === i) { l.style.clipPath = ''; l.style.transformOrigin = `${cx0}px ${bottom - dh / 2}px`; l.style.transform = !last && go > 0 ? `translate(${cx - cx0}px,${cy - (bottom - dh / 2)}px) scale(${z})` : ''; if (j < N) inner[j].style.transform = ''; }
         else { l.style.transform = ''; l.style.clipPath = `inset(${Math.max(0, y)}px ${Math.max(0, W - x - w)}px ${Math.max(0, H - y - h)}px ${Math.max(0, x)}px)`; if (j < N) { inner[j].style.transformOrigin = `${cx}px ${cy}px`; inner[j].style.transform = `scale(${mix(1.16, 1, soft(go))})`; } }
       });
@@ -90,6 +91,10 @@
   if (tap) { const box = $('.cam-box', tap), map = makeMap(box), bs = $$('.place', tap); let cur = null;
     const set = id => { cur = id; map.show(id, null, false); bs.forEach(b => { const on = b.dataset.place === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); };
     bs.forEach(b => b.onclick = () => set(cur === b.dataset.place ? null : b.dataset.place)); set(null); new ResizeObserver(() => map.show(cur, null, false)).observe(box); }
+
+  // ---- larger photo
+  const box = $('.box');
+  document.addEventListener('click', e => { const s = e.target.closest('.shot'); if (s) { const i = $('img', box); i.src = s.dataset.full; i.alt = $('img', s).alt; box.showModal(); } else if (e.target === box || e.target.closest('.box .btn')) box.close(); });
 
   // ---- gallery
   const strip = $('.strip');

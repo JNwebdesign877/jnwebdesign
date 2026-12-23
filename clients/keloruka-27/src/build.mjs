@@ -1,6 +1,6 @@
 // node src/build.mjs  -> writes the 12 pages into site/
 import fs from 'node:fs'; import path from 'node:path';
-import { S, pages } from './strings.mjs'; import { mapSvg, places } from './map.mjs';
+import { S, pages } from './strings.mjs'; import { mapSvg, places } from './map.mjs'; import { sceneSvg } from './scenes.mjs';
 const root = path.join(import.meta.dirname, '..'), out = path.join(root, 'site');
 const cfg = JSON.parse(fs.readFileSync(path.join(root, 'src/config.json')));
 const photos = JSON.parse(fs.readFileSync(path.join(root, 'src/photos.json')));
@@ -13,7 +13,7 @@ for (const l of langs) for (const k of ['home', 'cabin', 'ruka', 'book']) {
   const pic = (slot, o = {}) => {
     const p = photos[slot];
     if (!p) return `<div class="ph" role="img" aria-label="${esc(s.alt[slot] ?? slot)}"><span>${s.ph}</span></div>`;
-    const alt = p.alt?.[l] ?? s.alt[slot] ?? '';
+    const alt = p.alt?.[l] ?? s.alt[slot.replace('c-', '')] ?? '';
     const img = `<img src="${up}assets/img/${p.file}-1600.jpg" srcset="${up}assets/img/${p.file}-900.jpg 900w, ${up}assets/img/${p.file}-1600.jpg ${p.w}w" sizes="${o.sizes ?? '100vw'}" width="${p.w}" height="${p.h}" alt="${esc(alt)}"${p.pos ? ` style="object-position:${p.pos}"` : ''}${o.eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
     return p.m ? `<picture><source media="(max-width:860px)" srcset="${up}assets/img/${p.m}-900.jpg 900w, ${up}assets/img/${p.m}-1600.jpg 1536w" sizes="100vw">${img}</picture>` : img;
   };
@@ -22,28 +22,30 @@ for (const l of langs) for (const k of ['home', 'cabin', 'ruka', 'book']) {
   const placeList = tag => `<ol class="places">${places.map(p => `<li><${tag} ${tag === 'button' ? 'type="button" aria-pressed="false" ' : ''}class="place" data-place="${p.id}"><b>${s.places[p.id][0]}</b><i>${s.about} ${p.m} m</i><small>${s.places[p.id][1]}</small></${tag}></li>`).join('')}</ol>`;
   const facts = `<dl class="facts">${s.facts.map(f => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>`;
   const price = `<section class="price logs"><div class="wrap"><div><h2>${s.priceTitle}</h2><p>${s.priceText}</p></div>${btn('book', s.bookCta)}</div></section>`;
-  const rooms = ['outside', 'living', 'kitchen', 'bedroom', 'sauna'];
+  const rooms = ['outside', 'living', 'kitchen', 'sauna', 'bedroom'];
+  const shot = (slot, sizes = '(max-width:860px) 90vw, 420px', c = '') => { const p = photos[slot], a = p.alt?.[l] ?? s.alt[slot.replace('c-', '')]; return `<button type="button" class="shot ${c}" data-full="${up}assets/img/${p.file}-1600.jpg" aria-label="${esc(a)}. ${s.zoom}" style="--r:${(p.w / p.h).toFixed(4)}">${pic(slot, { sizes })}</button>`; };
+  const shots = (...x) => `<div class="shots">${x.map(y => shot(y)).join('')}</div>`;
   const body = {
     home: () => `
 <section class="walk" aria-label="${s.walkLabel}"><div class="stage">
-${rooms.map((r, i) => `<div class="layer" data-room="${r}">${pic(r, { eager: !i })}</div>`).join('\n')}
+${rooms.map((r, i) => `<div class="layer" data-room="${r}">${sceneSvg(r, esc(s.walk[r][0]))}</div>`).join('\n')}
 <div class="layer layer-map" data-room="map"><div class="cam">${mapSvg(esc(s.mapLabel))}</div><canvas class="snow" aria-hidden="true"></canvas></div>
 <div class="door" aria-hidden="true"><div class="leaf"></div></div>
-<div class="caps">${[...rooms, 'map'].map((r, i) => `<div class="cap" data-cap="${r}">${i ? `<h2>${s.walk[r][0]}</h2>` : `<h1>${s.walk[r][0]}</h1>`}<p>${s.walk[r][1]}</p>${i ? '' : btn('book', s.bookCta)}${r === 'map' ? placeList('div') + `<p class="note">${s.mapNote}</p>` : ''}</div>`).join('')}</div>
+<div class="caps">${[...rooms, 'map'].map((r, i) => `<div class="cap${i && r !== 'map' ? ' has' : ''}" data-cap="${r}">${i && r !== 'map' ? shot(r, '240px') : ''}<div>${i ? `<h2>${s.walk[r][0]}</h2>` : `<h1>${s.walk[r][0]}</h1>`}<p>${s.walk[r][1]}</p>${i ? '' : btn('book', s.bookCta)}${r === 'map' ? placeList('div') + `<p class="note">${s.mapNote}</p>` : ''}</div></div>`).join('')}</div>
 <nav class="tabs" aria-label="${s.roomsLabel}">${[...rooms, 'map'].map(r => `<button type="button" data-go="${r}">${s.tab[r]}</button>`).join('')}</nav>
 </div></section>
-<section class="story"><div class="wrap two"><div><h2>${s.homeTitle}</h2><p class="lead">${s.homeText}</p>${btn('cabin', s.cabinCta, 'line')}<figure class="still">${pic('h-story', { sizes: '(max-width:800px) 100vw, 45vw' })}</figure></div><div><h3>${s.factsTitle}</h3>${facts}</div></div></section>
+<section class="story"><div class="wrap two"><div><h2>${s.homeTitle}</h2><p class="lead">${s.homeText}</p>${btn('cabin', s.cabinCta, 'line')}<div class="still">${shot('outside', '(max-width:860px) 92vw, 600px')}</div></div><div><h3>${s.factsTitle}</h3>${facts}</div></div></section>
 ${price}`,
     cabin: () => {
+      const G = { 'c-living': ['c-living', 'living'], 'c-dining': ['c-dining'], 'c-kitchen': ['c-kitchen', 'c-kitchen2'], 'c-sauna': ['c-sauna', 'c-shower'], 'c-porch': ['c-porch', 'c-porch2'] };
       const g = Object.keys(photos).filter(x => photos[x].gallery);
       return `
 <section class="top"><div class="wrap"><h1>${s.cabinH}</h1><p class="lead">${s.cabinIntro}</p></div></section>
-${s.rooms.map((r, i) => `<section class="room r${i}"><figure>${pic(r[0], { eager: !i, sizes: '(max-width:800px) 100vw, 66vw' })}</figure><div><h2>${r[1]}</h2><p>${r[2]}</p></div></section>`).join('\n')}
-<section class="pair"><figure>${pic('bed-double', { sizes: '(max-width:800px) 100vw, 50vw' })}</figure><figure>${pic('bed-twin', { sizes: '(max-width:800px) 100vw, 50vw' })}</figure></section>
-<section class="beds logs"><div class="wrap"><h2>${s.bedsTitle}</h2><p class="lead">${s.bedsText}</p>
+${s.rooms.map((r, i) => `<section class="room r${i}">${shots(...G[r[0]])}<div><h2>${r[1]}</h2><p>${r[2]}</p></div></section>`).join('\n')}
+<section class="beds logs"><div class="wrap"><div class="bedtop"><div><h2>${s.bedsTitle}</h2><p class="lead">${s.bedsText}</p></div>${shots('bed-double', 'bed-twin')}</div>
 <ol class="doors">${[1, 2, 3, 4, 5].map(n => `<li class="${n === 5 ? 'own' : ''}"><div class="mini"><svg viewBox="0 0 60 70" aria-hidden="true"><path d="M6 66V14q0-6 6-6h36q6 0 6 6v52M6 56h48M6 38h48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 24h15v11H12zM33 24h15v11H33z" fill="currentColor"/></svg></div><b>${s.room} ${n}</b><span>${s.two}</span>${n === 5 ? `<em>${s.own}</em>` : ''}</li>`).join('')}</ol>
 <p class="xtra"><b>+ 2 × ${s.extra.toLowerCase()}</b> ${s.extraNote}</p></div></section>
-${g.length ? `<section class="gal"><div class="wrap galhead"><h2>${s.galleryTitle}</h2><div><button type="button" class="arr" data-dir="-1" aria-label="${s.prev}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="arr" data-dir="1" aria-label="${s.next}"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="strip" tabindex="0" role="group" aria-label="${s.galleryTitle}">${g.map(x => `<figure style="aspect-ratio:${photos[x].w}/${photos[x].h}">${pic(x, { sizes: '(max-width:800px) 86vw, 760px' })}</figure>`).join('')}</div></section>` : ''}
+${g.length ? `<section class="gal"><div class="wrap galhead"><h2>${s.galleryTitle}</h2><div><button type="button" class="arr" data-dir="-1" aria-label="${s.prev}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="arr" data-dir="1" aria-label="${s.next}"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="strip" tabindex="0" role="group" aria-label="${s.galleryTitle}">${g.map(x => shot(x, '(max-width:860px) 80vw, 620px')).join('')}</div></section>` : ''}
 <section class="story"><div class="wrap two"><h2>${s.factsTitle}</h2>${facts}</div></section>
 ${price}`;
     },
@@ -82,6 +84,7 @@ ${langs.map(x => `<link rel="alternate" hreflang="${x}" href="${url(k, x)}">`).j
 ${btn('book', s.nav.book, 'small')}<button type="button" class="burger" aria-expanded="false" aria-controls="nav">${s.menu}</button></header>
 <main id="main">${body}</main>
 <footer class="foot logs"><div class="wrap"><a class="logo" href="${url('home')}">${plate}<span>Keloruka</span></a><p>${s.footer}</p><nav aria-label="${s.navLabel} 2">${['home', 'cabin', 'ruka', 'book'].map(x => `<a href="${url(x)}">${s.nav[x]}</a>`).join('')}</nav></div></footer>
+<dialog class="box"><img alt=""><button type="button" class="btn small">${s.close}</button></dialog>
 <script src="${up}assets/app.js?v=${v}"></script></body></html>`;
   fs.mkdirSync(path.join(out, dir), { recursive: true }); fs.writeFileSync(path.join(out, dir, pages[l][k]), html);
 }

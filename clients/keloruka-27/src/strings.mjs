@@ -23,8 +23,8 @@ fi: {
     living: ['Olohuone', 'Iso kulmasohva, hirsiseinät ja takka.'],
     kitchen: ['Ruokapöytä', 'Pitkä pöytä koko porukalle, ja keittiö heti vieressä.'],
     bedroom: ['Makuuhuoneet', 'Viisi erillistä kahden hengen huonetta.'],
-    sauna: ['Sauna', 'Iso sauna rinnepäivän jälkeen.'],
-    map: ['Ulko-ovelta', 'Kaikki tarpeellinen on kävelymatkan päässä.'] },
+    sauna: ['Sauna', 'Iso sauna rinnepäivän päätteeksi.'],
+    map: ['Aamulla ulos', 'Kaikki tarpeellinen on kävelymatkan päässä.'] },
   tab: { outside: 'Piha', living: 'Olohuone', kitchen: 'Ruokapöytä', bedroom: 'Makuuhuoneet', sauna: 'Sauna', map: 'Ulos' },
   mapNote: 'Piirros, ei tarkka kartta. Etäisyydet ovat noin-lukuja.',
   mapLabel: 'Piirroskartta mökin lähipalveluista',
@@ -60,6 +60,7 @@ fi: {
     eDates: 'Valitse tulo- ja lähtöpäivä kalenterista.', eName: 'Kirjoita nimesi.', eEmail: 'Tarkista sähköpostiosoite. Vastaus tulee siihen.', eSend: 'Lähetys ei onnistunut. Tarkista yhteys ja yritä uudelleen.',
     okH: 'Kiitos, pyyntö on lähetetty', okT: 'Omistaja vastaa sinulle sähköpostilla.',
     pvH: 'Näin pyyntö lähtisi', pvT: 'Tämä on esikatselu, joten mitään ei lähetetty. Lähetys kytketään päälle, kun omistajan sähköpostiosoite on valittu.', again: 'Muokkaa pyyntöä' },
+  zoom: 'Näytä isompana', close: 'Sulje kuva',
   footer: 'Hirsimökki Rukalla, Kuusamossa', ph: 'Kuva tulossa',
   alt: { outside: 'Keloruka 27 ulkoa', living: 'Olohuone', kitchen: 'Keittiö', bedroom: 'Makuuhuone', sauna: 'Sauna', storage: 'Suksivarasto' }
 },
@@ -83,7 +84,7 @@ en: {
     kitchen: ['The table', 'Long enough for the whole group, with the kitchen right beside it.'],
     bedroom: ['Bedrooms', 'Five separate rooms, each for two.'],
     sauna: ['Sauna', 'A large one, for after the slopes.'],
-    map: ['Out the front door', 'Everything you need is a short walk away.'] },
+    map: ['Out in the morning', 'Everything you need is a short walk away.'] },
   tab: { outside: 'Outside', living: 'Living room', kitchen: 'The table', bedroom: 'Bedrooms', sauna: 'Sauna', map: 'Out the door' },
   mapNote: 'A drawing, not an exact map. Distances are approximate.',
   mapLabel: 'Illustrated map of what is near the cabin',
@@ -119,6 +120,7 @@ en: {
     eDates: 'Pick the days you arrive and leave in the calendar.', eName: 'Enter your name.', eEmail: 'Check the email address. The answer goes there.', eSend: 'The request was not sent. Check your connection and try again.',
     okH: 'Thank you, your request is sent', okT: 'The owner will answer you by email.',
     pvH: 'This is what would be sent', pvT: 'This is a preview, so nothing was sent. Sending is switched on once the owner’s email address is chosen.', again: 'Edit the request' },
+  zoom: 'View larger', close: 'Close picture',
   footer: 'Log cabin at Ruka, Kuusamo, Finland', ph: 'Photo to come',
   alt: { outside: 'Keloruka 27 from outside', living: 'Living room', kitchen: 'Kitchen', bedroom: 'Bedroom', sauna: 'Sauna', storage: 'Ski storage' }
 },
@@ -142,7 +144,7 @@ sv: {
     kitchen: ['Matbordet', 'Långt nog för hela sällskapet, med köket alldeles intill.'],
     bedroom: ['Sovrummen', 'Fem separata rum, vart och ett för två.'],
     sauna: ['Bastun', 'En stor bastu efter dagen i backen.'],
-    map: ['Ut genom dörren', 'Allt du behöver finns på gångavstånd.'] },
+    map: ['Ut på morgonen', 'Allt du behöver finns på gångavstånd.'] },
   tab: { outside: 'Utanför', living: 'Vardagsrum', kitchen: 'Matbord', bedroom: 'Sovrum', sauna: 'Bastu', map: 'Ut' },
   mapNote: 'En teckning, inte en exakt karta. Avstånden är ungefärliga.',
   mapLabel: 'Tecknad karta över det som finns nära stugan',
@@ -178,6 +180,7 @@ sv: {
     eDates: 'Välj ankomst- och avresedag i kalendern.', eName: 'Skriv ditt namn.', eEmail: 'Kontrollera e-postadressen. Svaret skickas dit.', eSend: 'Förfrågan skickades inte. Kontrollera anslutningen och försök igen.',
     okH: 'Tack, förfrågan är skickad', okT: 'Ägaren svarar dig via e-post.',
     pvH: 'Så här skulle förfrågan se ut', pvT: 'Det här är en förhandsvisning, så inget har skickats. Utskicket slås på när ägarens e-postadress är vald.', again: 'Ändra förfrågan' },
+  zoom: 'Visa större', close: 'Stäng bilden',
   footer: 'Timmerstuga i Ruka, Kuusamo', ph: 'Bild kommer',
   alt: { outside: 'Keloruka 27 utifrån', living: 'Vardagsrum', kitchen: 'Kök', bedroom: 'Sovrum', sauna: 'Bastu', storage: 'Skidförråd' }
 }};

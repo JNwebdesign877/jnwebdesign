@@ -3,8 +3,7 @@
   "file": "talvi-ilta",
   "w": 2048,
   "h": 1536,
-  "pos": "50% 58%",
-  "m": "talvi-ilta-pysty"
+  "pos": "50% 58%"
  },
  "living": {
   "file": "olohuone",
@@ -17,7 +16,6 @@
   "w": 2048,
   "h": 1536,
   "pos": "50% 62%",
-  "m": "ruokapoyta-pysty",
   "alt": {
    "fi": "Kynttilät ruokapöydällä, taustalla keittiö",
    "en": "Candles on the dining table, with the kitchen behind",
@@ -86,6 +84,36 @@
    "sv": "Inglasad veranda med fårskinn"
   }
  },
+ "c-kitchen2": {
+  "file": "keittio-2",
+  "w": 1536,
+  "h": 2048,
+  "alt": {
+   "fi": "Keittiön työtasot",
+   "en": "The kitchen worktops",
+   "sv": "Kökets arbetsytor"
+  }
+ },
+ "c-shower": {
+  "file": "suihkut",
+  "w": 1536,
+  "h": 2048,
+  "alt": {
+   "fi": "Kylpyhuone, jossa kaksi suihkua",
+   "en": "Bathroom with two showers",
+   "sv": "Badrum med två duschar"
+  }
+ },
+ "c-porch2": {
+  "file": "kuisti-ilta",
+  "w": 1536,
+  "h": 2048,
+  "alt": {
+   "fi": "Kuisti illalla",
+   "en": "The porch in the evening",
+   "sv": "Verandan på kvällen"
+  }
+ },
  "bed-double": {
   "file": "parivuode",
   "w": 1536,
@@ -108,17 +136,6 @@
    "sv": "Sovrum med två enkelsängar"
   }
  },
- "h-story": {
-  "file": "iltapala",
-  "w": 1536,
-  "h": 2048,
-  "pos": "50% 60%",
-  "alt": {
-   "fi": "Iltapala pöydässä kynttilänvalossa",
-   "en": "Evening snacks by candlelight",
-   "sv": "Kvällsmat i levande ljus"
-  }
- },
  "g-eteinen": {
   "file": "eteinen",
   "w": 1541,
@@ -130,6 +147,17 @@
    "sv": "Hallen"
   }
  },
+ "g-iltapala": {
+  "file": "iltapala",
+  "w": 1536,
+  "h": 2048,
+  "gallery": true,
+  "alt": {
+   "fi": "Iltapala kynttilänvalossa",
+   "en": "Evening snacks by candlelight",
+   "sv": "Kvällsmat i levande ljus"
+  }
+ },
  "g-penkki": {
   "file": "penkki",
   "w": 1536,
@@ -139,28 +167,6 @@
    "fi": "Pitkä penkki ikkunan alla",
    "en": "Long bench under the window",
    "sv": "Lång bänk under fönstret"
-  }
- },
- "g-kuisti-ilta": {
-  "file": "kuisti-ilta",
-  "w": 1536,
-  "h": 2048,
-  "gallery": true,
-  "alt": {
-   "fi": "Kuisti illalla",
-   "en": "The porch in the evening",
-   "sv": "Verandan på kvällen"
-  }
- },
- "g-suihkut": {
-  "file": "suihkut",
-  "w": 1536,
-  "h": 2048,
-  "gallery": true,
-  "alt": {
-   "fi": "Kylpyhuone, jossa kaksi suihkua",
-   "en": "Bathroom with two showers",
-   "sv": "Badrum med två duschar"
   }
  },
  "g-talvi": {
