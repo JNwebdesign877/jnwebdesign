@@ -10,7 +10,7 @@ F=(0,0,1,1)
 P={
  'gym':      ('40vvl0',(0,0,1,.88),[],(1000,1800,2600)),
  'gym-m':    ('40vvl0',(.40,0,.93,1),[],(900,)),
- 'kaapeli':  ('z5mbbi',F,[(.527,.42,.557,.49)],(1000,2048)),
+ 'kaapeli':  ('z5mbbi',F,[(.530,.436,.5565,.483)],(1000,2048)),
  'kaapeli-m':('xob6gc',(0,.06,1,.86),[],(900,)),
  'tikkaat':  ('jxx3wf',(0,.10,1,.62),[],(1000,1800,2600)),
  'tikkaat-m':('jxx3wf',(.18,.02,.92,1),[],(900,)),
@@ -36,7 +36,8 @@ for name,(i,c,blurs,ws) in P.items():
     im=ImageOps.exif_transpose(Image.open(f'{src}/{i}.jpg')).convert('RGB'); W,H=im.size
     for b in blurs:
         box=(int(b[0]*W),int(b[1]*H),int(b[2]*W),int(b[3]*H))
-        r=im.crop(box); im.paste(r.filter(ImageFilter.GaussianBlur(max(6,(box[3]-box[1])//4 if box[3]-box[1]<200 else 14))),box)
+        r=im.crop(box); h=box[3]-box[1]; soft=Image.new('L',r.size,0); e=max(2,h//12); soft.paste(255,(e,e,r.width-e,r.height-e))
+        im.paste(r.filter(ImageFilter.GaussianBlur(max(5,h//6 if h<200 else 14))),box,soft.filter(ImageFilter.GaussianBlur(e/2)))
     im=im.crop((int(c[0]*W),int(c[1]*H),int(c[2]*W),int(c[3]*H)))
     for w in ws:
         w2=min(w,im.width); j=im.resize((w2,round(im.height*w2/im.width)),Image.LANCZOS)

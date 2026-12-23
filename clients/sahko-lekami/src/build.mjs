@@ -62,7 +62,7 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <title>Sähkö-Lekami Oy | Sähköasennukset, huolto ja projektit Helsingissä</title>
-<meta name="claude:search" content="Yrityksen verkkosivu helsinkiläiselle sähköurakoitsijalle. Etusivulla kolme valokatkaisinta vaihtavat kuvaa, alla palvelut, kuvia töistä ja yhteydenottolomake. Valkoinen, musta ja limenvihreä.">
+<meta name="claude:search" content="Yrityksen verkkosivu helsinkiläiselle sähköurakoitsijalle. Etusivulla yksi iso lause ja kolme pientä valokatkaisinta, jotka vaihtavat kuvaa, alla palvelut, kuvia töistä ja yhteydenottolomake. Valkoinen, musta ja limenvihreä.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Sähköurakointi, huoltotyöt ja projektikohtaiset sähköasennukset Uudellamaalla ja projektikohteissa koko Suomessa. Vuodesta 1996.">
 ${cfg.noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta name="theme-color" content="#ffffff">
@@ -87,7 +87,8 @@ ${cfg.noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta name="them
       <div class="shot${i ? '' : ' on'}"><picture><source media="(max-width:760px)" srcset="img/${h.p}-m-900.webp">${img(h.p, h.ws, h.alt, '100vw', [1800, 1188], i ? 'loading="lazy"' : 'fetchpriority="high"')}</picture></div>`).join('')}
     </div>
     <div class="say">
-      <h1>${hero.map((h, i) => `<button type="button" data-i="${i}" aria-pressed="${!i}"><i class="sw" aria-hidden="true"></i><span>${h.w}</span></button>`).join(' ')}</h1>
+      <div class="line"><h1>Meille mikään työ ei ole liian pieni</h1>
+      <div class="switches" role="group" aria-label="Vaihda kuvaa">${hero.map((h, i) => `<button type="button" data-i="${i}" aria-pressed="${!i}"><i class="sw" aria-hidden="true"></i><span>${h.w}</span></button>`).join('')}</div></div>
       <div class="lead">
         <p>Sähköurakointi, huoltotyöt ja projektikohtaiset sähköasennukset Uudellamaalla ja projektikohteissa koko Suomessa.</p>
         <form class="quick"><label class="vh" for="q">Mitä tarvitset?</label><input id="q" type="text" placeholder="Mitä tarvitset?" autocomplete="off"><button class="btn">Pyydä tarjous</button></form>

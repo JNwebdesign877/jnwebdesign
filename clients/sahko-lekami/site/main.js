@@ -2,8 +2,8 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
 
-/* Hero: three switches. Scrolling flips them in turn, a click goes straight to one. */
-const hero = $('.hero'), shots = $$('.shot'), words = $$('h1 button');
+/* Hero: three switches, each lights its own photo when clicked. */
+const shots = $$('.shot'), words = $$('.switches button');
 let on = -1;
 const flip = n => {
   if (n === on) return;
@@ -11,19 +11,8 @@ const flip = n => {
   shots.forEach((s, i) => { s.classList.toggle('on', i === n); s.classList.toggle('lit', i === n); });
   words.forEach((w, i) => w.setAttribute('aria-pressed', i === n));
 };
-const track = () => {
-  if (calm.matches) return;
-  const run = hero.offsetHeight - $('.stage').offsetHeight, y = Math.max(0, scrollY - hero.offsetTop + $('.top').offsetHeight);
-  if (y <= run + 200) flip(Math.min(2, Math.floor(y / run * 3)));
-};
-words.forEach((w, i) => w.addEventListener('click', () => {
-  $('#t' + i).checked = true;
-  if (calm.matches) return flip(i);
-  const run = hero.offsetHeight - $('.stage').offsetHeight;
-  scrollTo({ top: i ? run * (i + .5) / 3 : 0, behavior: 'smooth' });
-}));
-flip(0); track();
-addEventListener('scroll', track, { passive: true });
+words.forEach((w, i) => w.addEventListener('click', () => { flip(i); $('#t' + i).checked = true; }));
+flip(0);
 shots.forEach(s => { $('img', s).loading = 'eager'; });
 
 /* Services: the row in the middle of the screen lights its photo. */
