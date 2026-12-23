@@ -1,6 +1,6 @@
 # Sähkö-Lekami Oy
 
-Client site (Finnish, one page). Build: `node src/build.mjs` writes `site/index.html`.
+Client site (Finnish, five pages). Build: `node src/build.mjs` writes the HTML files in `site/`.
 `site/style.css` and `site/main.js` are edited directly.
 
 - Photos are not in git. `python3 src/photos.py <originals> site/img` makes the web versions (needs Pillow).

@@ -1,4 +1,4 @@
-// Builds site/index.html. Run: node src/build.mjs
+// Builds the five pages in site/. Run: node src/build.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 const here = new URL('.', import.meta.url);
 const read = f => readFileSync(new URL(f, here), 'utf8');
@@ -47,6 +47,8 @@ const work = [
   ['seina', [700, 1300], [700, 536], 'Kohdevalot seinälle', 'm'],
   ['kampaamo', [700, 1300], [700, 859], 'Kampaamon valaistus', 'm'],
   ['kitarat', [700, 1300], [700, 933], 'Kitaraliikkeen kohdevalot', 'm'],
+  ['keittio', [800, 1500], [800, 664], 'Keittiön epäsuora valaistus', 'w'],
+  ['portaikko', [800, 1500], [800, 939], 'Portaikon LED-käsijohde', 't'],
   ['sulana', [700, 1300], [700, 483], 'Pihan sulanapitokaapelit ennen valua', 'f']
 ];
 const values = [
@@ -57,31 +59,59 @@ const values = [
 const ld = { '@context': 'https://schema.org', '@type': 'Electrician', name: 'Sähkö-Lekami Oy', email: cfg.email, foundingDate: '1996', areaServed: ['Uusimaa', 'Suomi'], address: { '@type': 'PostalAddress', addressLocality: 'Helsinki', addressCountry: 'FI' }, ...(cfg.phone && { telephone: cfg.phone }) };
 const phone = cfg.phone ? `<a href="tel:${cfg.phone.replace(/\s/g, '')}">${cfg.phone}</a>` : '';
 
-const html = `<!DOCTYPE html>
+const links = [['index', 'Etusivu'], ['palvelut', 'Palvelut'], ['kohteet', 'Kohteet'], ['yritys', 'Yritys'], ['yhteys', 'Yhteys']];
+const doors = [
+  ['palvelut', 'Palvelut', 'Yhdestä pistorasiasta koko talon sähköihin', 'lattia', [800, 1500], [800, 600]],
+  ['kohteet', 'Kohteet', 'Katso, mitä olemme kytkeneet', 'olohuone', [700, 1300], [700, 637]],
+  ['yritys', 'Yritys', 'Helsinkiläinen sähköalan yritys vuodesta 1996', 'autot', [1000, 1800], [1800, 810]]
+];
+const arrow = '<svg class="arrow" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 12H29M19 2l10 10-10 10" fill="none" stroke="currentColor" stroke-width="3"/></svg>';
+const doorsHtml = `<nav class="doors" aria-label="Sivut">${doors.map(d => `
+  <a href="${d[0]}.html">${img(d[3], d[4], '', '(max-width:760px) 100vw, 45vw', d[5])}<span><b>${d[1]} ${arrow}</b>${d[2]}</span></a>`).join('')}
+</nav>`;
+const cta = (cls = '') => `<section class="cta ${cls}">
+  <h2>Kerro, mitä pitäisi kytkeä</h2>
+  <p><a class="btn" href="yhteys.html">Ota yhteyttä</a><a class="mail" href="mailto:${cfg.email}">${cfg.email}</a></p>
+</section>`;
+
+const page = (file, title, desc, body) => {
+  const nav = links.map(([f, t]) => `<a href="${f}.html"${f === file ? ' aria-current="page"' : ''}>${t}</a>`).join('');
+  const html = `<!DOCTYPE html>
 <html lang="fi">
 <head>
 <meta charset="utf-8">
-<title>Sähkö-Lekami Oy | Sähköasennukset, huolto ja projektit Helsingissä</title>
-<meta name="claude:search" content="Yrityksen verkkosivu helsinkiläiselle sähköurakoitsijalle. Etusivulla yksi iso lause ja kolme pientä valokatkaisinta, jotka vaihtavat kuvaa, alla palvelut, kuvia töistä ja yhteydenottolomake. Valkoinen, musta ja limenvihreä.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Sähköurakointi, huoltotyöt ja projektikohtaiset sähköasennukset Uudellamaalla ja projektikohteissa koko Suomessa. Vuodesta 1996.">
+<title>${title}</title>
+${file === 'index' ? '<meta name="claude:search" content="Yrityksen verkkosivusto helsinkiläiselle sähköurakoitsijalle. Etusivulla yksi iso lause ja kolme pientä valokatkaisinta, jotka vaihtavat kuvaa. Erilliset sivut palveluille, kohteille, yritykselle ja yhteydenotolle. Valkoinen, musta ja limenvihreä.">\n' : ''}<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="${esc(desc)}">
 ${cfg.noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="${icon}">
 <link rel="preload" href="fonts/encode-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js')</script>
-<script type="application/ld+json">${JSON.stringify(ld)}</script>
-</head>
-<body>
+${file === 'index' ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n` : ''}</head>
+<body class="p-${file}">
 <a class="skip" href="#sisalto">Siirry sisältöön</a>
 <header class="top">
-  <a class="logo" href="#alku">${logo}</a>
-  <nav aria-label="Päävalikko"><a href="#yritys">Yritys</a><a href="#palvelut">Palvelut</a><a href="#kohteet">Kohteet</a></nav>
-  <a class="btn" href="#yhteys">Ota yhteyttä</a>
+  <a class="logo" href="index.html">${logo}</a>
+  <nav id="valikko" aria-label="Päävalikko">${nav}</nav>
+  <a class="btn" href="yhteys.html">Ota yhteyttä</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="valikko" aria-label="Valikko"><i></i></button>
 </header>
 <main id="sisalto">
+${body}
+</main>
+<footer><b>Sähkö-Lekami Oy</b><span>Helsinki, vuodesta 1996</span><a href="mailto:${cfg.email}">${cfg.email}</a><nav aria-label="Alavalikko">${nav}</nav></footer>
+<script src="main.js"></script>
+</body>
+</html>
+`;
+  writeFileSync(new URL(`../site/${file}.html`, here), html);
+  console.log(`site/${file}.html`, html.length);
+};
 
-<section class="hero" id="alku" data-on="0">
+page('index', 'Sähkö-Lekami Oy | Sähköasennukset, huolto ja projektit Helsingissä',
+  'Sähköurakointi, huoltotyöt ja projektikohtaiset sähköasennukset Uudellamaalla ja projektikohteissa koko Suomessa. Vuodesta 1996.',
+  `<section class="hero">
   <div class="stage">
     <div class="shots">${hero.map((h, i) => `
       <div class="shot${i ? '' : ' on'}"><picture><source media="(max-width:760px)" srcset="img/${h.p}-m-900.webp">${img(h.p, h.ws, h.alt, '100vw', [1800, 1188], i ? 'loading="lazy"' : 'fetchpriority="high"')}</picture><i class="strip" aria-hidden="true"></i></div>`).join('')}
@@ -91,24 +121,25 @@ ${cfg.noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta name="them
       <div class="switches" role="group" aria-label="Vaihda kuvaa">${hero.map((h, i) => `<button type="button" data-i="${i}" aria-pressed="${!i}"><i class="sw" aria-hidden="true"></i><span>${h.w}</span></button>`).join('')}</div></div>
       <div class="lead">
         <p>Sähköurakointi, huoltotyöt ja projektikohtaiset sähköasennukset Uudellamaalla ja projektikohteissa koko Suomessa.</p>
-        <form class="quick"><label class="vh" for="q">Mitä tarvitset?</label><input id="q" type="text" placeholder="Mitä tarvitset?" autocomplete="off"><button class="btn">Pyydä tarjous</button></form>
+        <form class="quick" action="yhteys.html"><label class="vh" for="q">Mitä tarvitset?</label><input id="q" type="text" placeholder="Mitä tarvitset?" autocomplete="off"><button class="btn">Pyydä tarjous</button></form>
       </div>
     </div>
   </div>
 </section>
 
-<section class="about" id="yritys">
-  <figure>${img('tuuletus', [700, 1400], 'Asentaja näyttää hauista valmiin lattialämmityksen päällä', '(max-width:900px) 100vw, 46vw', [700, 747])}</figure>
-  <div>
-    <h2>Töitä paiskimme hymyssä suin</h2>
-    <p>Sähkö-Lekami Oy on vuonna 1996 perustettu helsinkiläinen sähköalan yritys. Olemme tehneet sähköasennustöitä sekä lämminvesivaraajien korjauksia ammattitaidolla ja -ylpeydellä jo 30 vuotta. Töitä paiskimme hymyssä suin, koska me tykkäämme työstämme. Toteutamme jokaisen tehtävän tarkasti sähköalan standardien mukaan – meille mikään työ ei ole liian pieni.</p>
-  </div>
+${doorsHtml}
+<section class="values" aria-label="Lupauksemme">
+  <dl>${values.map(v => `<div><dt>${v[0]}</dt><dd>${v[1]}</dd></div>`).join('')}</dl>
 </section>
 
-<section class="services" id="palvelut">
+${cta('night')}`);
+
+page('palvelut', 'Palvelut | Sähkö-Lekami Oy',
+  'Sähköasennukset, valaistus, lattialämmitys, lämminvesivaraajien korjaukset ja taloyhtiöiden sähkötyöt Uudellamaalla.',
+  `<section class="services">
   <div class="track" style="--n:${services.length}"><div class="cols">
     <div class="pane" aria-hidden="true">${services.map((s, i) => img(s[2], [800, 1500], '', '50vw', s[3], `loading="lazy"`)).join('')}</div>
-    <div class="list"><h2>Mitä teemme</h2>
+    <div class="list"><h1>Mitä teemme</h1>
     <ul>${services.map((s, i) => `
       <li${i ? '' : ' class="on"'}>${img(s[2], [800, 1500], s[4], '(max-width:900px) 100vw, 1px', s[3])}<h3><button type="button">${s[0]}</button></h3><div class="more"><p>${s[1]}</p></div></li>`).join('')}
     </ul></div>
@@ -116,23 +147,39 @@ ${cfg.noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta name="them
   <p class="also"><b>Lisäksi</b> sähköautojen latausasemat, aurinkopaneelit sekä antennit, tietoverkot ja turvajärjestelmät.</p>
 </section>
 
-<section class="work" id="kohteet">
-  <h2>Meidän kytkemää</h2>
+${cta()}`);
+
+page('kohteet', 'Kohteet | Sähkö-Lekami Oy',
+  'Kuvia Sähkö-Lekamin töistä: kuntosalin, kodin ja liiketilojen valaistusta, sähkökeskus ja sulanapitokaapelointi.',
+  `<section class="work">
+  <h1>Meidän kytkemää</h1>
   <div class="wall">${work.map(w => `
     <figure class="${w[4]}">${img(w[0], w[1], w[3], '(max-width:760px) 100vw, 60vw', w[2])}<figcaption>${w[3]}</figcaption></figure>`).join('')}
   </div>
 </section>
 
-<section class="values" aria-label="Lupauksemme">
-  <dl>${values.map(v => `<div><dt>${v[0]}</dt><dd>${v[1]}</dd></div>`).join('')}</dl>
+${cta()}`);
+
+page('yritys', 'Yritys | Sähkö-Lekami Oy',
+  'Sähkö-Lekami Oy on vuonna 1996 perustettu helsinkiläinen sähköalan yritys.',
+  `<section class="about">
+  <figure>${img('tuuletus', [700, 1400], 'Asentaja näyttää hauista valmiin lattialämmityksen päällä', '(max-width:900px) 100vw, 46vw', [700, 747])}</figure>
+  <div>
+    <h1>Töitä paiskimme hymyssä suin</h1>
+    <p>Sähkö-Lekami Oy on vuonna 1996 perustettu helsinkiläinen sähköalan yritys. Olemme tehneet sähköasennustöitä sekä lämminvesivaraajien korjauksia ammattitaidolla ja -ylpeydellä jo 30 vuotta. Töitä paiskimme hymyssä suin, koska me tykkäämme työstämme. Toteutamme jokaisen tehtävän tarkasti sähköalan standardien mukaan – meille mikään työ ei ole liian pieni.</p>
+  </div>
 </section>
 
 <figure class="vans">${img('autot', [1000, 1800, 2600], 'Viisi Sähkö-Lekamin pakettiautoa rivissä', '100vw', [1800, 810])}</figure>
 
-<section class="contact" id="yhteys">
+${cta()}`);
+
+page('yhteys', 'Yhteys | Sähkö-Lekami Oy',
+  'Ota yhteyttä Sähkö-Lekamiin: ' + cfg.email + '.',
+  `<section class="contact">
   ${mono}
   <div class="in">
-    <div class="pitch"><h2>Kerro, mitä pitäisi kytkeä</h2>
+    <div class="pitch"><h1>Kerro, mitä pitäisi kytkeä</h1>
       <p>Kirjoita muutama sana työstä ja paikasta, niin palaamme asiaan. Voit myös laittaa sähköpostia:</p>
       <a class="mail" href="mailto:${cfg.email}">${cfg.email.replace('@', '<wbr>@')}</a>${phone}</div>
     <form class="full" id="lomake" novalidate data-endpoint="${cfg.formKey ? esc(cfg.formEndpoint) : ''}" data-key="${esc(cfg.formKey)}" data-mail="${cfg.email}">
@@ -145,12 +192,4 @@ ${cfg.noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta name="them
       <p class="wide note" role="status"></p>
     </form>
   </div>
-</section>
-</main>
-<footer><b>Sähkö-Lekami Oy</b><span>Helsinki, vuodesta 1996</span><a href="mailto:${cfg.email}">${cfg.email}</a><a href="#alku">Takaisin ylös</a></footer>
-<script src="main.js"></script>
-</body>
-</html>
-`;
-writeFileSync(new URL('../site/index.html', here), html);
-console.log('site/index.html', html.length);
+</section>`);

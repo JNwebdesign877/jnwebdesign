@@ -2,6 +2,20 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
 
+/* Phone menu */
+const top = $('.top'), menu = $('.menu');
+const open = yes => { top.classList.toggle('open', yes); menu.setAttribute('aria-expanded', yes); };
+menu.addEventListener('click', () => open(!top.classList.contains('open')));
+addEventListener('keydown', e => { if (e.key === 'Escape' && top.classList.contains('open')) { open(false); menu.focus(); } });
+document.addEventListener('click', e => { if (!top.contains(e.target)) open(false); });
+addEventListener('pageshow', () => open(false));
+
+/* A short note carried from the front page to the contact form. */
+const keep = {
+  set(k, v) { try { sessionStorage.setItem(k, v); } catch {} },
+  take(k) { try { const v = sessionStorage.getItem(k); sessionStorage.removeItem(k); return v; } catch { return null; } }
+};
+
 /* Hero: three switches. A click slides the next photo in behind a strip of light, in one move. */
 const shots = $$('.shot'), words = $$('.switches button');
 let on = 0, moving = [];
@@ -27,15 +41,15 @@ const flip = n => {
   ];
   moving[0].onfinish = () => old.classList.remove('old');
 };
-words.forEach((w, i) => w.addEventListener('click', () => { flip(i); $('#t' + i).checked = true; }));
-shots[0].classList.add('wake');
+words.forEach((w, i) => w.addEventListener('click', () => { flip(i); keep.set('tyyppi', i); }));
+if (shots[0]) shots[0].classList.add('wake');
 shots.forEach(s => { $('img', s).loading = 'eager'; });
 
 /* Services: the section is held in place and each photo slides in exactly as far as you have scrolled. */
 const track = $('.track'), rows = $$('.services li'), pane = $$('.pane img'), pinned = matchMedia('(min-width:901px) and (min-height:560px)');
 const span = () => track.offsetHeight - $('.cols').offsetHeight;
 const scrub = () => {
-  if (!pinned.matches) return;
+  if (!track || !pinned.matches) return;
   const head = $('.top').offsetHeight, last = rows.length - 1;
   const p = Math.min(1, Math.max(0, (head - track.getBoundingClientRect().top) / span())) * last;
   const at = Math.min(last - 1, Math.floor(p));
@@ -56,9 +70,9 @@ rows.forEach((r, i) => $('button', r).addEventListener('click', () => {
 }));
 
 /* Photos glide in with the scroll. Each one eases towards its place, and waits until it has loaded. */
-const glides = $$('.wall figure, .about figure, .vans, .services li').map(box => {
+const glides = $$('.wall figure, .about figure, .vans, .doors a, .services li').map(box => {
   const img = $('img', box), wall = box.matches('.wall figure');
-  return { box, img, parts: wall ? [...box.children] : [img], wall, full: box.matches('.about figure, .vans'), now: 0, ready: false };
+  return { box, img, parts: wall ? [...box.children] : [img], wall, full: box.matches('.about figure, .vans, .doors a'), now: 0, ready: false };
 });
 const soon = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
@@ -68,7 +82,7 @@ const soon = new IntersectionObserver(es => es.forEach(e => {
   if (g) g.img.decode().catch(() => {}).then(() => { g.ready = true; glide(); });
 }), { rootMargin: '150% 0px' });
 glides.forEach(g => soon.observe(g.box));
-soon.observe($('.pane'));
+if (track) soon.observe($('.pane'));
 let gliding = 0, last = 0;
 const step = t => {
   const dt = Math.min(50, t - last || 16), vh = innerHeight, vw = innerWidth;
@@ -96,17 +110,22 @@ addEventListener('scroll', glide, { passive: true });
 addEventListener('resize', glide);
 glide();
 const lineIO = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('drawn')), { threshold: .15 });
-lineIO.observe($('.mono'));
+$$('.mono').forEach(m => lineIO.observe(m));
 
-/* Forms */
-const form = $('#lomake'), note = $('.note', form), msg = $('#viesti');
-const go = el => { $('#yhteys').scrollIntoView(); setTimeout(() => el.focus({ preventScroll: true }), calm.matches ? 0 : 900); };
-$('.quick').addEventListener('submit', e => {
+/* Front page question: remember it and open the contact page. */
+const quick = $('.quick');
+if (quick) quick.addEventListener('submit', e => {
   e.preventDefault();
-  const q = $('#q').value.trim();
-  if (q && !msg.value.includes(q)) msg.value = (msg.value ? msg.value + '\n' : '') + q;
-  go($('#nimi'));
+  keep.set('viesti', $('#q').value.trim());
+  location.href = 'yhteys.html';
 });
+
+/* Contact form */
+const form = $('#lomake');
+if (form) {
+const note = $('.note', form), said = keep.take('viesti'), type = keep.take('tyyppi');
+if (said) $('#viesti').value = said;
+if (type && $('#t' + type)) $('#t' + type).checked = true;
 const need = { nimi: 'Kirjoita nimesi.', yht: 'Kirjoita puhelinnumero tai sähköposti, jotta voimme vastata.', viesti: 'Kerro lyhyesti, mitä tarvitset.' };
 const check = id => {
   const el = $('#' + id), bad = !el.value.trim(), em = el.nextElementSibling;
@@ -134,4 +153,5 @@ form.addEventListener('submit', async e => {
   } catch { note.textContent = `Lähetys ei onnistunut. Yritä uudelleen tai kirjoita osoitteeseen ${mail}.`; }
   btn.disabled = false; btn.textContent = 'Lähetä viesti';
 });
+}
 }
