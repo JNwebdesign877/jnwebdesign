@@ -158,17 +158,6 @@
    "sv": "Kvällsmat i levande ljus"
   }
  },
- "g-penkki": {
-  "file": "penkki",
-  "w": 1536,
-  "h": 2048,
-  "gallery": true,
-  "alt": {
-   "fi": "Pitkä penkki ikkunan alla",
-   "en": "Long bench under the window",
-   "sv": "Lång bänk under fönstret"
-  }
- },
  "g-talvi": {
   "file": "talvi",
   "w": 1536,
@@ -222,6 +211,16 @@
    "fi": "Puuportaat pihalle",
    "en": "Wooden steps to the yard",
    "sv": "Trätrappan ner till gården"
+  }
+ },
+ "table": {
+  "file": "penkki",
+  "w": 1536,
+  "h": 2048,
+  "alt": {
+   "fi": "Pitkä penkki ikkunan alla",
+   "en": "Long bench under the window",
+   "sv": "Lång bänk under fönstret"
   }
  }
 }

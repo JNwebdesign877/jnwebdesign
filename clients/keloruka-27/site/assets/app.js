@@ -9,98 +9,20 @@
   burger.onclick = () => burger.setAttribute('aria-expanded', nav.classList.toggle('open'));
   addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { burger.click(); burger.focus(); } });
 
-  // ---- map camera, shared by the walk and the Ruka page
-  const PL = { shop: 1, food: 1, rental: 1, eturinne: 1, kelorinne: 1, bus: 1 };
-  function makeMap(box) {
-    const cam = $('.cam', box), svg = $('.map-svg', box), pin = {}, route = {};
-    $$('.pin', svg).forEach(p => { const m = p.getAttribute('transform').match(/([\d.]+) ([\d.]+)/); pin[p.dataset.pin] = [p, +m[1], +m[2] + 60]; });
-    $$('.route', svg).forEach(r => route[r.dataset.route] = r);
-    let shown = null;
-    // Frame the cabin and a place together inside the free part of the box.
-    const look = (id, free) => {
-      const W = box.clientWidth, H = box.clientHeight, base = Math.max(W / 1600, H / 1000), ox = (W - 1600 * base) / 2, oy = (H - 1000 * base) / 2;
-      const f = free || { x: 0, y: 0, w: W, h: H };
-      const pts = id ? [[800, 600], [pin[id][1], pin[id][2]]] : [[430, 250], [1170, 1000]];
-      const x0 = Math.min(...pts.map(p => p[0])) - 130, x1 = Math.max(...pts.map(p => p[0])) + 130, y0 = Math.min(...pts.map(p => p[1])) - (id ? 150 : 0), y1 = Math.max(...pts.map(p => p[1])) + (id ? 110 : 0);
-      let k = Math.min(f.w / (x1 - x0), f.h / (y1 - y0), base * 1.75);
-      k = Math.max(k, base);
-      let tx = f.x + f.w / 2 - k * (x0 + x1) / 2, ty = f.y + f.h / 2 - k * (y0 + y1) / 2;
-      const s = k / base, lx = 120 * k, ly = 120 * k; // the drawing bleeds past its frame
-      tx = clamp(tx, W - 1600 * k - lx, lx); ty = clamp(ty, H - 1000 * k - ly, ly);
-      cam.style.transform = `translate(${tx - ox * s}px,${ty - oy * s}px) scale(${s})`;
-    };
-    const show = (id, free, keep) => {
-      const key = id + '|' + box.clientWidth + '|' + box.clientHeight; if (key === shown) return; shown = key;
-      const ids = Object.keys(PL), at = ids.indexOf(id);
-      ids.forEach((p, i) => { route[p].classList.toggle('on', calm || p === id || (keep && i < at)); pin[p][0].classList.toggle('on', p === id); });
-      look(id, free);
-    };
-    svg.style.overflow = 'visible';
-    new IntersectionObserver(e => svg.classList.toggle('still', !e[0].isIntersecting)).observe(box);
-    return { show };
-  }
-  function snow(cv) {
-    if (!cv || calm) return; const c = cv.getContext('2d'); let W, H, on = false, F = [];
-    new ResizeObserver(() => { W = cv.width = cv.clientWidth; H = cv.height = cv.clientHeight; F = Array.from({ length: Math.round(W / 13) }, () => [Math.random() * W, Math.random() * H, 1 + Math.random() * 2.4, Math.random() * 6]); }).observe(cv);
-    const draw = t => { if (!on) return; c.clearRect(0, 0, W, H); c.fillStyle = '#fff'; c.strokeStyle = 'rgb(61 74 134/.25)'; for (const f of F) { f[1] += f[2] * .32; if (f[1] > H + 5) { f[1] = -5; f[0] = Math.random() * W; } c.beginPath(); c.arc(f[0] + Math.sin(t / 1600 + f[3]) * 14, f[1], f[2], 0, 7); c.fill(); c.stroke(); } requestAnimationFrame(draw); };
-    new IntersectionObserver(e => { const was = on; on = e[0].isIntersecting; if (on && !was) requestAnimationFrame(draw); }).observe(cv);
-  }
-  $$('.snow').forEach(snow);
+  // ---- rooms: the photo beside the text changes as you scroll
+  const steps = $$('.step'), pics = $$('.frame .pic');
+  if (steps.length) { let cur = 0, q = false; const upd = () => { q = false; const mid = innerHeight * .55; let k = 0; steps.forEach((s, i) => { if (s.getBoundingClientRect().top < mid) k = i; }); if (k !== cur) { cur = k; pics.forEach((p, i) => p.classList.toggle('on', i === k)); } steps.forEach((s, i) => s.classList.toggle('on', i === cur)); };
+    addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(upd); } }, { passive: true }); upd(); }
 
-  // ---- the walk through the cabin
-  const walk = $('.walk');
-  if (walk && calm) $$('.route', walk).forEach(r => r.classList.add('on'));
-  if (walk && !calm) {
-    walk.classList.add('live');
-    const stage = $('.stage', walk), L = $$('.layer', walk), door = $('.door', walk), leaf = $('.leaf', walk), caps = $$('.cap', walk), tabs = $$('.tabs button', walk);
-    const inner = L.map(l => l.firstElementChild), map = makeMap($('.layer-map', walk)), plist = $$('.cap .place', walk), ids = Object.keys(PL);
-    const T = 1.25, N = L.length - 1, M = 4.2; let W, H, small, tab = -1;
-    const size = () => { W = stage.clientWidth; H = stage.clientHeight; small = W < 861; walk.style.setProperty('--len', `calc(${(N * T + M + 1) * 100}svh)`); };
-    const vh = () => innerHeight;
-    const frame = () => {
-      const s = clamp(-(walk.getBoundingClientRect().top - (innerHeight - H)) / vh(), 0, N * T + M);
-      const i = Math.min(N, Math.floor(s / T)), t = i < N ? (s - i * T) / T : 0, last = i === N;
-      const appear = soft(span(t, .16, .3)), open = soft(span(t, .3, .52)), go = span(t, .5, 1);
-      const dw = small ? W * .5 : Math.min(W * .2, H * .42), dh = Math.min(dw * 1.95, H * (small ? .52 : .74));
-      const bottom = small ? H * .6 : H - 52, cx0 = small ? W * .5 : W * .7, jamb = small ? 12 : 18;
-      const full = Math.max((W + jamb * 6) / dw, (H + jamb * 4) / dh) * 1.12, z = Math.pow(full, soft(go) * .35 + go * .65);
-      const w = dw * z, h = dh * z, cx = mix(cx0, W / 2, 1 - (full - z) / (full - 1)), cy = mix(bottom - dh / 2, H / 2, 1 - (full - z) / (full - 1));
-      const x = cx - w / 2, y = cy - h / 2;
-      L.forEach((l, j) => {
-        const on = j === i || (j === i + 1 && open > 0); l.classList.toggle('on', on); if (!on) return; l.style.zIndex = j;
-        l.classList.toggle('still', t > .5 && !last);
-        if (j === i) { l.style.clipPath = ''; l.style.transformOrigin = `${cx0}px ${bottom - dh / 2}px`; l.style.transform = !last && go > 0 ? `translate(${cx - cx0}px,${cy - (bottom - dh / 2)}px) scale(${z})` : ''; if (j < N) inner[j].style.transform = ''; }
-        else { l.style.transform = ''; l.style.clipPath = `inset(${Math.max(0, y)}px ${Math.max(0, W - x - w)}px ${Math.max(0, H - y - h)}px ${Math.max(0, x)}px)`; if (j < N) { inner[j].style.transformOrigin = `${cx}px ${cy}px`; inner[j].style.transform = `scale(${mix(1.16, 1, soft(go))})`; } }
-      });
-      const jb = jamb * Math.sqrt(z), vis = !last && appear > 0 && go < 1;
-      door.style.opacity = vis ? appear : 0; door.style.zIndex = N + 1;
-      if (vis) { door.style.borderWidth = `${jb}px ${jb}px 0`; door.style.width = w + jb * 2 + 'px'; door.style.height = h + jb + 'px'; door.style.transform = `translate(${x - jb}px,${y - jb}px) scale(${mix(.94, 1, appear)})`; leaf.style.transform = `rotateY(${-open * 104}deg)`; leaf.style.visibility = open < 1 ? 'visible' : 'hidden'; }
-      const cur = t > .8 ? i + 1 : i, capOn = t > .86 || t < .5;
-      caps.forEach((c, j) => c.classList.toggle('on', j === cur && capOn));
-      if (cur !== tab) { tab = cur; tabs.forEach((b, j) => { if (j === cur) { b.setAttribute('aria-current', 'step'); if (small) b.parentElement.scrollTo({ left: b.offsetLeft - W / 2 + b.offsetWidth / 2, behavior: 'smooth' }); } else b.removeAttribute('aria-current'); }); }
-      const m = s - N * T, k = m < .35 ? -1 : Math.min(5, Math.floor((m - .35) / .6)), id = ids[k] || null;
-      if (i >= N - 1) { plist.forEach((p, j) => p.classList.toggle('on', j === (small ? Math.max(0, k) : k))); map.show(id, small ? { x: 0, y: 20, w: W, h: H - 230 } : { x: W * .38, y: 20, w: W * .6, h: H - 90 }, true); }
-    };
-    let q = false; const tick = () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; frame(); }); } };
-    size(); frame(); addEventListener('scroll', tick, { passive: true }); new ResizeObserver(() => { size(); frame(); }).observe(stage);
-    tabs.forEach((b, j) => b.onclick = () => scrollTo({ top: walk.offsetTop - (innerHeight - H) + j * T * vh() + 2, behavior: 'smooth' }));
-  }
-
-  // ---- tap map on the Ruka page
-  const tap = $('.tapmap');
-  if (tap) { const box = $('.cam-box', tap), map = makeMap(box), bs = $$('.place', tap); let cur = null;
-    const set = id => { cur = id; map.show(id, null, false); bs.forEach(b => { const on = b.dataset.place === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); };
-    bs.forEach(b => b.onclick = () => set(cur === b.dataset.place ? null : b.dataset.place)); set(null); new ResizeObserver(() => map.show(cur, null, false)).observe(box); }
+  // ---- distance map: the lines draw once, then a place can be picked
+  const near = $('.near');
+  if (near) { const all = $$('[data-p]', near), set = id => all.forEach(e => e.classList.toggle('on', e.dataset.p === id));
+    new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { near.classList.add('drawn'); o.disconnect(); } }, { threshold: .35 }).observe($('.map', near));
+    $$('button', near).forEach(b => { b.onmouseenter = b.onfocus = b.onclick = () => set(b.dataset.p); }); $('.places', near).onmouseleave = () => set(null); }
 
   // ---- larger photo
   const box = $('.box');
   document.addEventListener('click', e => { const s = e.target.closest('.shot'); if (s) { const i = $('img', box); i.src = s.dataset.full; i.alt = $('img', s).alt; box.showModal(); } else if (e.target === box || e.target.closest('.box .btn')) box.close(); });
-
-  // ---- gallery
-  const strip = $('.strip');
-  if (strip) { const step = d => strip.scrollBy({ left: d * (strip.firstElementChild.offsetWidth + 16), behavior: calm ? 'auto' : 'smooth' }), a = $$('.gal .arr');
-    a.forEach(b => b.onclick = () => step(+b.dataset.dir)); const up = () => { a[0].disabled = strip.scrollLeft < 4; a[1].disabled = strip.scrollLeft > strip.scrollWidth - strip.clientWidth - 4; }; strip.addEventListener('scroll', up, { passive: true }); up();
-    strip.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); step(e.key === 'ArrowLeft' ? -1 : 1); } }); }
 
   // ---- booking request
   const form = $('#bookform'); if (!form) return;
