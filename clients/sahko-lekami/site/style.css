@@ -95,12 +95,8 @@ h3 button{display:block;width:100%;padding:0;border:0;background:none;font-stret
 .wall{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(24px,2.6vw,40px) clamp(10px,1.2vw,18px);margin-top:clamp(24px,4vw,56px)}
 .wall .w{grid-column:span 8}.wall .t,.wall .m{grid-column:span 4}.wall .f{grid-column:span 12}
 .wall figure{display:flex;flex-direction:column}
-.wall figure>*{transition:transform 1.15s var(--ease),opacity .8s}
-.wall .out>*{transform:translate(calc(var(--from)*38vw),calc((1 - var(--from)*var(--from))*160px));opacity:0}
-.about img,.vans img{transition:transform 1.4s var(--ease)}
-.about .out img,.vans.out img{transform:translateX(-100%)}
 .vans{overflow:hidden}
-.work{overflow-x:clip}
+.work,.services{overflow-x:clip}
 .wall img{width:100%;object-fit:cover;flex:1}
 .wall .w img,.wall .t img{height:clamp(300px,44vw,660px);flex:none}.wall .m img{aspect-ratio:4/5}.wall .f img{height:clamp(240px,34vw,520px)}
 .wall figcaption{margin-top:12px;color:#dfe6d2}

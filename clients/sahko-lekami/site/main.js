@@ -55,17 +55,46 @@ rows.forEach((r, i) => $('button', r).addEventListener('click', () => {
   if (pinned.matches) scrollTo({ top: scrollY + track.getBoundingClientRect().top - $('.top').offsetHeight + span() * i / (rows.length - 1) });
 }));
 
-/* Photos further down slide in from the nearest side, once, as they arrive. */
-if (!calm.matches) {
-  const slideIO = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.remove('out'); slideIO.unobserve(e.target); }
-  }), { rootMargin: '0px 0px -22% 0px' });
-  $$('.wall figure, .about figure, .vans').forEach(f => {
-    const r = f.getBoundingClientRect(), mid = (r.left + r.width / 2) / innerWidth;
-    f.style.setProperty('--from', f.matches('.wall figure') && mid > .55 ? 1 : f.matches('.wall figure') && mid > .45 ? 0 : -1);
-    if (r.top > innerHeight * .8) { f.classList.add('out'); slideIO.observe(f); }
+/* Photos glide in with the scroll. Each one eases towards its place, and waits until it has loaded. */
+const glides = $$('.wall figure, .about figure, .vans, .services li').map(box => {
+  const img = $('img', box), wall = box.matches('.wall figure');
+  return { box, img, parts: wall ? [...box.children] : [img], wall, full: box.matches('.about figure, .vans'), now: 0, ready: false };
+});
+const soon = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  soon.unobserve(e.target);
+  e.target.querySelectorAll('img').forEach(i => { i.loading = 'eager'; });
+  const g = glides.find(x => x.box === e.target);
+  if (g) g.img.decode().catch(() => {}).then(() => { g.ready = true; glide(); });
+}), { rootMargin: '150% 0px' });
+glides.forEach(g => soon.observe(g.box));
+soon.observe($('.pane'));
+let gliding = 0, last = 0;
+const step = t => {
+  const dt = Math.min(50, t - last || 16), vh = innerHeight, vw = innerWidth;
+  last = t;
+  let busy = false;
+  const spots = glides.map(g => g.box.getBoundingClientRect()); /* read everything first, then write */
+  glides.forEach((g, i) => {
+    const r = spots[i];
+    if (!r.height || (g.box.matches('li') && pinned.matches)) { g.parts.forEach(p => { p.style.transform = p.style.opacity = ''; }); return; }
+    const goal = g.ready ? Math.min(1, Math.max(0, (vh * 1.02 - r.top) / (vh * .5))) : 0;
+    g.now += (goal - g.now) * (1 - Math.exp(-dt / 170));
+    if (Math.abs(goal - g.now) < .001) g.now = goal; else busy = true;
+    const k = (1 - g.now) ** 2, mid = (r.left + r.width / 2) / vw;
+    const side = !g.wall ? (g.box.matches('li') && rows.indexOf(g.box) % 2 ? 1 : -1) : mid > .55 ? 1 : mid < .45 ? -1 : r.width > vw * .7 ? (i % 2 ? 1 : -1) : 0;
+    const x = g.full ? -r.width * k : side * vw * .42 * k, y = g.full ? 0 : vh * .1 * k;
+    g.parts.forEach(p => {
+      p.style.transform = k && !calm.matches ? `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)` : '';
+      p.style.opacity = g.full && !calm.matches ? '' : Math.min(1, g.now * 1.8).toFixed(3);
+    });
   });
-}
+  gliding = busy ? requestAnimationFrame(step) : 0;
+};
+const glide = () => { if (!gliding) { last = 0; gliding = requestAnimationFrame(step); } };
+addEventListener('scroll', glide, { passive: true });
+addEventListener('resize', glide);
+glide();
 const lineIO = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('drawn')), { threshold: .15 });
 lineIO.observe($('.mono'));
 
