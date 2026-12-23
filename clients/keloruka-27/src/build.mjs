@@ -1,16 +1,16 @@
 // node src/build.mjs  -> writes the 12 pages into site/
 import fs from 'node:fs'; import path from 'node:path';
-import { S, pages } from './strings.mjs'; import { mapSvg, places } from './map.mjs';
+import { S, pages } from './strings.mjs'; import { B } from '../b/src/strings.mjs'; import { mapSvg, places } from './map.mjs';
 const root = path.join(import.meta.dirname, '..'), out = path.join(root, 'site');
 const cfg = JSON.parse(fs.readFileSync(path.join(root, 'src/config.json')));
 const photos = JSON.parse(fs.readFileSync(path.join(root, 'src/photos.json')));
-const langs = ['fi', 'en', 'sv'];
+const langs = ['en', 'fi', 'sv']; // most guests come from abroad, so English is the first language
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const v = Date.now().toString(36);
 const sky = fs.readFileSync(path.join(root, 'src/sky.txt'), 'utf8'); // made by src/sky.py
 for (const l of langs) for (const k of ['home', 'cabin', 'ruka', 'book']) {
-  const s = S[l], up = l === 'fi' ? '' : '../', dir = l === 'fi' ? '' : l + '/';
-  const url = (kk, ll = l) => { const f = (ll === 'fi' ? '' : ll + '/') + pages[ll][kk]; return ll === l ? pages[l][kk] : up + f; };
+  const s = S[l], up = l === 'en' ? '' : '../', dir = l === 'en' ? '' : l + '/';
+  const url = (kk, ll = l) => { const f = (ll === 'en' ? '' : ll + '/') + pages[ll][kk]; return ll === l ? pages[l][kk] : up + f; };
   const pic = (slot, o = {}) => {
     const p = photos[slot];
     if (!p) return `<div class="ph" role="img" aria-label="${esc(s.alt[slot] ?? slot)}"><span>${s.ph}</span></div>`;
@@ -29,6 +29,7 @@ for (const l of langs) for (const k of ['home', 'cabin', 'ruka', 'book']) {
     home: () => `
 <div class="story"><section class="hero"><div class="stage">${pic('outside', { sizes: 'max(100vw, 125vh)', eager: true })}${layer('dusk', 'pimea')}<canvas class="aurora" data-sky="${sky}" aria-hidden="true"></canvas></div>
 <div class="wrap"><div><h1>${s.walk.outside[0]}</h1><p>${s.walk.outside[1]}</p></div><div class="cta"><p class="hint" aria-hidden="true">${s.hint}<svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></p>${btn('book', s.bookCta)}</div></div></section></div>
+<section class="intro"><div class="wrap"><h2>${B[l].h1}</h2><div>${B[l].intro.map(x => `<p>${x}</p>`).join('')}</div></div></section>
 <section class="walk" aria-label="${s.walkLabel}"><div class="wrap">
 <div class="frame" aria-hidden="true">${walk.map((w, i) => `<div class="pic${i ? '' : ' on'}">${pic(w[0], { sizes: '520px' })}</div>`).join('')}</div>
 <div class="steps">${walk.map(w => `<article class="step">${shot(w[0])}<h2>${w[1][0]}</h2><p>${w[1][1]}</p></article>`).join('')}</div></div></section>
@@ -66,7 +67,7 @@ ${ask}`,
   }[k]();
   const html = `<!DOCTYPE html>
 <html lang="${l}"><head><meta charset="utf-8"><title>${s.title[k]}</title>
-<meta name="description" content="${esc(s.desc[k])}">${l === 'fi' && k === 'home' ? '\n<meta name="claude:search" content="Website for a log cabin rental at Ruka in Finnish Lapland. Opens on a full-screen night photo of the cabin; scrolling lights the windows one by one and then starts northern lights, shows the rooms one by one, a simple map of distances to the slopes and shop, and lets a visitor send an inquiry with dates and group size. Light, simple pages with one deep red accent, in Finnish, English and Swedish.">' : ''}
+<meta name="description" content="${esc(s.desc[k])}">${l === 'en' && k === 'home' ? '\n<meta name="claude:search" content="Website for a log cabin rental at Ruka in Finnish Lapland. Opens on a full-screen night photo of the cabin; scrolling lights the windows one by one and then starts northern lights, shows the rooms one by one, a simple map of distances to the slopes and shop, and lets a visitor send an inquiry with dates and group size. Light, simple pages with one deep red accent, in English, Finnish and Swedish.">' : ''}
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#fbfaf8">
 ${langs.map(x => `<link rel="alternate" hreflang="${x}" href="${url(k, x)}">`).join('')}
 <link rel="preload" href="${up}assets/fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
