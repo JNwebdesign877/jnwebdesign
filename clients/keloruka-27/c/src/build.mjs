@@ -26,7 +26,7 @@ function page(l) {
   return `<!DOCTYPE html>
 <html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(t.title)}</title><meta name="description" content="${esc(t.desc)}"><meta name="theme-color" content="#0b1230">
 ${langs.map(x => `<link rel="alternate" hreflang="${x}" href="${link(x)}">`).join('')}<link rel="preload" href="${up}assets/fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${up}assets/fonts/youngserif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${up}assets/fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%239c1c1a'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-weight='700' font-size='18' fill='%23fff' text-anchor='middle'%3E27%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="${up}assets/style.css?v=${v}"><script>document.documentElement.classList.add('js')</script></head>
 <body><a class="skip" href="#main">${s.skip}</a>
