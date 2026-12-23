@@ -15,17 +15,30 @@ words.forEach((w, i) => w.addEventListener('click', () => { flip(i); $('#t' + i)
 flip(0);
 shots.forEach(s => { $('img', s).loading = 'eager'; });
 
-/* Services: the row in the middle of the screen lights its photo. */
-const rows = $$('.services li'), pane = $$('.pane img');
-let cur = 0;
-const show = n => {
-  if (n === cur) return;
-  pane.forEach((p, i) => { p.classList.toggle('was', i === cur); p.classList.toggle('on', i === n); });
-  cur = n;
+/* Services: the section is held in place and each photo wipes in exactly as far as you have scrolled. */
+const track = $('.track'), rows = $$('.services li'), pane = $$('.pane img'), pinned = matchMedia('(min-width:901px) and (min-height:560px)');
+const span = () => track.offsetHeight - $('.cols').offsetHeight;
+const scrub = () => {
+  if (!pinned.matches) return;
+  const head = $('.top').offsetHeight, last = rows.length - 1;
+  const p = Math.min(1, Math.max(0, (head - track.getBoundingClientRect().top) / span())) * last;
+  const at = Math.min(last - 1, Math.floor(p));
+  const w = Math.min(1, Math.max(0, (p - at - .25) / .5)); /* photo rests, wipes, rests */
+  pane.forEach((img, i) => {
+    img.style.clipPath = i <= at ? 'none' : i === at + 1 ? `inset(${100 - w * 100}% 0 0 0)` : 'inset(100% 0 0 0)';
+    img.style.transform = i === at ? `translateY(${-w * 8}%)` : '';
+  });
+  const now = at + (w >= .5 ? 1 : 0);
+  rows.forEach((r, i) => r.classList.toggle('on', i === now));
 };
-const rowIO = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && show(rows.indexOf(e.target))), { rootMargin: '-45% 0px -45% 0px' });
-rows.forEach(r => rowIO.observe(r));
-rows.forEach((r, i) => r.addEventListener('pointerenter', e => e.pointerType === 'mouse' && show(i)));
+let due = 0;
+const queue = () => { due ||= requestAnimationFrame(() => { due = 0; scrub(); }); };
+addEventListener('scroll', queue, { passive: true });
+addEventListener('resize', queue);
+scrub();
+rows.forEach((r, i) => $('button', r).addEventListener('click', () => {
+  if (pinned.matches) scrollTo({ top: scrollY + track.getBoundingClientRect().top - $('.top').offsetHeight + span() * i / (rows.length - 1) });
+}));
 
 /* Work wall: each photo switches on once, as it arrives. */
 if (!calm.matches) {

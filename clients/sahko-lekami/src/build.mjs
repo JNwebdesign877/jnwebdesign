@@ -106,13 +106,13 @@ ${cfg.noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta name="them
 </section>
 
 <section class="services" id="palvelut">
-  <h2>Mitä teemme</h2>
-  <div class="cols">
-    <div class="pane" aria-hidden="true">${services.map((s, i) => img(s[2], [800, 1500], '', '50vw', s[3], `loading="lazy"${i ? '' : ' class="on"'}`)).join('')}</div>
+  <div class="track" style="--n:${services.length}"><div class="cols">
+    <div class="pane" aria-hidden="true">${services.map((s, i) => img(s[2], [800, 1500], '', '50vw', s[3], `loading="lazy"`)).join('')}</div>
+    <div class="list"><h2>Mitä teemme</h2>
     <ul>${services.map((s, i) => `
-      <li${i ? '' : ' class="on"'}>${img(s[2], [800, 1500], s[4], '(max-width:900px) 100vw, 1px', s[3])}<h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('')}
-    </ul>
-  </div>
+      <li${i ? '' : ' class="on"'}>${img(s[2], [800, 1500], s[4], '(max-width:900px) 100vw, 1px', s[3])}<h3><button type="button">${s[0]}</button></h3><div class="more"><p>${s[1]}</p></div></li>`).join('')}
+    </ul></div>
+  </div></div>
   <p class="also"><b>Lisäksi</b> sähköautojen latausasemat, aurinkopaneelit sekä antennit, tietoverkot ja turvajärjestelmät.</p>
 </section>
 
