@@ -14,7 +14,8 @@ for (const l of langs) for (const k of ['home', 'cabin', 'ruka', 'book']) {
     const p = photos[slot];
     if (!p) return `<div class="ph" role="img" aria-label="${esc(s.alt[slot] ?? slot)}"><span>${s.ph}</span></div>`;
     const alt = p.alt?.[l] ?? s.alt[slot] ?? '';
-    return `<img src="${up}assets/img/${p.file}-1600.jpg" srcset="${up}assets/img/${p.file}-900.jpg 900w, ${up}assets/img/${p.file}-1600.jpg ${p.w}w" sizes="${o.sizes ?? '100vw'}" width="${p.w}" height="${p.h}" alt="${esc(alt)}"${p.pos ? ` style="object-position:${p.pos}"` : ''}${o.eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+    const img = `<img src="${up}assets/img/${p.file}-1600.jpg" srcset="${up}assets/img/${p.file}-900.jpg 900w, ${up}assets/img/${p.file}-1600.jpg ${p.w}w" sizes="${o.sizes ?? '100vw'}" width="${p.w}" height="${p.h}" alt="${esc(alt)}"${p.pos ? ` style="object-position:${p.pos}"` : ''}${o.eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+    return p.m ? `<picture><source media="(max-width:860px)" srcset="${up}assets/img/${p.m}-900.jpg 900w, ${up}assets/img/${p.m}-1600.jpg 1536w" sizes="100vw">${img}</picture>` : img;
   };
   const plate = `<span class="plate" aria-hidden="true">27</span>`;
   const btn = (kk, t, c = '') => `<a class="btn ${c}" href="${url(kk)}">${t}</a>`;
@@ -31,17 +32,18 @@ ${rooms.map((r, i) => `<div class="layer" data-room="${r}">${pic(r, { eager: !i 
 <div class="caps">${[...rooms, 'map'].map((r, i) => `<div class="cap" data-cap="${r}">${i ? `<h2>${s.walk[r][0]}</h2>` : `<h1>${s.walk[r][0]}</h1>`}<p>${s.walk[r][1]}</p>${i ? '' : btn('book', s.bookCta)}${r === 'map' ? placeList('div') + `<p class="note">${s.mapNote}</p>` : ''}</div>`).join('')}</div>
 <nav class="tabs" aria-label="${s.roomsLabel}">${[...rooms, 'map'].map(r => `<button type="button" data-go="${r}">${s.tab[r]}</button>`).join('')}</nav>
 </div></section>
-<section class="story"><div class="wrap two"><div><h2>${s.homeTitle}</h2><p class="lead">${s.homeText}</p>${btn('cabin', s.cabinCta, 'line')}</div><div><h3>${s.factsTitle}</h3>${facts}</div></div></section>
+<section class="story"><div class="wrap two"><div><h2>${s.homeTitle}</h2><p class="lead">${s.homeText}</p>${btn('cabin', s.cabinCta, 'line')}<figure class="still">${pic('h-story', { sizes: '(max-width:800px) 100vw, 45vw' })}</figure></div><div><h3>${s.factsTitle}</h3>${facts}</div></div></section>
 ${price}`,
     cabin: () => {
       const g = Object.keys(photos).filter(x => photos[x].gallery);
       return `
 <section class="top"><div class="wrap"><h1>${s.cabinH}</h1><p class="lead">${s.cabinIntro}</p></div></section>
 ${s.rooms.map((r, i) => `<section class="room r${i}"><figure>${pic(r[0], { eager: !i, sizes: '(max-width:800px) 100vw, 66vw' })}</figure><div><h2>${r[1]}</h2><p>${r[2]}</p></div></section>`).join('\n')}
+<section class="pair"><figure>${pic('bed-double', { sizes: '(max-width:800px) 100vw, 50vw' })}</figure><figure>${pic('bed-twin', { sizes: '(max-width:800px) 100vw, 50vw' })}</figure></section>
 <section class="beds logs"><div class="wrap"><h2>${s.bedsTitle}</h2><p class="lead">${s.bedsText}</p>
 <ol class="doors">${[1, 2, 3, 4, 5].map(n => `<li class="${n === 5 ? 'own' : ''}"><div class="mini"><svg viewBox="0 0 60 70" aria-hidden="true"><path d="M6 66V14q0-6 6-6h36q6 0 6 6v52M6 56h48M6 38h48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 24h15v11H12zM33 24h15v11H33z" fill="currentColor"/></svg></div><b>${s.room} ${n}</b><span>${s.two}</span>${n === 5 ? `<em>${s.own}</em>` : ''}</li>`).join('')}</ol>
 <p class="xtra"><b>+ 2 × ${s.extra.toLowerCase()}</b> ${s.extraNote}</p></div></section>
-${g.length ? `<section class="gal"><div class="wrap galhead"><h2>${s.galleryTitle}</h2><div><button type="button" class="arr" data-dir="-1" aria-label="${s.prev}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="arr" data-dir="1" aria-label="${s.next}"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="strip" tabindex="0" role="group" aria-label="${s.galleryTitle}">${g.map(x => `<figure>${pic(x, { sizes: '(max-width:800px) 86vw, 760px' })}</figure>`).join('')}</div></section>` : ''}
+${g.length ? `<section class="gal"><div class="wrap galhead"><h2>${s.galleryTitle}</h2><div><button type="button" class="arr" data-dir="-1" aria-label="${s.prev}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="arr" data-dir="1" aria-label="${s.next}"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="strip" tabindex="0" role="group" aria-label="${s.galleryTitle}">${g.map(x => `<figure style="aspect-ratio:${photos[x].w}/${photos[x].h}">${pic(x, { sizes: '(max-width:800px) 86vw, 760px' })}</figure>`).join('')}</div></section>` : ''}
 <section class="story"><div class="wrap two"><h2>${s.factsTitle}</h2>${facts}</div></section>
 ${price}`;
     },
@@ -49,7 +51,7 @@ ${price}`;
 <section class="tapmap"><div class="cam-box"><div class="cam">${mapSvg(esc(s.mapLabel))}</div><canvas class="snow" aria-hidden="true"></canvas></div>
 <div class="panel"><h1>${s.rukaH}</h1><p>${s.rukaIntro}</p>${placeList('button')}<p class="note">${s.mapNote}</p></div></section>
 <section class="area"><div class="wrap"><h2>${s.areaTitle}</h2><ul class="three">${s.area.map(a => `<li><h3>${a[0]}</h3><p>${a[1]}</p></li>`).join('')}</ul><p class="note">${s.areaSource}</p></div></section>
-<section class="story"><div class="wrap two"><h2>${s.arriveTitle}</h2><dl class="facts wide">${s.arrive.map(a => `<div><dt>${a[0]}</dt><dd>${a[1]}</dd></div>`).join('')}</dl></div></section>
+<section class="story"><div class="wrap two"><div><h2>${s.arriveTitle}</h2><p class="lead">${s.address}</p><a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=66.166116,29.137218" target="_blank" rel="noopener">${s.mapsLink}</a></div><dl class="facts wide">${s.arrive.map(a => `<div><dt>${a[0]}</dt><dd>${a[1]}</dd></div>`).join('')}</dl></div></section>
 ${price}`,
     book: () => { const f = s.f; return `
 <section class="top"><div class="wrap"><h1>${s.bookH}</h1><p class="lead">${s.bookIntro}</p></div></section>

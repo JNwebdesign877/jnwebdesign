@@ -40,7 +40,7 @@ export function mapSvg(label) {
     T.push([Math.round(x), Math.round(y), .62 + rnd() * .5 + y / 2600]);
   }
   T.sort((a, b) => a[1] - b[1]);
-  const lift = (base, top) => { const id = 'l' + base[0]; let ch = ''; for (let i = 0; i < 6; i++) ch += `<g class="chair" style="offset-path:path('M${base[0]} ${base[1] - 30}L${top[0]} ${top[1]}');animation-delay:${-i * 3}s"><path d="M0 0v9M-6 9h12v6h-12z" stroke="#2b170d" stroke-width="2" fill="#c8371b"/></g>`; return `<path d="M${base[0]} ${base[1] - 30}L${top[0]} ${top[1]}" stroke="#2b170d" stroke-width="2.5"/>${[.25, .5, .75].map(t => { const x = base[0] + (top[0] - base[0]) * t, y = base[1] - 30 + (top[1] - base[1] + 30) * t; return `<path d="M${x} ${y}v26M${x - 9} ${y}h18" stroke="#2b170d" stroke-width="3"/>`; }).join('')}${ch}`; };
+  const lift = (base, top) => { const id = 'l' + base[0]; let ch = ''; for (let i = 0; i < 6; i++) ch += `<g class="chair" style="offset-path:path('M${base[0]} ${base[1] - 30}L${top[0]} ${top[1]}');animation-delay:${-i * 3}s"><path d="M0 0v9M-6 9h12v6h-12z" stroke="#2b170d" stroke-width="2" fill="#b3212d"/></g>`; return `<path d="M${base[0]} ${base[1] - 30}L${top[0]} ${top[1]}" stroke="#2b170d" stroke-width="2.5"/>${[.25, .5, .75].map(t => { const x = base[0] + (top[0] - base[0]) * t, y = base[1] - 30 + (top[1] - base[1] + 30) * t; return `<path d="M${x} ${y}v26M${x - 9} ${y}h18" stroke="#2b170d" stroke-width="3"/>`; }).join('')}${ch}`; };
   const piste = ([b, tx, ty, w]) => `<path d="M${tx - w * .4} ${ty}C${tx - w} ${ty + 90} ${b[0] - w * 1.3} ${b[1] - 120} ${b[0] - w * .9} ${b[1] + 10}H${b[0] + w * .9}C${b[0] + w * .4} ${b[1] - 120} ${tx + w * .5} ${ty + 90} ${tx + w * .5} ${ty}Z" fill="#fff"/>`;
   const lamps = pistes.flatMap(([b, tx, ty, w]) => [.2, .45, .7].map(t => `<circle cx="${b[0] + (tx - b[0]) * t - w * .9}" cy="${b[1] + (ty - b[1]) * t}" r="5" fill="#ffd27a"/>`)).join('');
   const road = 'M-120 880C160 780 420 900 700 868S1090 810 1172 660S1310 530 1440 520S1640 560 1760 540';
@@ -58,11 +58,11 @@ ${places.map((p, i) => `<path class="route" data-route="${p.id}" d="${curve(p.p,
 ${lift(P.eturinne, [760, 60])}${lift(P.kelorinne, [1010, 50])}${lamps}
 ${T.map(t => tree(...t)).join('')}
 ${house(P.food[0] - 26, P.food[1] - 8, 104, 46, '#7d2a1c', { win: 4 })}${house(P.food[0] + 44, P.food[1] + 6, 56, 34, '#b4531f', { win: 2 })}
-${house(P.shop[0], P.shop[1] + 8, 86, 38, '#c8371b', { win: 3 })}
-${house(P.rental[0], P.rental[1], 76, 36, '#2f6b67', { win: 2 })}<path d="M${P.rental[0] + 46} ${P.rental[1]}v-46M${P.rental[0] + 54} ${P.rental[1]}v-46M${P.rental[0] + 62} ${P.rental[1]}v-40" stroke="#c8371b" stroke-width="4" stroke-linecap="round"/>
+${house(P.shop[0], P.shop[1] + 8, 86, 38, '#b3212d', { win: 3 })}
+${house(P.rental[0], P.rental[1], 76, 36, '#2f6b67', { win: 2 })}<path d="M${P.rental[0] + 46} ${P.rental[1]}v-46M${P.rental[0] + 54} ${P.rental[1]}v-46M${P.rental[0] + 62} ${P.rental[1]}v-40" stroke="#b3212d" stroke-width="4" stroke-linecap="round"/>
 ${house(P.eturinne[0], P.eturinne[1] + 6, 54, 28, '#5b321a', { win: 1 })}${house(P.kelorinne[0], P.kelorinne[1] + 6, 54, 28, '#5b321a', { win: 1 })}
 <g transform="translate(${P.bus[0]} ${P.bus[1]})"><path d="M0 0v-54" stroke="#2b170d" stroke-width="5"/><rect x="-17" y="-80" width="34" height="30" rx="4" fill="#3d4a86"/><path d="M-9-70h18v11h-18zM-6-56v3M6-56v3" stroke="#fff" stroke-width="3"/></g>
-<g class="bus" style="offset-path:path('${road}')"><rect x="-34" y="-34" width="68" height="28" rx="6" fill="#c8371b"/><path d="M-27-28h13v10h-13zM-9-28h13v10H-9zM9-28h17v10H9z" fill="#ffe3a8"/><circle cx="-19" cy="-5" r="6" fill="#2b170d"/><circle cx="19" cy="-5" r="6" fill="#2b170d"/></g>
+<g class="bus" style="offset-path:path('${road}')"><rect x="-34" y="-34" width="68" height="28" rx="6" fill="#b3212d"/><path d="M-27-28h13v10h-13zM-9-28h13v10H-9zM9-28h17v10H9z" fill="#ffe3a8"/><circle cx="-19" cy="-5" r="6" fill="#2b170d"/><circle cx="19" cy="-5" r="6" fill="#2b170d"/></g>
 <g class="home"><ellipse cx="${C[0]}" cy="${C[1]}" rx="96" ry="34" fill="#ffe0a0" opacity=".75"/>${house(C[0], C[1] + 8, 112, 50, '#b9722f', { win: 3, logs: true })}<path d="M${C[0] + 26} ${C[1] - 72}v-34h16v44z" fill="#5b321a"/><g class="smoke" fill="#fff"><circle cx="${C[0] + 34}" cy="${C[1] - 116}" r="9"/><circle cx="${C[0] + 42}" cy="${C[1] - 136}" r="12"/><circle cx="${C[0] + 38}" cy="${C[1] - 160}" r="15"/></g></g>
 ${places.map(p => `<g class="pin" data-pin="${p.id}" transform="translate(${p.p[0]} ${p.p[1] - (p.id === 'bus' ? 96 : 92)})"><path d="M0 0l-9-14h18z" fill="#2b170d"/><rect x="-46" y="-46" width="92" height="34" rx="5" fill="#2b170d"/><text y="-22">${p.m} m</text></g>`).join('')}
 </svg>`;

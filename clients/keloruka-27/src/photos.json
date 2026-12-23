@@ -1,1 +1,221 @@
-{}
+{
+ "outside": {
+  "file": "talvi-ilta",
+  "w": 2048,
+  "h": 1536,
+  "pos": "50% 58%",
+  "m": "talvi-ilta-pysty"
+ },
+ "living": {
+  "file": "olohuone",
+  "w": 1536,
+  "h": 2048,
+  "pos": "50% 63%"
+ },
+ "kitchen": {
+  "file": "kynttilat",
+  "w": 2048,
+  "h": 1536,
+  "pos": "50% 62%",
+  "m": "ruokapoyta-pysty",
+  "alt": {
+   "fi": "Kynttilät ruokapöydällä, taustalla keittiö",
+   "en": "Candles on the dining table, with the kitchen behind",
+   "sv": "Ljus på matbordet med köket i bakgrunden"
+  }
+ },
+ "bedroom": {
+  "file": "makuuhuone",
+  "w": 1536,
+  "h": 2048,
+  "pos": "50% 86%"
+ },
+ "sauna": {
+  "file": "sauna",
+  "w": 1536,
+  "h": 2048,
+  "pos": "50% 78%"
+ },
+ "c-living": {
+  "file": "takka",
+  "w": 1536,
+  "h": 2048,
+  "pos": "50% 74%",
+  "alt": {
+   "fi": "Olohuone ja kivitakka",
+   "en": "Living room with the stone fireplace",
+   "sv": "Vardagsrum med öppen spis i sten"
+  }
+ },
+ "c-dining": {
+  "file": "ruokailutila",
+  "w": 2048,
+  "h": 1536,
+  "pos": "50% 60%",
+  "alt": {
+   "fi": "Pitkä puupöytä ja penkit",
+   "en": "Long wooden table with benches",
+   "sv": "Långt träbord med bänkar"
+  }
+ },
+ "c-kitchen": {
+  "file": "keittio",
+  "w": 1536,
+  "h": 2048,
+  "pos": "50% 45%",
+  "alt": {
+   "fi": "Musta keittiö hirsiseinien keskellä",
+   "en": "Black kitchen framed by log walls",
+   "sv": "Svart kök mellan timmerväggar"
+  }
+ },
+ "c-sauna": {
+  "file": "sauna",
+  "w": 1536,
+  "h": 2048,
+  "pos": "50% 78%"
+ },
+ "c-porch": {
+  "file": "kuisti",
+  "w": 1536,
+  "h": 2048,
+  "pos": "50% 55%",
+  "alt": {
+   "fi": "Lasitettu kuisti ja lampaantaljat",
+   "en": "Glazed porch with sheepskins",
+   "sv": "Inglasad veranda med fårskinn"
+  }
+ },
+ "bed-double": {
+  "file": "parivuode",
+  "w": 1536,
+  "h": 2048,
+  "pos": "50% 70%",
+  "alt": {
+   "fi": "Makuuhuone, jossa parivuode",
+   "en": "Bedroom with a double bed",
+   "sv": "Sovrum med dubbelsäng"
+  }
+ },
+ "bed-twin": {
+  "file": "makuuhuone",
+  "w": 1536,
+  "h": 2048,
+  "pos": "50% 86%",
+  "alt": {
+   "fi": "Makuuhuone, jossa kaksi vuodetta",
+   "en": "Bedroom with two single beds",
+   "sv": "Sovrum med två enkelsängar"
+  }
+ },
+ "h-story": {
+  "file": "iltapala",
+  "w": 1536,
+  "h": 2048,
+  "pos": "50% 60%",
+  "alt": {
+   "fi": "Iltapala pöydässä kynttilänvalossa",
+   "en": "Evening snacks by candlelight",
+   "sv": "Kvällsmat i levande ljus"
+  }
+ },
+ "g-eteinen": {
+  "file": "eteinen",
+  "w": 1541,
+  "h": 2048,
+  "gallery": true,
+  "alt": {
+   "fi": "Eteinen",
+   "en": "Hallway",
+   "sv": "Hallen"
+  }
+ },
+ "g-penkki": {
+  "file": "penkki",
+  "w": 1536,
+  "h": 2048,
+  "gallery": true,
+  "alt": {
+   "fi": "Pitkä penkki ikkunan alla",
+   "en": "Long bench under the window",
+   "sv": "Lång bänk under fönstret"
+  }
+ },
+ "g-kuisti-ilta": {
+  "file": "kuisti-ilta",
+  "w": 1536,
+  "h": 2048,
+  "gallery": true,
+  "alt": {
+   "fi": "Kuisti illalla",
+   "en": "The porch in the evening",
+   "sv": "Verandan på kvällen"
+  }
+ },
+ "g-suihkut": {
+  "file": "suihkut",
+  "w": 1536,
+  "h": 2048,
+  "gallery": true,
+  "alt": {
+   "fi": "Kylpyhuone, jossa kaksi suihkua",
+   "en": "Bathroom with two showers",
+   "sv": "Badrum med två duschar"
+  }
+ },
+ "g-talvi": {
+  "file": "talvi",
+  "w": 1536,
+  "h": 2048,
+  "gallery": true,
+  "alt": {
+   "fi": "Mökki talvella",
+   "en": "The cabin in winter",
+   "sv": "Stugan på vintern"
+  }
+ },
+ "g-tupa": {
+  "file": "tupa",
+  "w": 1536,
+  "h": 2048,
+  "gallery": true,
+  "alt": {
+   "fi": "Avara tupa",
+   "en": "The open main room",
+   "sv": "Den öppna storstugan"
+  }
+ },
+ "g-syksy": {
+  "file": "syksy",
+  "w": 2048,
+  "h": 1536,
+  "gallery": true,
+  "alt": {
+   "fi": "Mökki syysauringossa",
+   "en": "The cabin in autumn sun",
+   "sv": "Stugan i höstsol"
+  }
+ },
+ "g-kattaus": {
+  "file": "kattaus",
+  "w": 1536,
+  "h": 2048,
+  "gallery": true,
+  "alt": {
+   "fi": "Katettu pöytä illalla",
+   "en": "The table laid for the evening",
+   "sv": "Dukat för kvällen"
+  }
+ },
+ "g-portaat": {
+  "file": "portaat",
+  "w": 1536,
+  "h": 2048,
+  "gallery": true,
+  "alt": {
+   "fi": "Puuportaat pihalle",
+   "en": "Wooden steps to the yard",
+   "sv": "Trätrappan ner till gården"
+  }
+ }
+}
