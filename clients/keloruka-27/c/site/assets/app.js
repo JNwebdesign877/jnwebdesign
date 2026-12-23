@@ -29,47 +29,6 @@
     new IntersectionObserver(e => { cancelAnimationFrame(raf); if (e.at(-1).isIntersecting) { last = performance.now(); raf = requestAnimationFrame(step); } }).observe(c);
   });
 
-  // ---- northern lights over the cabin: drawn only in the open sky of the front photo
-  const au = $('.aurora'), gl = au?.getContext('webgl', { antialias: false, alpha: false });
-  if (gl) {
-    const vs = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
-    const fs = `precision highp float;varying vec2 v;uniform float t,on;uniform sampler2D sky;
-float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-float fbm(vec2 p){return n(p)*.55+n(p*2.1+7.)*.3+n(p*4.3+3.)*.15;}
-// one curtain: a waving lower edge, thin rays, long fade upwards
-vec3 curtain(vec2 u,float base,float tall,float seed,float s){
-  float x=u.x+.10*sin(u.y*5.+t*.13+seed)+.05*u.y;
-  float edge=base+.17*(fbm(vec2(x*1.7+seed,t*.055*s))-.5)+.035*sin(x*9.+t*.22*s+seed*3.);
-  float d=edge-u.y;
-  float ray=.45+.55*fbm(vec2(x*26.+seed*9.+t*.10*s,t*.16));ray*=.6+.8*n(vec2(x*70.-t*.2,seed+t*.09));
-  float H=tall*(.55+.9*n(vec2(x*5.+t*.12*s,seed*4.)));
-  float body=smoothstep(-.022,.012,d)*exp(-max(d,0.)/H);
-  float band=smoothstep(.22,.72,fbm(vec2(x*1.9-t*.045*s,seed*2.+t*.03)));
-  float k=clamp(d/(H*2.),0.,1.);
-  vec3 c=mix(vec3(.10,1.,.42),vec3(.06,.72,.62),smoothstep(0.,.55,k));c=mix(c,vec3(.52,.20,.78),smoothstep(.45,1.,k));
-  return c*body*ray*band;}
-void main(){vec4 m=texture2D(sky,v);vec2 u=vec2(v.x,v.y*.75);
-  vec3 a=vec3(0.);if(m.r>.05)a=curtain(u,.235,.105,1.7,1.)*1.25+curtain(u,.165,.085,5.3,1.35)*.8+curtain(u,.275,.06,9.1,.8)*.55;
-  float w=fbm(vec2(v.x*1.6+1.7-t*.04,t*.05));
-  vec3 g=vec3(.05,.50,.26)*(.25+w)*smoothstep(1.05,.2,v.y);
-  vec3 c=a*smoothstep(.1,.8,m.r)+g*m.g*.75;c=1.-exp(-c*1.25);
-  c+=(h(v*911.+fract(t))-.5)/255.;gl_FragColor=vec4(c*on,1.);}`;
-    const sh = (k, s) => { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); gl.attachShader(pr, o); }, pr = gl.createProgram();
-    sh(gl.VERTEX_SHADER, vs); sh(gl.FRAGMENT_SHADER, fs); gl.linkProgram(pr);
-    const mask = new Image(); mask.onload = () => {
-      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return; gl.useProgram(pr);
-      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(gl.getAttribLocation(pr, 'p'), 2, gl.FLOAT, false, 0, 0);
-      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, mask);
-      for (const [k, x] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, x);
-      const T = gl.getUniformLocation(pr, 't'), ON = gl.getUniformLocation(pr, 'on'); let raf = 0, time = 20, last = 0;
-      const paint = () => { gl.uniform1f(T, time); gl.uniform1f(ON, 1); gl.drawArrays(gl.TRIANGLES, 0, 3); };
-      const loop = now => { const d = Math.min(.05, (now - last) / 1000); last = now; time += d * 1.1; paint(); raf = requestAnimationFrame(loop); };
-      new ResizeObserver(() => { au.width = Math.min(au.clientWidth * devicePixelRatio, 1200); au.height = au.width * .75; gl.viewport(0, 0, au.width, au.height); paint(); }).observe(au);
-      if (!calm) new IntersectionObserver(e => { cancelAnimationFrame(raf); if (e.at(-1).isIntersecting) { last = performance.now(); raf = requestAnimationFrame(loop); } }).observe(au);
-      au.classList.add('on');
-    }; mask.src = au.dataset.sky;
-  }
   // ---- the map: the view is a centre and a width in metres
   const svg = $('#ruka'), HOME = { x: 95, y: -55, w: 600 }, ALL = { x: 420, y: 0, w: 3300 }, pins = $$('#pins .pin'), names = $$('.nm', svg); let view = { ...HOME }, raf = 0, sel = null;
   const size = () => { const r = svg.getBoundingClientRect(); return [r.width, r.height, r]; };

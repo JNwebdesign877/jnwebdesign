@@ -9,7 +9,7 @@ const cosy = ['g-iltapala', 'sauna', 'g-kattaus', 'bed-twin'];
 const rows = [['living', 'c-living', 'g-tupa', 'c-dining'], ['table', 'c-kitchen', 'kitchen', 'c-kitchen2'], ['c-shower', 'bed-double', 'c-porch', 'c-porch2', 'g-eteinen'], ['g-portaat', 'g-talvi', 'g-syksy', 'outside']], all = [...cosy, ...rows.flat()];
 // free Unsplash photos: name, sizes, shape, photographer
 const lapland = { poro: [2200, 6000, 4000, 'Regard Vrai IDF'], revontulet: [2000, 6720, 4480, 'Dylan Shaw'], aitaus: [1800, 8192, 5464, 'Janosch Jost'], valjakko: [1600, 3024, 3024, 'Simon Smith'], joki: [1600, 6000, 4000, 'Alexander Ulbrich'], tykky: [1800, 3024, 4032, 'Adnan Tokgöz'] };
-const sky = fs.readFileSync(path.join(root, 'sky.txt'), 'utf8'), months = l => Array.from({ length: 12 }, (_, i) => new Date(Date.UTC(2024, 7 + i, 15)).toLocaleDateString({ en: 'en-GB', fi: 'fi-FI', sv: 'sv-FI' }[l], { month: 'long', timeZone: 'UTC' }));
+const months = l => Array.from({ length: 12 }, (_, i) => new Date(Date.UTC(2024, 7 + i, 15)).toLocaleDateString({ en: 'en-GB', fi: 'fi-FI', sv: 'sv-FI' }[l], { month: 'long', timeZone: 'UTC' }));
 const order = ['shop', 'food', 'bus', 'doctor', 'rental', 'gondola', 'eturinne', 'kelorinne', 'tracks'], L = map.layers;
 const far = p => { const d = Math.hypot(...p); return d < 100 ? Math.round(d / 10) * 10 : Math.round(d / 50) * 50; };
 const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`, I = { left: icon('M15 5l-7 7 7 7'), right: icon('M9 5l7 7-7 7'), plus: icon('M12 5v14M5 12h14'), minus: icon('M5 12h14'), home: icon('M4 11l8-7 8 7M6 10v10h12V10'), out: icon('M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'), x: icon('M6 6l12 12M18 6L6 18') };
@@ -34,11 +34,10 @@ ${langs.map(x => `<link rel="alternate" hreflang="${x}" href="${link(x)}">`).joi
 <nav aria-label="${s.navLabel}"><a href="#inside">${t.nav.inside}</a><a href="#outside">${t.nav.outside}</a><a href="#book">${t.nav.book}</a><a href="#map">${t.nav.map}</a></nav>
 <div class="langs" role="group" aria-label="${s.langLabel}">${langs.map(x => `<a href="${link(x)}" lang="${x}" hreflang="${x}" title="${S[x].langName}"${x === l ? ' aria-current="true"' : ''}>${x.toUpperCase()}</a>`).join('')}</div></div></header>
 <main id="main">
-<section class="hero"><div class="stage">${pic('outside', 'max(100vw, 134vh)', true)}<canvas class="aurora" data-sky="${sky}" aria-hidden="true"></canvas></div><canvas class="bits" data-bits="snow" aria-hidden="true"></canvas>
+<section class="hero"><div class="stage"><img src="${up}assets/img/avaus-1200.jpg" srcset="${up}assets/img/avaus-1200.jpg 1200w, ${up}assets/img/avaus-2048.jpg 2048w" sizes="max(100vw, 134vh)" width="2048" height="1536" alt="${esc(alt('outside'))}" fetchpriority="high"></div>
 <div class="wrap"><h1>${t.h1}</h1><p>${t.sub}</p><a class="btn" href="#book">${t.cta}</a></div></section>
 <section class="intro"><div class="wrap"><div><h2>${t.introH}</h2>${t.intro.map(p => `<p>${p}</p>`).join('')}</div>
 <dl class="facts">${t.facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></section>
-<div class="raanu" aria-hidden="true"></div>
 <section class="inside" id="inside"><canvas class="bits" data-bits="spark" aria-hidden="true"></canvas><div class="wrap"><div class="cosy"><div><h2>${t.insideH}</h2>${moment('g-iltapala')}${moment('bed-twin')}</div><div>${moment('sauna')}${moment('g-kattaus')}</div></div>
 <h2 class="rest" id="photos">${t.restH}</h2><div class="rows">${rows.map(r => `<div class="row">${r.map(k => `<figure${photos[k].w > photos[k].h ? ' class="wide"' : ''} style="--r:${(photos[k].w / photos[k].h).toFixed(3)}">${shot(k, `(max-width:800px) 50vw, ${photos[k].w > photos[k].h ? 520 : 300}px`)}<figcaption>${esc(alt(k))}</figcaption></figure>`).join('')}</div>`).join('')}</div></div></section>
 <section class="deer"><div class="pic">${wild('poro', '(max-width:800px) 160vw, 90vw')}</div><canvas class="bits" data-bits="snow" aria-hidden="true"></canvas><div class="wrap"><h2>${t.deerH}</h2><p>${t.deer}</p></div></section>
@@ -74,7 +73,6 @@ ${order.map(wayTo).join('')}<g id="pins">${order.flatMap((k, i) => map.places[k]
 ${[['helsinki', 'Helsinki', 10, 5], ['oulu', 'Oulu', 10, 5], ['rovaniemi', 'Rovaniemi', -10, 16]].map(([k, n, dx, dy]) => `<circle class="town" cx="${fin.P[k][0]}" cy="${fin.P[k][1]}" r="3.5"/><text class="${dx < 0 ? 'e' : ''}" x="${fin.P[k][0] + dx}" y="${fin.P[k][1] + dy}">${n}</text>`).join('')}
 <g transform="translate(${fin.P.cabin.join(' ')}) scale(.8)" class="pin me"><circle class="pulse" r="8"/><path d="M0 0L-10 -14H-20A4 4 0 0 1 -24 -18V-48A4 4 0 0 1 -20 -52H20A4 4 0 0 1 24 -48V-18A4 4 0 0 1 20 -14H10Z"/><path class="h" d="M-13 -33L0 -44L13 -33M-9 -35V-22H9V-35"/></g></svg></div>
 <div><h2>${t.hereH}</h2><dl>${t.here.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><p class="addr">${s.address}</p><a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=66.166116,29.137218" target="_blank" rel="noopener">${t.gmaps}</a></div></div></section></main>
-<div class="raanu" aria-hidden="true"></div>
 <footer><div class="wrap"><p><b>Keloruka 27</b> ${s.footer}</p><a class="btn" href="#book">${t.cta}</a><p class="credit">${t.credit} ${Object.values(lapland).map(x => x[3]).join(", ")}.</p></div></footer>
 <div class="bar" hidden><a class="btn" href="#book">${t.cta}</a></div>
 <dialog id="box" aria-label="${t.nav.photos}"><img alt=""><div><p></p><span></span><button type="button" class="ic" data-b="-1" aria-label="${s.prev}">${I.left}</button><button type="button" class="ic" data-b="1" aria-label="${s.next}">${I.right}</button><button type="button" class="ic" data-b="0" aria-label="${s.close}">${I.x}</button></div></dialog>
