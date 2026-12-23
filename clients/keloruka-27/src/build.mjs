@@ -7,6 +7,7 @@ const photos = JSON.parse(fs.readFileSync(path.join(root, 'src/photos.json')));
 const langs = ['fi', 'en', 'sv'];
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const v = Date.now().toString(36);
+const sky = fs.readFileSync(path.join(root, 'src/sky.txt'), 'utf8'); // made by src/sky.py
 for (const l of langs) for (const k of ['home', 'cabin', 'ruka', 'book']) {
   const s = S[l], up = l === 'fi' ? '' : '../', dir = l === 'fi' ? '' : l + '/';
   const url = (kk, ll = l) => { const f = (ll === 'fi' ? '' : ll + '/') + pages[ll][kk]; return ll === l ? pages[l][kk] : up + f; };
@@ -25,7 +26,7 @@ for (const l of langs) for (const k of ['home', 'cabin', 'ruka', 'book']) {
   const walk = [['living', s.walk.living], ['table', s.walk.kitchen], ['c-kitchen', s.rooms[2].slice(1)], ['sauna', s.walk.sauna], ['bedroom', s.walk.bedroom]];
   const body = {
     home: () => `
-<section class="hero"><div class="wrap"><div><h1>${s.walk.outside[0]}</h1><p class="lead">${s.walk.outside[1]}</p>${btn('book', s.bookCta)}</div>${shot('outside', '(max-width:800px) 92vw, 760px', { eager: true })}</div></section>
+<section class="hero"><div class="wrap"><div><h1>${s.walk.outside[0]}</h1><p class="lead">${s.walk.outside[1]}</p>${btn('book', s.bookCta)}</div><div class="night">${shot('outside', '(max-width:800px) 92vw, 760px', { eager: true })}<canvas class="aurora" data-sky="${sky}" aria-hidden="true"></canvas></div></div></section>
 <section class="walk" aria-label="${s.walkLabel}"><div class="wrap">
 <div class="frame" aria-hidden="true">${walk.map((w, i) => `<div class="pic${i ? '' : ' on'}">${pic(w[0], { sizes: '520px' })}</div>`).join('')}</div>
 <div class="steps">${walk.map(w => `<article class="step">${shot(w[0])}<h2>${w[1][0]}</h2><p>${w[1][1]}</p></article>`).join('')}</div></div></section>
@@ -63,7 +64,7 @@ ${ask}`,
   }[k]();
   const html = `<!DOCTYPE html>
 <html lang="${l}"><head><meta charset="utf-8"><title>${s.title[k]}</title>
-<meta name="description" content="${esc(s.desc[k])}">${l === 'fi' && k === 'home' ? '\n<meta name="claude:search" content="Website for a log cabin rental at Ruka in Finnish Lapland. Shows the rooms one by one, a simple map of distances to the slopes and shop, and lets a visitor send an inquiry with dates and group size. Light, simple pages with one deep red accent, in Finnish, English and Swedish.">' : ''}
+<meta name="description" content="${esc(s.desc[k])}">${l === 'fi' && k === 'home' ? '\n<meta name="claude:search" content="Website for a log cabin rental at Ruka in Finnish Lapland. Opens on a night photo with slow northern lights, shows the rooms one by one, a simple map of distances to the slopes and shop, and lets a visitor send an inquiry with dates and group size. Light, simple pages with one deep red accent, in Finnish, English and Swedish.">' : ''}
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#fbfaf8">
 ${langs.map(x => `<link rel="alternate" hreflang="${x}" href="${url(k, x)}">`).join('')}
 <link rel="preload" href="${up}assets/fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
