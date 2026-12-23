@@ -67,14 +67,14 @@ h1{font-size:clamp(2rem,min(4.3vw,8vh),4.4rem);max-width:13.5em}
 h3{font-size:clamp(1.25rem,min(2vw,3.3vh),2rem)}
 h3 button{display:block;width:100%;padding:0;border:0;background:none;font-stretch:inherit;font-weight:inherit;letter-spacing:inherit;line-height:1.2;text-align:left;cursor:pointer}
 .services li p{max-width:46ch;color:var(--soft)}
-/* The section holds still while its photos change; main.js ties each wipe to the scroll position. */
+/* The section holds still while its photos change; main.js ties each slide to the scroll position. */
 @media(min-width:901px) and (min-height:560px){
   .js .track{height:calc(100vh - var(--head) + (var(--n) - 1)*42vh)}
   .cols{position:sticky;top:var(--head);height:calc(100vh - var(--head));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .pane{position:relative;overflow:hidden;background:var(--ink)}
   .pane img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .pane img:first-child{object-position:88% 50%}
-  .pane img+img{clip-path:inset(100% 0 0 0)}
+  .pane img+img{transform:translateY(100%)}
   .list{padding:clamp(20px,4vh,56px) var(--pad);display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,3.6vh,44px)}
   .list h2{font-size:clamp(1.8rem,min(3.6vw,6.4vh),3.6rem)}
   .services li{border-top:1px solid #12160d33}.services li:last-child{border-bottom:1px solid #12160d33}
@@ -98,10 +98,15 @@ h3 button{display:block;width:100%;padding:0;border:0;background:none;font-stret
 .wall{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(24px,2.6vw,40px) clamp(10px,1.2vw,18px);margin-top:clamp(24px,4vw,56px)}
 .wall .w{grid-column:span 8}.wall .t,.wall .m{grid-column:span 4}.wall .f{grid-column:span 12}
 .wall figure{display:flex;flex-direction:column}
-.wall img{width:100%;object-fit:cover;flex:1;transition:filter 1.4s var(--ease)}
+.wall figure>*{transition:transform 1.15s var(--ease),opacity .8s}
+.wall .out>*{transform:translate(calc(var(--from)*38vw),calc((1 - var(--from)*var(--from))*160px));opacity:0}
+.about img,.vans img{transition:transform 1.4s var(--ease)}
+.about .out img,.vans.out img{transform:translateX(-100%)}
+.vans{overflow:hidden}
+.work{overflow-x:clip}
+.wall img{width:100%;object-fit:cover;flex:1}
 .wall .w img,.wall .t img{height:clamp(300px,44vw,660px);flex:none}.wall .m img{aspect-ratio:4/5}.wall .f img{height:clamp(240px,34vw,520px)}
 .wall figcaption{margin-top:12px;color:#dfe6d2}
-.js .wall .dark img{filter:brightness(.14) saturate(.4)}
 
 .values{background:var(--lime);padding:clamp(56px,8vw,120px) var(--pad)}
 .values dl>div{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:8px 40px;align-items:center;padding:.4em 0}
@@ -162,5 +167,5 @@ footer b{color:#fff;font-stretch:125%}footer a{padding:10px 0}footer a:last-chil
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
-  .js .shot::before{display:none}.js .mono path{stroke-dashoffset:0}.js .wall .dark img{filter:none}
+  .js .shot::before{display:none}.js .mono path{stroke-dashoffset:0}
 }

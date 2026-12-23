@@ -15,7 +15,7 @@ words.forEach((w, i) => w.addEventListener('click', () => { flip(i); $('#t' + i)
 flip(0);
 shots.forEach(s => { $('img', s).loading = 'eager'; });
 
-/* Services: the section is held in place and each photo wipes in exactly as far as you have scrolled. */
+/* Services: the section is held in place and each photo slides in exactly as far as you have scrolled. */
 const track = $('.track'), rows = $$('.services li'), pane = $$('.pane img'), pinned = matchMedia('(min-width:901px) and (min-height:560px)');
 const span = () => track.offsetHeight - $('.cols').offsetHeight;
 const scrub = () => {
@@ -23,10 +23,9 @@ const scrub = () => {
   const head = $('.top').offsetHeight, last = rows.length - 1;
   const p = Math.min(1, Math.max(0, (head - track.getBoundingClientRect().top) / span())) * last;
   const at = Math.min(last - 1, Math.floor(p));
-  const w = Math.min(1, Math.max(0, (p - at - .25) / .5)); /* photo rests, wipes, rests */
+  const w = Math.min(1, Math.max(0, (p - at - .25) / .5)); /* photo rests, slides, rests */
   pane.forEach((img, i) => {
-    img.style.clipPath = i <= at ? 'none' : i === at + 1 ? `inset(${100 - w * 100}% 0 0 0)` : 'inset(100% 0 0 0)';
-    img.style.transform = i === at ? `translateY(${-w * 8}%)` : '';
+    img.style.transform = `translateY(${i < at ? -100 : i === at ? -w * 35 : i === at + 1 ? 100 - w * 100 : 100}%)`;
   });
   const now = at + (w >= .5 ? 1 : 0);
   rows.forEach((r, i) => r.classList.toggle('on', i === now));
@@ -40,12 +39,16 @@ rows.forEach((r, i) => $('button', r).addEventListener('click', () => {
   if (pinned.matches) scrollTo({ top: scrollY + track.getBoundingClientRect().top - $('.top').offsetHeight + span() * i / (rows.length - 1) });
 }));
 
-/* Work wall: each photo switches on once, as it arrives. */
+/* Photos further down slide in from the nearest side, once, as they arrive. */
 if (!calm.matches) {
-  const lampIO = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.remove('dark'); lampIO.unobserve(e.target); }
-  }), { rootMargin: '0px 0px -28% 0px' });
-  $$('.wall figure').forEach(f => { if (f.getBoundingClientRect().top > innerHeight) { f.classList.add('dark'); lampIO.observe(f); } });
+  const slideIO = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.remove('out'); slideIO.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -22% 0px' });
+  $$('.wall figure, .about figure, .vans').forEach(f => {
+    const r = f.getBoundingClientRect(), mid = (r.left + r.width / 2) / innerWidth;
+    f.style.setProperty('--from', f.matches('.wall figure') && mid > .55 ? 1 : f.matches('.wall figure') && mid > .45 ? 0 : -1);
+    if (r.top > innerHeight * .8) { f.classList.add('out'); slideIO.observe(f); }
+  });
 }
 const lineIO = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('drawn')), { threshold: .15 });
 lineIO.observe($('.mono'));
