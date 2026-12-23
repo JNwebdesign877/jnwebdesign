@@ -61,7 +61,7 @@ fi: {
     eDates: 'Valitse tulo- ja lähtöpäivä kalenterista.', eName: 'Kirjoita nimesi.', eEmail: 'Tarkista sähköpostiosoite. Vastaus tulee siihen.', eSend: 'Lähetys ei onnistunut. Tarkista yhteys ja yritä uudelleen.',
     okH: 'Kiitos, tiedustelu on lähetetty', okT: 'Omistaja vastaa sinulle sähköpostilla.',
     pvH: 'Näin tiedustelu lähtisi', pvT: 'Tämä on esikatselu, joten mitään ei lähetetty. Lähetys kytketään päälle, kun omistajan sähköpostiosoite on valittu.', again: 'Muokkaa tiedustelua' },
-  replay: 'Katso uudelleen',
+  hint: 'Vieritä ja sytytä valot',
   zoom: 'Näytä isompana', close: 'Sulje kuva',
   footer: 'Hirsimökki Rukalla, Kuusamossa', ph: 'Kuva tulossa',
   alt: { outside: 'Keloruka 27 ulkoa', living: 'Olohuone', kitchen: 'Keittiö', bedroom: 'Makuuhuone', sauna: 'Sauna', storage: 'Suksivarasto' }
@@ -123,7 +123,7 @@ en: {
     eDates: 'Pick the days you arrive and leave in the calendar.', eName: 'Enter your name.', eEmail: 'Check the email address. The answer goes there.', eSend: 'The inquiry was not sent. Check your connection and try again.',
     okH: 'Thank you, your inquiry is sent', okT: 'The owner will answer you by email.',
     pvH: 'This is what would be sent', pvT: 'This is a preview, so nothing was sent. Sending is switched on once the owner’s email address is chosen.', again: 'Edit the inquiry' },
-  replay: 'Watch again',
+  hint: 'Scroll to turn on the lights',
   zoom: 'View larger', close: 'Close picture',
   footer: 'Log cabin at Ruka, Kuusamo, Finland', ph: 'Photo to come',
   alt: { outside: 'Keloruka 27 from outside', living: 'Living room', kitchen: 'Kitchen', bedroom: 'Bedroom', sauna: 'Sauna', storage: 'Ski storage' }
@@ -185,7 +185,7 @@ sv: {
     eDates: 'Välj ankomst- och avresedag i kalendern.', eName: 'Skriv ditt namn.', eEmail: 'Kontrollera e-postadressen. Svaret skickas dit.', eSend: 'Förfrågan skickades inte. Kontrollera anslutningen och försök igen.',
     okH: 'Tack, förfrågan är skickad', okT: 'Ägaren svarar dig via e-post.',
     pvH: 'Så här skulle förfrågan se ut', pvT: 'Det här är en förhandsvisning, så inget har skickats. Utskicket slås på när ägarens e-postadress är vald.', again: 'Ändra förfrågan' },
-  replay: 'Se igen',
+  hint: 'Scrolla och tänd ljusen',
   zoom: 'Visa större', close: 'Stäng bilden',
   footer: 'Timmerstuga i Ruka, Kuusamo', ph: 'Bild kommer',
   alt: { outside: 'Keloruka 27 utifrån', living: 'Vardagsrum', kitchen: 'Kök', bedroom: 'Sovrum', sauna: 'Bastu', storage: 'Skidförråd' }

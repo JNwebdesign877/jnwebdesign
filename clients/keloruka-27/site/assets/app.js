@@ -9,13 +9,19 @@
   burger.onclick = () => burger.setAttribute('aria-expanded', nav.classList.toggle('open'));
   addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { burger.click(); burger.focus(); } });
 
-  // ---- front photo: daylight, then dark, then the windows light up one by one, then northern lights
-  const hero = $('.hero'), clock = { from: 0 }; // when the evening started
-  if (hero && !calm) {
-    const again = $('.again'); let timer;
-    const play = () => { hero.classList.remove('go'); void hero.offsetWidth; hero.classList.add('go'); clock.from = performance.now(); again.hidden = true; clearTimeout(timer); timer = setTimeout(() => { again.hidden = false; }, 14000); };
-    Promise.race([Promise.all($$('img', hero).map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 5000))]).then(play);
-    again.onclick = play;
+  // ---- front photo: scrolling turns on the windows one by one, then the outdoor lamps, then the northern lights
+  const story = $('.story'), scene = { sky: calm ? 1 : 0 };
+  if (story && !calm) {
+    const stage = $('.stage'), dusk = $('.dusk'), hint = $('.hint'), on = [.05, .14, .23, .33, .42, .45]; let p = -1, raf = 0;
+    const flick = q => q <= 0 ? 1 : q >= 1 ? 0 : q < .25 ? 1 - q * 3 : q < .45 ? .25 + (q - .25) * 2 : .65 * (1 - (q - .45) / .55); // a lamp blinks once, then stays on
+    const draw = () => {
+      on.forEach((a, i) => dusk.style.setProperty('--l' + (i + 1), flick(span(p, a, a + .07)).toFixed(3)));
+      const rest = soft(span(p, .5, .68)); dusk.style.opacity = 1 - rest; dusk.style.visibility = rest === 1 ? 'hidden' : '';
+      scene.sky = soft(span(p, .6, .86)); stage.style.transform = `scale(${1 + .1 * p})`; hint.style.opacity = 1 - span(p, .02, .08);
+    };
+    const goal = () => { const r = story.getBoundingClientRect(), h = $('.hero').offsetHeight; return clamp((parseFloat(getComputedStyle($('.hero')).top) - r.top) / (r.height - h)); };
+    const step = () => { const g = goal(); p = p < 0 || Math.abs(g - p) < .0008 ? g : p + (g - p) * .14; draw(); raf = p === g ? 0 : requestAnimationFrame(step); };
+    const wake = () => { raf ||= requestAnimationFrame(step); }; addEventListener('scroll', wake, { passive: true }); addEventListener('resize', wake); step();
   }
 
   // ---- northern lights over the cabin: drawn only in the open sky of the front photo
@@ -52,7 +58,7 @@ void main(){vec4 m=texture2D(sky,v);vec2 u=vec2(v.x,v.y*.75);
       gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, mask);
       for (const [k, x] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, x);
       const T = gl.getUniformLocation(pr, 't'), ON = gl.getUniformLocation(pr, 'on'); let raf = 0, time = 20, last = 0;
-      const paint = () => { gl.uniform1f(T, time); gl.uniform1f(ON, calm ? 1 : clock.from ? soft(span((performance.now() - clock.from) / 1000, 8.6, 13)) : 0); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+      const paint = () => { gl.uniform1f(T, time); gl.uniform1f(ON, scene.sky); gl.drawArrays(gl.TRIANGLES, 0, 3); };
       const loop = now => { const d = Math.min(.05, (now - last) / 1000); last = now; time += d * 1.1; paint(); raf = requestAnimationFrame(loop); };
       new ResizeObserver(() => { au.width = Math.min(au.clientWidth * devicePixelRatio, 1200); au.height = au.width * .75; gl.viewport(0, 0, au.width, au.height); paint(); }).observe(au);
       if (!calm) new IntersectionObserver(e => { cancelAnimationFrame(raf); if (e.at(-1).isIntersecting) { last = performance.now(); raf = requestAnimationFrame(loop); } }).observe(au);
