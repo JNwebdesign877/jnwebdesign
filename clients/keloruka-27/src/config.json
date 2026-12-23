@@ -1,7 +1,5 @@
 {
   "bookingEndpoint": "",
   "bookingKey": "",
-  "nightFrom": 385,
-  "weekFrom": 2700,
   "maxGuests": 12
 }

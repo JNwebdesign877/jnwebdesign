@@ -28,12 +28,11 @@
   const form = $('#bookform'); if (!form) return;
   const cfg = JSON.parse(form.dataset.cfg), F = JSON.parse(form.dataset.f), lang = document.documentElement.lang, loc = { fi: 'fi-FI', en: 'en-GB', sv: 'sv-FI' }[lang];
   const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, un = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
-  const today = iso(new Date()), money = n => new Intl.NumberFormat(loc, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n), day = s => un(s).toLocaleDateString(loc, { weekday: 'short', day: 'numeric', month: 'numeric', year: 'numeric' });
+  const today = iso(new Date()), day = s => un(s).toLocaleDateString(loc, { weekday: 'short', day: 'numeric', month: 'numeric', year: 'numeric' });
   let st = { from: null, to: null, g: 4, off: 0 }; const fields = ['name', 'email', 'phone', 'msg'];
   try { const o = JSON.parse(sessionStorage.k27 || 'null'); if (o) { if (o.st.from >= today) st = { ...st, ...o.st }; else st.g = o.st.g; fields.forEach(f => $('#' + f).value = o[f] || ''); } } catch {}
   const save = () => { try { sessionStorage.k27 = JSON.stringify({ st, ...Object.fromEntries(fields.map(f => [f, $('#' + f).value])) }); } catch {} };
   const nights = () => st.from && st.to ? Math.round((un(st.to) - un(st.from)) / 864e5) : 0;
-  const price = n => n < 7 ? n * cfg.nightFrom : Math.round(n / 7 * cfg.weekFrom);
   const err = (id, on) => { $('#e-' + id).hidden = !on; const i = $('#' + id); if (i) i.setAttribute('aria-invalid', !!on); return on; };
   function cal() {
     const box = $('#months'), now = new Date(), had = document.activeElement?.dataset?.d; box.textContent = '';
@@ -49,7 +48,7 @@
     $('#prevm').disabled = st.off <= 0; $('#nextm').disabled = st.off >= 17;
     $('#o-from').textContent = st.from ? day(st.from) : '–'; $('#o-to').textContent = st.to ? day(st.to) : '–';
     const n = nights(); $('#calhint').textContent = st.from && !st.to ? F.chooseLeave : n ? `${n} ${n === 1 ? F.night : F.nights}` : F.pick;
-    $('#sum').hidden = !n; if (n) { $('#sumprice').textContent = `${F.from} ${money(price(n))}`; $('#sumnights').textContent = `${n} ${n === 1 ? F.night : F.nights}`; err('dates', false); }
+    if (n) err('dates', false);
     $('#gnum').textContent = st.g; $('#gless').disabled = st.g <= 1; $('#gmore').disabled = st.g >= cfg.maxGuests;
   }
   const go = () => { cal(); save(); };

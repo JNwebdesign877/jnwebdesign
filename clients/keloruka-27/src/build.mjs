@@ -20,7 +20,7 @@ for (const l of langs) for (const k of ['home', 'cabin', 'ruka', 'book']) {
   const btn = (kk, t, c = '') => `<a class="btn ${c}" href="${url(kk)}">${t}</a>`;
   const shot = (slot, sizes = '(max-width:800px) 92vw, 400px', o = {}) => { const p = photos[slot], a = p.alt?.[l] ?? s.alt[slot.replace('c-', '')]; return `<button type="button" class="shot" data-full="${up}assets/img/${p.file}-1600.jpg" aria-label="${esc(a)}. ${s.zoom}" style="--r:${(p.w / p.h).toFixed(4)}">${pic(slot, { sizes, ...o })}</button>`; };
   const facts = `<dl class="facts">${s.facts.map(f => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>`;
-  const price = `<section class="price"><div class="wrap"><h2>${s.priceTitle}</h2><p>${s.priceText}</p>${btn('book', s.bookCta)}</div></section>`;
+  const ask = `<section class="ask"><div class="wrap"><h2>${s.askTitle}</h2><p>${s.askText}</p>${btn('book', s.bookCta)}</div></section>`;
   const near = h => `<section class="near"><div class="wrap split"><div>${h}<ol class="places">${places.map(p => `<li><button type="button" data-p="${p.id}"><span>${p.n}</span><b>${s.places[p.id][0]}</b><i>${s.about} ${p.m} m</i></button></li>`).join('')}</ol><p class="note">${s.mapNote}</p></div>${mapSvg(esc(s.mapLabel))}</div></section>`;
   const walk = [['living', s.walk.living], ['table', s.walk.kitchen], ['c-kitchen', s.rooms[2].slice(1)], ['sauna', s.walk.sauna], ['bedroom', s.walk.bedroom]];
   const body = {
@@ -31,7 +31,7 @@ for (const l of langs) for (const k of ['home', 'cabin', 'ruka', 'book']) {
 <div class="steps">${walk.map(w => `<article class="step">${shot(w[0])}<h2>${w[1][0]}</h2><p>${w[1][1]}</p></article>`).join('')}</div></div></section>
 ${near(`<h2>${s.walk.map[0]}</h2><p class="lead">${s.walk.map[1]}</p>`)}
 <section class="about"><div class="wrap split"><div><h2>${s.homeTitle}</h2><p class="lead">${s.homeText}</p>${btn('cabin', s.cabinCta, 'line')}</div>${facts}</div></section>
-${price}`,
+${ask}`,
     cabin: () => {
       const G = [['c-living', 'living'], ['c-dining'], ['c-kitchen', 'c-kitchen2'], ['c-sauna', 'c-shower'], ['c-porch', 'c-porch2'], ['bed-double', 'bed-twin']];
       const rows = [...s.rooms.map(r => r.slice(1)), s.bedNames];
@@ -40,13 +40,13 @@ ${price}`,
 <section class="rooms"><div class="wrap">${rows.map((r, i) => `<article class="room"><div><h2>${r[0]}</h2><p>${r[1]}</p></div><div class="shots">${G[i].map(x => shot(x, '(max-width:800px) 46vw, 420px', { eager: !i })).join('')}</div></article>`).join('\n')}</div></section>
 <section class="about"><div class="wrap split"><div><h2>${s.bedsTitle}</h2><p class="lead">${s.bedsText}</p></div>${facts}</div></section>
 <section class="gal"><div class="wrap"><h2>${s.galleryTitle}</h2><div class="grid">${Object.keys(photos).filter(x => photos[x].gallery && photos[x].h > photos[x].w).slice(0, 6).map(x => shot(x, '(max-width:800px) 46vw, 400px')).join('')}</div></div></section>
-${price}`;
+${ask}`;
     },
     ruka: () => `
 ${near(`<h1>${s.rukaH}</h1><p class="lead">${s.walk.map[1]}</p>`)}
 <section class="about"><div class="wrap split"><h2>${s.arriveTitle}</h2><div><dl class="facts text">${s.arrive.map(a => `<div><dt>${a[0]}</dt><dd>${a[1]}</dd></div>`).join('')}</dl><p class="addr">${s.address}<br><a href="https://www.google.com/maps/search/?api=1&amp;query=66.166116,29.137218" target="_blank" rel="noopener">${s.mapsLink}</a></p></div></div></section>
 <section class="about flat"><div class="wrap split"><h2>${s.areaTitle}</h2><div><dl class="facts text">${s.area.map(a => `<div><dt>${a[0]}</dt><dd>${a[1]}</dd></div>`).join('')}</dl><p class="note">${s.areaSource}</p></div></div></section>
-${price}`,
+${ask}`,
     book: () => { const f = s.f; return `
 <section class="top"><div class="wrap"><h1>${s.bookH}</h1><p class="lead">${s.bookIntro}</p></div></section>
 <section class="book"><form class="wrap" id="bookform" novalidate data-cfg='${JSON.stringify(cfg)}' data-f="${esc(JSON.stringify(f))}">
@@ -54,7 +54,6 @@ ${price}`,
 <div class="side">
 <div class="picked"><div><span>${f.arrive}</span><b id="o-from">–</b></div><div><span>${f.leave}</span><b id="o-to">–</b></div></div>
 <div class="guests"><span id="gl">${f.guests}</span><div role="group" aria-labelledby="gl"><button type="button" id="gless" aria-label="${f.less}">−</button><output id="gnum">4</output><button type="button" id="gmore" aria-label="${f.more}">+</button></div></div>
-<div class="sum" id="sum" hidden><b id="sumprice"></b><span id="sumnights"></span><small>${f.priceNote}</small></div>
 <label for="name">${f.name}<input id="name" name="name" autocomplete="name" aria-describedby="e-name"></label><p class="err" id="e-name" hidden>${f.eName}</p>
 <label for="email">${f.email}<input id="email" name="email" type="email" autocomplete="email" aria-describedby="e-email"></label><p class="err" id="e-email" hidden>${f.eEmail}</p>
 <label for="phone">${f.phone}<input id="phone" name="phone" type="tel" autocomplete="tel"></label>
@@ -64,7 +63,7 @@ ${price}`,
   }[k]();
   const html = `<!DOCTYPE html>
 <html lang="${l}"><head><meta charset="utf-8"><title>${s.title[k]}</title>
-<meta name="description" content="${esc(s.desc[k])}">${l === 'fi' && k === 'home' ? '\n<meta name="claude:search" content="Website for a log cabin rental at Ruka in Finnish Lapland. Shows the rooms one by one, a simple map of distances to the slopes and shop, and lets a visitor send a booking request with dates and group size. Light, simple pages with one deep red accent, in Finnish, English and Swedish.">' : ''}
+<meta name="description" content="${esc(s.desc[k])}">${l === 'fi' && k === 'home' ? '\n<meta name="claude:search" content="Website for a log cabin rental at Ruka in Finnish Lapland. Shows the rooms one by one, a simple map of distances to the slopes and shop, and lets a visitor send an inquiry with dates and group size. Light, simple pages with one deep red accent, in Finnish, English and Swedish.">' : ''}
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#fbfaf8">
 ${langs.map(x => `<link rel="alternate" hreflang="${x}" href="${url(k, x)}">`).join('')}
 <link rel="preload" href="${up}assets/fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
