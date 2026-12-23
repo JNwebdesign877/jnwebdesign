@@ -15,5 +15,5 @@ glow = np.where(sky, 0, cool); glow[int(H * .47):int(H * .74)] *= .25  # lamps a
 wide = nd.binary_dilation(sky, iterations=5)  # meet the branches, no dark rim
 m = np.stack([wide * 255., glow * 255., np.zeros_like(glow)], -1).astype('uint8')
 o = Image.fromarray(m).filter(ImageFilter.GaussianBlur(1.3)).resize((1200, 900), Image.LANCZOS)
-o.save('/tmp/s5/sky.png'); f = io.BytesIO(); o.save(f, 'WEBP', quality=45, method=6)
+f = io.BytesIO(); o.save(f, 'WEBP', quality=45, method=6)
 open('src/sky.txt', 'w').write('data:image/webp;base64,' + base64.b64encode(f.getvalue()).decode()); print(len(f.getvalue()))

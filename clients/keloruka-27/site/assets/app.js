@@ -9,6 +9,15 @@
   burger.onclick = () => burger.setAttribute('aria-expanded', nav.classList.toggle('open'));
   addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { burger.click(); burger.focus(); } });
 
+  // ---- front photo: daylight, then dark, then the windows light up one by one, then northern lights
+  const hero = $('.hero'), clock = { from: 0 }; // when the evening started
+  if (hero && !calm) {
+    const again = $('.again'); let timer;
+    const play = () => { hero.classList.remove('go'); void hero.offsetWidth; hero.classList.add('go'); clock.from = performance.now(); again.hidden = true; clearTimeout(timer); timer = setTimeout(() => { again.hidden = false; }, 14000); };
+    Promise.race([Promise.all($$('img', hero).map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 5000))]).then(play);
+    again.onclick = play;
+  }
+
   // ---- northern lights over the cabin: drawn only in the open sky of the front photo
   const au = $('.aurora'), gl = au?.getContext('webgl', { antialias: false, alpha: false });
   if (gl) {
@@ -30,7 +39,7 @@ vec3 curtain(vec2 u,float base,float tall,float seed,float s){
   vec3 c=mix(vec3(.10,1.,.42),vec3(.06,.72,.62),smoothstep(0.,.55,k));c=mix(c,vec3(.52,.20,.78),smoothstep(.45,1.,k));
   return c*body*ray*band;}
 void main(){vec4 m=texture2D(sky,v);vec2 u=vec2(v.x,v.y*.75);
-  vec3 a=curtain(u,.235,.105,1.7,1.)*1.25+curtain(u,.165,.085,5.3,1.35)*.8+curtain(u,.275,.06,9.1,.8)*.55;
+  vec3 a=vec3(0.);if(m.r>.05)a=curtain(u,.235,.105,1.7,1.)*1.25+curtain(u,.165,.085,5.3,1.35)*.8+curtain(u,.275,.06,9.1,.8)*.55;
   float w=fbm(vec2(v.x*1.6+1.7-t*.04,t*.05));
   vec3 g=vec3(.05,.50,.26)*(.25+w)*smoothstep(1.05,.2,v.y);
   vec3 c=a*smoothstep(.1,.8,m.r)+g*m.g*.75;c=1.-exp(-c*1.25);
@@ -42,10 +51,10 @@ void main(){vec4 m=texture2D(sky,v);vec2 u=vec2(v.x,v.y*.75);
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(gl.getAttribLocation(pr, 'p'), 2, gl.FLOAT, false, 0, 0);
       gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, mask);
       for (const [k, x] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, x);
-      const T = gl.getUniformLocation(pr, 't'), ON = gl.getUniformLocation(pr, 'on'); let raf = 0, time = 20, last = 0, born = 0;
-      const paint = () => { gl.uniform1f(T, time); gl.uniform1f(ON, calm ? 1 : soft(clamp(born / 3.5))); gl.drawArrays(gl.TRIANGLES, 0, 3); };
-      const loop = now => { const d = Math.min(.05, (now - last) / 1000); last = now; time += d * 1.1; born += d; paint(); raf = requestAnimationFrame(loop); };
-      new ResizeObserver(() => { const k = Math.min(devicePixelRatio, 1.5); au.width = au.clientWidth * k; au.height = au.clientHeight * k; gl.viewport(0, 0, au.width, au.height); paint(); }).observe(au);
+      const T = gl.getUniformLocation(pr, 't'), ON = gl.getUniformLocation(pr, 'on'); let raf = 0, time = 20, last = 0;
+      const paint = () => { gl.uniform1f(T, time); gl.uniform1f(ON, calm ? 1 : clock.from ? soft(span((performance.now() - clock.from) / 1000, 8.6, 13)) : 0); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+      const loop = now => { const d = Math.min(.05, (now - last) / 1000); last = now; time += d * 1.1; paint(); raf = requestAnimationFrame(loop); };
+      new ResizeObserver(() => { au.width = Math.min(au.clientWidth * devicePixelRatio, 1200); au.height = au.width * .75; gl.viewport(0, 0, au.width, au.height); paint(); }).observe(au);
       if (!calm) new IntersectionObserver(e => { cancelAnimationFrame(raf); if (e.at(-1).isIntersecting) { last = performance.now(); raf = requestAnimationFrame(loop); } }).observe(au);
       au.classList.add('on');
     }; mask.src = au.dataset.sky;

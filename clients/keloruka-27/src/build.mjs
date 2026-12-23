@@ -24,9 +24,11 @@ for (const l of langs) for (const k of ['home', 'cabin', 'ruka', 'book']) {
   const ask = `<section class="ask"><div class="wrap"><h2>${s.askTitle}</h2><p>${s.askText}</p>${btn('book', s.bookCta)}</div></section>`;
   const near = h => `<section class="near"><div class="wrap split"><div>${h}<ol class="places">${places.map(p => `<li><button type="button" data-p="${p.id}"><span>${p.n}</span><b>${s.places[p.id][0]}</b><i>${s.about} ${p.m} m</i></button></li>`).join('')}</ol><p class="note">${s.mapNote}</p></div>${mapSvg(esc(s.mapLabel))}</div></section>`;
   const walk = [['living', s.walk.living], ['table', s.walk.kitchen], ['c-kitchen', s.rooms[2].slice(1)], ['sauna', s.walk.sauna], ['bedroom', s.walk.bedroom]];
+  const layer = (c, f) => `<img class="${c}" src="${up}assets/img/talvi-ilta-${f}-1600.jpg" srcset="${up}assets/img/talvi-ilta-${f}-900.jpg 900w, ${up}assets/img/talvi-ilta-${f}-1600.jpg 2048w" sizes="(max-width:800px) 300px, max(100vw, 125vh)" width="2048" height="1536" alt="" fetchpriority="high">`;
   const body = {
     home: () => `
-<section class="hero"><div class="wrap"><div><h1>${s.walk.outside[0]}</h1><p class="lead">${s.walk.outside[1]}</p>${btn('book', s.bookCta)}</div><div class="night">${shot('outside', '(max-width:800px) 92vw, 760px', { eager: true })}<canvas class="aurora" data-sky="${sky}" aria-hidden="true"></canvas></div></div></section>
+<section class="hero"><div class="stage">${pic('outside', { sizes: 'max(100vw, 125vh)', eager: true })}${layer('dusk', 'pimea')}${layer('day', 'paiva')}<canvas class="aurora" data-sky="${sky}" aria-hidden="true"></canvas></div>
+<div class="wrap"><div><h1>${s.walk.outside[0]}</h1><p>${s.walk.outside[1]}</p></div>${btn('book', s.bookCta)}</div><button type="button" class="again" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/></svg>${s.replay}</button></section>
 <section class="walk" aria-label="${s.walkLabel}"><div class="wrap">
 <div class="frame" aria-hidden="true">${walk.map((w, i) => `<div class="pic${i ? '' : ' on'}">${pic(w[0], { sizes: '520px' })}</div>`).join('')}</div>
 <div class="steps">${walk.map(w => `<article class="step">${shot(w[0])}<h2>${w[1][0]}</h2><p>${w[1][1]}</p></article>`).join('')}</div></div></section>
@@ -64,12 +66,12 @@ ${ask}`,
   }[k]();
   const html = `<!DOCTYPE html>
 <html lang="${l}"><head><meta charset="utf-8"><title>${s.title[k]}</title>
-<meta name="description" content="${esc(s.desc[k])}">${l === 'fi' && k === 'home' ? '\n<meta name="claude:search" content="Website for a log cabin rental at Ruka in Finnish Lapland. Opens on a night photo with slow northern lights, shows the rooms one by one, a simple map of distances to the slopes and shop, and lets a visitor send an inquiry with dates and group size. Light, simple pages with one deep red accent, in Finnish, English and Swedish.">' : ''}
+<meta name="description" content="${esc(s.desc[k])}">${l === 'fi' && k === 'home' ? '\n<meta name="claude:search" content="Website for a log cabin rental at Ruka in Finnish Lapland. Opens on a full-screen photo of the cabin where evening falls, the windows light up and northern lights begin, shows the rooms one by one, a simple map of distances to the slopes and shop, and lets a visitor send an inquiry with dates and group size. Light, simple pages with one deep red accent, in Finnish, English and Swedish.">' : ''}
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#fbfaf8">
 ${langs.map(x => `<link rel="alternate" hreflang="${x}" href="${url(k, x)}">`).join('')}
 <link rel="preload" href="${up}assets/fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%239c1c28'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-weight='700' font-size='19' fill='%23fff' text-anchor='middle'%3E27%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="${up}assets/style.css?v=${v}"></head>
+<link rel="stylesheet" href="${up}assets/style.css?v=${v}"><script>document.documentElement.classList.add('js')</script></head>
 <body class="p-${k}"><a class="skip" href="#main">${s.skip}</a>
 <header class="head"><a class="logo" href="${url('home')}">Keloruka 27</a>
 <nav class="nav" id="nav" aria-label="${s.navLabel}">${['home', 'cabin', 'ruka'].map(x => `<a href="${url(x)}"${x === k ? ' aria-current="page"' : ''}>${s.nav[x]}</a>`).join('')}<span class="langs" role="group" aria-label="${s.langLabel}">${langs.map(x => `<a href="${url(k, x)}" lang="${x}" hreflang="${x}" aria-label="${S[x].langName}"${x === l ? ' aria-current="true"' : ''}>${x.toUpperCase()}</a>`).join('')}</span></nav>
