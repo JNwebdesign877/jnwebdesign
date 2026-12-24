@@ -56,8 +56,8 @@ const values = [
   ['Ammattiylpeys', 'teemme työmme ammattitaidolla'],
   ['Asiakas', 'ja rakennamme pitkäaikaisia asiakassuhteita laadukkaan palvelun varaan.']
 ];
-const ld = { '@context': 'https://schema.org', '@type': 'Electrician', name: 'Sähkö-Lekami Oy', email: cfg.email, foundingDate: '1996', areaServed: ['Uusimaa', 'Suomi'], address: { '@type': 'PostalAddress', addressLocality: 'Helsinki', addressCountry: 'FI' }, ...(cfg.phone && { telephone: cfg.phone }) };
-const phone = cfg.phone ? `<a href="tel:${cfg.phone.replace(/\s/g, '')}">${cfg.phone}</a>` : '';
+const ld = { '@context': 'https://schema.org', '@type': 'Electrician', name: 'Sähkö-Lekami Oy', email: cfg.email, foundingDate: '1996', areaServed: ['Uusimaa', 'Suomi'], address: { '@type': 'PostalAddress', addressLocality: 'Helsinki', addressCountry: 'FI' }, ...(cfg.phone && { telephone: cfg.phone.replace(/\s/g, '').replace(/^0/, '+358') }) };
+const phone = (cls = '') => cfg.phone ? `<a${cls && ` class="${cls}"`} href="tel:${cfg.phone.replace(/\s/g, '').replace(/^0/, '+358')}">${cfg.phone}</a>` : '';
 
 const links = [['index', 'Etusivu'], ['palvelut', 'Palvelut'], ['kohteet', 'Kohteet'], ['yritys', 'Yritys'], ['yhteys', 'Yhteys']];
 const doors = [
@@ -71,7 +71,7 @@ const doorsHtml = `<nav class="doors" aria-label="Sivut">${doors.map(d => `
 </nav>`;
 const cta = (cls = '') => `<section class="cta ${cls}">
   <h2>Kerro, mitä pitäisi kytkeä</h2>
-  <p><a class="btn" href="yhteys.html">Ota yhteyttä</a><a class="mail" href="mailto:${cfg.email}">${cfg.email}</a></p>
+  <p><a class="btn" href="yhteys.html">Ota yhteyttä</a>${phone('mail')}<a class="mail" href="mailto:${cfg.email}">${cfg.email}</a></p>
 </section>`;
 
 const page = (file, title, desc, body) => {
@@ -100,7 +100,7 @@ ${file === 'index' ? `<script type="application/ld+json">${JSON.stringify(ld)}</
 <main id="sisalto">
 ${body}
 </main>
-<footer><b>Sähkö-Lekami Oy</b><span>Helsinki, vuodesta 1996</span><a href="mailto:${cfg.email}">${cfg.email}</a><nav aria-label="Alavalikko">${nav}</nav></footer>
+<footer><b>Sähkö-Lekami Oy</b><span>Helsinki, vuodesta 1996</span>${phone()}<a href="mailto:${cfg.email}">${cfg.email}</a><nav aria-label="Alavalikko">${nav}</nav></footer>
 <script src="main.js"></script>
 </body>
 </html>
@@ -144,7 +144,7 @@ page('palvelut', 'Palvelut | Sähkö-Lekami Oy',
       <li${i ? '' : ' class="on"'}>${img(s[2], [800, 1500], s[4], '(max-width:900px) 100vw, 1px', s[3])}<h3><button type="button">${s[0]}</button></h3><div class="more"><p>${s[1]}</p></div></li>`).join('')}
     </ul></div>
   </div></div>
-  <p class="also"><b>Lisäksi</b> sähköautojen latausasemat, aurinkopaneelit sekä antennit, tietoverkot ja turvajärjestelmät.</p>
+  <p class="also"><b>Lisäksi</b> sähköautojen latausasemat, aurinkopaneelit, antennit ja tietoverkot.</p>
 </section>
 
 ${cta()}`);
@@ -175,13 +175,13 @@ page('yritys', 'Yritys | Sähkö-Lekami Oy',
 ${cta()}`);
 
 page('yhteys', 'Yhteys | Sähkö-Lekami Oy',
-  'Ota yhteyttä Sähkö-Lekamiin: ' + cfg.email + '.',
+  'Ota yhteyttä Sähkö-Lekamiin: ' + [cfg.phone, cfg.email].filter(Boolean).join(', ') + '.',
   `<section class="contact">
   ${mono}
   <div class="in">
     <div class="pitch"><h1>Kerro, mitä pitäisi kytkeä</h1>
-      <p>Kirjoita muutama sana työstä ja paikasta, niin palaamme asiaan. Voit myös laittaa sähköpostia:</p>
-      <a class="mail" href="mailto:${cfg.email}">${cfg.email.replace('@', '<wbr>@')}</a>${phone}</div>
+      <p>Kirjoita muutama sana työstä ja paikasta, niin palaamme asiaan. Voit myös soittaa tai laittaa sähköpostia:</p>
+      <a class="mail" href="mailto:${cfg.email}">${cfg.email.replace('@', '<wbr>@')}</a>${phone('mail tel')}</div>
     <form class="full" id="lomake" novalidate data-endpoint="${cfg.formKey ? esc(cfg.formEndpoint) : ''}" data-key="${esc(cfg.formKey)}" data-mail="${cfg.email}">
       <fieldset><legend>Mistä on kyse?</legend>${hero.map((h, i) => `<label class="chip"><input type="radio" name="tyyppi" value="${h.k}" id="t${i}"${i ? '' : ' checked'}><i class="sw" aria-hidden="true"></i>${h.k}</label>`).join('')}</fieldset>
       <p><label for="nimi">Nimi</label><input id="nimi" name="nimi" autocomplete="name" required><em></em></p>
