@@ -117,4 +117,6 @@
   };
   $('#again').onclick = () => { $('#done').hidden = true; form.hidden = false; step(1); };
   cal();
+  // booked dates from the owner's calendars (src/calendar.mjs keeps this file up to date)
+  fetch(new URL('booked.json', $('script[src*="app.js"]').src), { cache: 'no-cache' }).then(r => r.ok ? r.json() : []).then(b => { if (!b.length) return; cfg.booked.push(...b); if (st.from && (st.to ? crosses(st.from, st.to) : taken(st.from))) { st.from = st.to = null; step(1); go(); err('dates', true, F.span); } else go(); }).catch(() => {});
 })();
