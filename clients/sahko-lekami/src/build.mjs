@@ -76,7 +76,7 @@ const cta = (cls = '') => `<section class="cta ${cls}">
 
 // Service area map: town shapes from src/map.py, label places by hand where the town is small.
 const map = JSON.parse(read('map.json'));
-const spot = { Kauniainen: [232, 606, 'M229 500V590'], 'Järvenpää': [388, 283], Kerava: [396, 357], Tuusula: [336, 325], Helsinki: [352, 480], Kirkkonummi: [131, 545], Pornainen: [488, 298] };
+const spot = { Kauniainen: [236, 640, 'M229 500V622'], 'Järvenpää': [388, 283], Kerava: [396, 357], Tuusula: [336, 325], Helsinki: [352, 480], Kirkkonummi: [131, 545], Pornainen: [488, 298] };
 const [hx, hy] = map.towns.Helsinki.at;
 const names = Object.keys(map.towns).sort((a, b) => a.localeCompare(b, 'fi'));
 const mapHtml = `<svg class="map" viewBox="-14 -6 ${map.w + 28} ${map.h + 12}" role="img" aria-label="Kartta toiminta-alueesta: ${names.join(', ')}">
@@ -206,9 +206,8 @@ page('yhteys', 'Yhteys | Sähkö-Lekami Oy',
 
 <section class="area">
   <div><h2>Missä teemme töitä</h2>
-    <p>Projektikohteissa palvelemme koko Suomessa.</p>
+    <p>Kerro lyhyesti mitä pitäisi tehdä ja missä. Otamme yhteyttä ja sovitaan kohdekäynti.</p>
     <p class="btns"><a class="btn" href="#lomake">Kerro työstäsi</a>${phone('mail')}</p>
-    <small>Kartan rajat: Tilastokeskus, CC BY 4.0.</small></div>
-  <div class="chart">${mapHtml}
-    <p class="ask">Kerro lyhyesti mitä pitäisi tehdä ja missä. Otamme yhteyttä ja sovitaan kohdekäynti.</p></div>
+    <small>Projektikohteissa palvelemme koko Suomessa. Kartan rajat: Tilastokeskus, CC BY 4.0.</small></div>
+  ${mapHtml}
 </section>`);

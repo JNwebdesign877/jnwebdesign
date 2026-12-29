@@ -167,8 +167,7 @@ legend,.full p label{font-weight:600;padding:0;margin-bottom:8px;display:block}
 .area p{margin-top:1.2em;font-size:clamp(1.15rem,1.7vw,1.5rem);line-height:1.5;max-width:30em}
 .area .btns{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}.area .btns{font-size:1rem}.area .btns .btn{min-height:58px;padding:0 32px;background:var(--ink);color:#fff}.area .mail{font-weight:650;font-size:1.1rem;padding:10px 0}
 .area small{display:block;margin-top:2.6em;font-size:.92rem;line-height:1.5;color:var(--soft)}
-.chart{position:relative;width:min(100%,58vh,640px);margin-inline:auto;padding-bottom:52px}.map{display:block;width:100%;height:auto;overflow:visible}
-.area .ask{position:absolute;right:0;bottom:0;width:50%;margin:0;padding:clamp(14px,1.5vw,22px);background:var(--ink);color:#fff;font-size:clamp(1.02rem,1.3vw,1.2rem);line-height:1.4;font-weight:550}
+.map{display:block;width:100%;max-width:640px;max-height:76vh;margin-inline:auto;overflow:visible}
 .town{fill:var(--lime);stroke:#f0f5e3;stroke-width:2.5;stroke-linejoin:round}
 .lead{fill:none;stroke:var(--ink);stroke-width:1.5}
 .map text{font-size:16px;font-weight:650;text-anchor:middle;dominant-baseline:middle;fill:var(--ink);stroke:var(--lime);stroke-width:4;stroke-linejoin:round;paint-order:stroke}.map .out{stroke:none}
@@ -182,7 +181,7 @@ footer b{color:#fff;font-stretch:125%}footer a{padding:10px 0}footer nav{display
   .open nav{display:flex}
   .top nav a{padding:15px 0;font-size:1.5rem;font-weight:700;font-stretch:125%;border-bottom:1px solid #12160d24;background-position:0 100%}
   .about,.contact .in,.area{grid-template-columns:minmax(0,1fr)}
-  .map text{font-size:19px}.chart{width:min(100%,560px);padding-bottom:96px}
+  .map text{font-size:19px}
   .about figure{aspect-ratio:1}
   .also{margin-inline:0}
   .values dl>div{grid-template-columns:minmax(0,1fr);padding:.9em 0}
