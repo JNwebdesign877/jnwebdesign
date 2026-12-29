@@ -110,7 +110,7 @@ addEventListener('scroll', glide, { passive: true });
 addEventListener('resize', glide);
 glide();
 const lineIO = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('drawn')), { threshold: .15 });
-$$('.mono').forEach(m => lineIO.observe(m));
+$$('.mono, .map').forEach(m => lineIO.observe(m));
 
 /* Front page question: remember it and open the contact page. */
 const quick = $('.quick');

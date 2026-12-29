@@ -74,6 +74,16 @@ const cta = (cls = '') => `<section class="cta ${cls}">
   <p><a class="btn" href="yhteys.html">Ota yhteyttä</a>${phone('mail')}<a class="mail" href="mailto:${cfg.email}">${cfg.email}</a></p>
 </section>`;
 
+// Service area map: town shapes from src/map.py, label places by hand where the town is small.
+const map = JSON.parse(read('map.json'));
+const spot = { Kauniainen: [236, 640, 'M229 500V622'], 'Järvenpää': [388, 283], Kerava: [396, 357], Tuusula: [336, 325], Helsinki: [352, 480], Kirkkonummi: [131, 545], Pornainen: [488, 298] };
+const [hx, hy] = map.towns.Helsinki.at;
+const names = Object.keys(map.towns).sort((a, b) => a.localeCompare(b, 'fi'));
+const mapHtml = `<svg class="map" viewBox="-14 -6 ${map.w + 28} ${map.h + 12}" role="img" aria-label="Kartta toiminta-alueesta: ${names.join(', ')}">
+${names.map(n => { const t = map.towns[n]; return `<path class="town" style="--d:${Math.round(Math.hypot(t.at[0] - hx, t.at[1] - hy))}" d="${t.d}"/>`; }).join('\n')}
+${names.map(n => { const [x, y, l] = spot[n] || map.towns[n].at; return `${l ? `<path class="lead" d="${l}"/>` : ''}<text x="${x}" y="${y}"${l ? ' class="out"' : ''}>${n}</text>`; }).join('')}
+</svg>`;
+
 const page = (file, title, desc, body) => {
   const nav = links.map(([f, t]) => `<a href="${f}.html"${f === file ? ' aria-current="page"' : ''}>${t}</a>`).join('');
   const html = `<!DOCTYPE html>
@@ -152,7 +162,7 @@ ${cta()}`);
 page('kohteet', 'Kohteet | Sähkö-Lekami Oy',
   'Kuvia Sähkö-Lekamin töistä: kuntosalin, kodin ja liiketilojen valaistusta, sähkökeskus ja sulanapitokaapelointi.',
   `<section class="work">
-  <h1>Meidän kytkemää</h1>
+  <h1>Meidän asennuksiamme</h1>
   <div class="wall">${work.map(w => `
     <figure class="${w[4]}">${img(w[0], w[1], w[3], '(max-width:760px) 100vw, 60vw', w[2])}<figcaption>${w[3]}</figcaption></figure>`).join('')}
   </div>
@@ -163,7 +173,7 @@ ${cta()}`);
 page('yritys', 'Yritys | Sähkö-Lekami Oy',
   'Sähkö-Lekami Oy on vuonna 1996 perustettu helsinkiläinen sähköalan yritys.',
   `<section class="about">
-  <figure>${img('tuuletus', [700, 1400], 'Asentaja näyttää hauista valmiin lattialämmityksen päällä', '(max-width:900px) 100vw, 46vw', [700, 747])}</figure>
+  <figure>${img('asentaja', [738], 'Asentaja kytkee kaapeleita avoimen sähkökeskuksen edessä', '(max-width:900px) 100vw, 46vw', [738, 982])}</figure>
   <div>
     <h1>Töitä paiskimme hymyssä suin</h1>
     <p>Sähkö-Lekami Oy on vuonna 1996 perustettu helsinkiläinen sähköalan yritys. Olemme tehneet sähköasennustöitä sekä lämminvesivaraajien korjauksia ammattitaidolla ja -ylpeydellä jo 30 vuotta. Töitä paiskimme hymyssä suin, koska me tykkäämme työstämme. Toteutamme jokaisen tehtävän tarkasti sähköalan standardien mukaan – meille mikään työ ei ole liian pieni.</p>
@@ -180,7 +190,7 @@ page('yhteys', 'Yhteys | Sähkö-Lekami Oy',
   ${mono}
   <div class="in">
     <div class="pitch"><h1>Kerro, mitä pitäisi kytkeä</h1>
-      <p>Kirjoita muutama sana työstä ja paikasta, niin palaamme asiaan. Voit myös soittaa tai laittaa sähköpostia:</p>
+      <p>Täytä lomake, soita tai laita sähköpostia:</p>
       <a class="mail" href="mailto:${cfg.email}">${cfg.email.replace('@', '<wbr>@')}</a>${phone('mail tel')}</div>
     <form class="full" id="lomake" novalidate data-endpoint="${cfg.formKey ? esc(cfg.formEndpoint) : ''}" data-key="${esc(cfg.formKey)}" data-mail="${cfg.email}">
       <fieldset><legend>Mistä on kyse?</legend>${hero.map((h, i) => `<label class="chip"><input type="radio" name="tyyppi" value="${h.k}" id="t${i}"${i ? '' : ' checked'}><i class="sw" aria-hidden="true"></i>${h.k}</label>`).join('')}</fieldset>
@@ -192,4 +202,12 @@ page('yhteys', 'Yhteys | Sähkö-Lekami Oy',
       <p class="wide note" role="status"></p>
     </form>
   </div>
+</section>
+
+<section class="area">
+  <div><h2>Missä teemme töitä</h2>
+    <p>Kerro lyhyesti mitä pitäisi tehdä ja missä. Otamme yhteyttä ja sovitaan kohdekäynti.</p>
+    <p class="btns"><a class="btn" href="#lomake">Kerro työstäsi</a>${phone('mail')}</p>
+    <small>Projektikohteissa palvelemme koko Suomessa. Kartan rajat: Tilastokeskus, CC BY 4.0.</small></div>
+  ${mapHtml}
 </section>`);

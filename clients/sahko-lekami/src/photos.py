@@ -14,7 +14,7 @@ P={
  'kaapeli-m':('xob6gc',(0,.06,1,.86),[],(900,)),
  'tikkaat':  ('jxx3wf',(0,.10,1,.62),[],(1000,1800,2600)),
  'tikkaat-m':('jxx3wf',(.18,.02,.92,1),[],(900,)),
- 'tuuletus': ('307cv0',(0,.10,1,.90),[],(700,1400)),
+ 'asentaja': ('keskus-asentaja',(0,.1932,1,.807),[],(738,)),  # sent as a phone screenshot, black bars cropped
  'hirsitalo':('rt3f1h',(.18,0,1,.96),[(.575,.65,.612,.69)],(800,1500)),
  'myymala':  ('1peh8z',(.06,0,1,1),[],(800,1500)),
  'jakokaappi':('nx9hlq',(0,.12,1,.80),[],(800,1500)),
